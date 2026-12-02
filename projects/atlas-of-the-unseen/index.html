@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#3d4340">
+    <meta name="author" content="David Yuan">
+
+    <link rel="canonical" href="https://davidyuan.org/projects/atlas-of-the-unseen/">
+    <link rel="preload" href="../../assets/fonts/Archivo-Roman-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../sheet.css?605672414451468031" type="text/css">
+    <link rel="stylesheet" href="../../lightbox.css?605672414451468031" type="text/css">
+    <link rel="stylesheet" href="../../transitions.css?605672414451468031" type="text/css">
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="../../site.webmanifest">
+
+    <title>David Yuan · Atlas of the Unseen</title>
+    <meta name="description" content="Atlas of the Unseen: a touch-controlled walk through phone-made Gaussian-splat scans of Shanghai, built for a workshop of the University of Hong Kong, the MIT City Science group and the City Science Lab Tongji.">
+</head>
+
+<body class="sheet sheet--atlas-of-the-unseen is-dark" style="--bg:#07080a;--fg:#ecedf0;--dim:#868b95;--line:#23262c;--panel:#111317;--accent:#ff2d2d;--ink:#07080a">
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail">
+  <a class="rail-name" href="../../" title="Back to the index">
+    <span>David Yuan</span>
+    Index
+  </a>
+  <nav aria-label="Works">
+    <ol>
+      <li><a href="../../projects/bloombeacon/"><b>01</b><span>BloomBeacon</span></a></li>
+      <li><a href="../../projects/mycotrace/"><b>02</b><span>MycoTrace</span></a></li>
+      <li><a href="../../projects/recompass/"><b>03</b><span>Recompass</span></a></li>
+      <li><a href="../../projects/mycelial-rack/"><b>04</b><span>Mycelial Rack</span></a></li>
+      <li><a href="../../projects/atlas-of-the-unseen/" aria-current="page"><b>05</b><span>Atlas of the Unseen</span></a></li>
+      <li><a href="../../projects/cutting-stone/"><b>06</b><span>Cutting Stone</span></a></li>
+    </ol>
+  </nav>
+  <a class="rail-about" href="../../about/"><span>About</span></a>
+</header>
+
+<main id="main" class="page" data-gallery>
+  <div class="bar">
+    <span class="bar-id">05<i>/06</i></span>
+    <span class="bar-title">Atlas of the Unseen</span>
+    <nav class="bar-nav" aria-label="On this page"><a href="#walk">Walk</a><a href="#scans">Scans</a><a href="#why">Why</a><a href="#system">System</a><a href="#room">Room</a></nav>
+    <span class="bar-ctl">
+      <a href="../../projects/mycelial-rack/" aria-label="Previous project: Mycelial Rack" title="Mycelial Rack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+      <a href="../../projects/cutting-stone/" aria-label="Next project: Cutting Stone" title="Cutting Stone"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      <a href="../../" aria-label="Close and go back to the index" title="Index"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    </span>
+  </div>
+
+
+<header class="hero">
+  <img src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011023-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011023-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011023-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011023-2000.jpg 2000w" sizes="(min-width: 1000px) 90vw, 100vw" width="2559" height="1599" alt="A fragmented aerial view of Shanghai rooftops below the Oriental Pearl Tower, breaking into shards and black voids" class="hero-media" style="object-position:50% 60%" fetchpriority="high" decoding="async">
+  <div class="hero-over">
+    <div class="hero-top">
+      <div class="hero-tags"><span class="pill pill--line">Workshop</span><span class="pill pill--line">Exhibition</span><span class="pill pill--line">Shanghai</span><span class="pill pill--line">2024</span></div>
+      <p class="cap">未见之图</p>
+    </div>
+    <h1 class="hero-title"><span class="fit">Atlas <span class="ol">of the</span> Unseen</span></h1>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>27 students</span><span>10 Gaussian-splat scans in one level</span><span>More than one million splats</span><span>24–40 frames per second</span><span>8 buttons, 8 sliders</span><span>University of Hong Kong × MIT City Science × City Science Lab Tongji</span></div></div>
+
+<div class="intro row gap-l">
+  <div style="--c:1 / span 8">
+    <p class="lead">How often do we move through a city without seeing it? For <i>Atlas of the Unseen</i>, 27 students scanned corners of Shanghai with their phones. <em>I composed their scans into one world and built a touchscreen controller for moving through it.</em></p>
+    <div class="txt mt">
+      <p>Rooftops below the Oriental Pearl Tower, a barbershop, someone eating at a wooden table, a warehouse floor with a conveyor belt, a courtyard hung with laundry. Each slider carries a camera along a path no pedestrian could take, at heights and scales that are not human.</p>
+      <p>The scans are faithful and incomplete at once: wherever the camera strays from the angles it was captured from, the city frays into shards and black voids. That combination made streets the audience knew by heart look strange enough to be seen again.</p>
+    </div>
+  </div>
+  <div style="--c:9 / -1">
+    <dl class="spec"><dt>When</dt><dd>Summer 2024. Workshop 5–16 August; public exhibition 18 August 2024</dd><dt>Context</dt><dd><i>Atlas of the Unseen Shanghai</i>, a collaboration between the University of Hong Kong, the MIT City Science group and the City Science Lab Tongji</dd><dt>Instructors</dt><dd>Haotian Zhang, Kaiho Yu, Gabriela Bìlá</dd><dt>My role</dt><dd>Teaching assistant and curatorial intern. I built the system that put the students’ scans into Unreal Engine and let visitors move through them from a touchscreen. I also curated the exhibition’s spatial layout and wrote its introductory text.</dd><dt>Media</dt><dd>Phone capture, 3D Gaussian splatting (Luma AI), SuperSplat, Unreal Engine 5 (Blueprints), TouchOSC / Open Sound Control, tablet or phone controller, large display</dd><dt>Listing</dt><dd><a href="https://www.media.mit.edu/events/atlas-of-the-unseen-shanghai/">MIT Media Lab</a></dd></dl>
+  </div>
+</div>
+
+<section id="walk" class="sec">
+  <header class="sec-head row">
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">01</span><span class="pill">Walk</span></p>
+    <h2 class="h2" style="--c:4 / -1">Eight sliders, one city</h2>
+  </header>
+
+  <div class="row">
+    <figure class="plate is-night console rise" style="--c:1 / -1" data-console>
+      <div class="console-stage">
+      <img data-view="0" src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011023-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011023-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011023-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011023-2000.jpg 2000w" sizes="(min-width: 1000px) 90vw, 100vw" width="2559" height="1599" alt="Reconstructed aerial view of low buildings and rooftops below a tower with a red sphere, the edges breaking into black voids" class="is-on" fetchpriority="high" decoding="async">
+      <img data-view="1" src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012035-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012035-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012035-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012035-2000.jpg 2000w" sizes="(min-width: 1000px) 90vw, 100vw" width="2547" height="1590" alt="An elevated walkway curving around a dark opening, lined with cyan advertising panels" loading="lazy" decoding="async">
+      <img data-view="2" src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012142-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012142-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012142-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012142-2000.jpg 2000w" sizes="(min-width: 1000px) 90vw, 100vw" width="2559" height="1599" alt="The tower’s red-banded sphere above a diagonal row of luminous cyan panels" loading="lazy" decoding="async">
+      <img data-view="3" src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011058-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011058-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011058-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011058-2000.jpg 2000w" sizes="(min-width: 1000px) 90vw, 100vw" width="2559" height="1599" alt="A person at a wooden table with a glass bowl, the room around them fragmented" loading="lazy" decoding="async">
+      <img data-view="4" src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011320-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011320-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011320-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011320-2000.jpg 2000w" sizes="(min-width: 1000px) 90vw, 100vw" width="2559" height="1599" alt="A small barbershop seen through its windows, the facade dissolving into black" loading="lazy" decoding="async">
+      <img data-view="5" src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011445-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011445-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011445-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011445-2000.jpg 2000w" sizes="(min-width: 1000px) 90vw, 100vw" width="2559" height="1599" alt="Inside the barbershop: a seated person in a striped cape, a mirror, shelves and a fan, all smeared and fractured" loading="lazy" decoding="async">
+      <img data-view="6" src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012458-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012458-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012458-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012458-2000.jpg 2000w" sizes="(min-width: 1000px) 90vw, 100vw" width="2559" height="1599" alt="A barred window on a worn white wall, surrounded by potted plants" loading="lazy" decoding="async">
+      <img data-view="7" src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012742-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012742-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012742-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012742-2000.jpg 2000w" sizes="(min-width: 1000px) 90vw, 100vw" width="2559" height="1599" alt="An industrial interior with a conveyor belt, yellow cages and stacked packages" loading="lazy" decoding="async">
+        <p class="cap console-tag"><span data-o="n">01</span> <span data-o="name">Rooftops</span></p>
+      </div>
+      <div class="console-deck">
+        <div class="faders">
+        <div class="fader is-on" data-fader="0" data-name="Rooftops">
+          <div class="fader-track" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.08" aria-label="Slider 1: move the camera in the rooftops view" style="--v:0.08"><i></i></div>
+          <button type="button" aria-pressed="true" aria-label="Button 1: switch to the rooftops view"></button>
+        </div>
+        <div class="fader" data-fader="1" data-name="Walkway">
+          <div class="fader-track" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.22" aria-label="Slider 2: move the camera in the walkway view" style="--v:0.22"><i></i></div>
+          <button type="button" aria-pressed="false" aria-label="Button 2: switch to the walkway view"></button>
+        </div>
+        <div class="fader" data-fader="2" data-name="Tower">
+          <div class="fader-track" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.08" aria-label="Slider 3: move the camera in the tower view" style="--v:0.08"><i></i></div>
+          <button type="button" aria-pressed="false" aria-label="Button 3: switch to the tower view"></button>
+        </div>
+        <div class="fader" data-fader="3" data-name="Table">
+          <div class="fader-track" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.92" aria-label="Slider 4: move the camera in the table view" style="--v:0.92"><i></i></div>
+          <button type="button" aria-pressed="false" aria-label="Button 4: switch to the table view"></button>
+        </div>
+        <div class="fader" data-fader="4" data-name="Barbershop">
+          <div class="fader-track" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.08" aria-label="Slider 5: move the camera in the barbershop view" style="--v:0.08"><i></i></div>
+          <button type="button" aria-pressed="false" aria-label="Button 5: switch to the barbershop view"></button>
+        </div>
+        <div class="fader" data-fader="5" data-name="Barber’s chair">
+          <div class="fader-track" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.46" aria-label="Slider 6: move the camera in the barber’s chair view" style="--v:0.46"><i></i></div>
+          <button type="button" aria-pressed="false" aria-label="Button 6: switch to the barber’s chair view"></button>
+        </div>
+        <div class="fader" data-fader="6" data-name="Window">
+          <div class="fader-track" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.08" aria-label="Slider 7: move the camera in the window view" style="--v:0.08"><i></i></div>
+          <button type="button" aria-pressed="false" aria-label="Button 7: switch to the window view"></button>
+        </div>
+        <div class="fader" data-fader="7" data-name="Warehouse">
+          <div class="fader-track" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.62" aria-label="Slider 8: move the camera in the warehouse view" style="--v:0.62"><i></i></div>
+          <button type="button" aria-pressed="false" aria-label="Button 8: switch to the warehouse view"></button>
+        </div>
+        </div>
+        <div class="console-read">
+          <p class="cap dim">Value sent</p>
+          <p class="mono" data-o="osc">Slider 1 · 0.08</p>
+          <p class="small dim">Press a button to switch cameras, then push its slider. The controller in the exhibition had no labels and no colors, as here.</p>
+        </div>
+      </div>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 01</span><span class="fig-t">The controller, rebuilt for this page</span><span class="fig-d">Eight unlabeled buttons, each with a vertical slider that sends a value from 0 to 1 to two decimals, as in the exhibition. A pressed button sends 1. The pictures are views of the students’ scans; which view sits on which button is my arrangement for this page, and a slider here only drifts across its picture, where in Shanghai it moved the camera through the scan itself.</span></figcaption>
+    </figure>
+  </div>
+
+</section>
+
+<section id="scans" class="sec">
+  <header class="sec-head row">
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">02</span><span class="pill">Scans</span></p>
+    <h2 class="h2" style="--c:4 / -1">Faithful and incomplete</h2>
+  </header>
+
+  <div class="row">
+    <figure class="ph gallery-item t-8 rise" style="--c:1 / span 8">
+  <img src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012035-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012035-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012035-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012035-2000.jpg 2000w" sizes="(min-width: 900px) 60vw, 100vw" width="2547" height="1590" data-full="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012035-2000.jpg" data-srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012035-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012035-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012035-2000.jpg 2000w" alt="An elevated walkway curving around a dark opening, lined with cyan advertising panels" loading="lazy" decoding="async">
+</figure>
+    <figure class="ph gallery-item is-crop t-4 rise" style="--c:9 / -1">
+  <span class="ph-c" style="aspect-ratio:4 / 5.06"><img src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012142-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012142-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012142-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012142-2000.jpg 2000w" sizes="(min-width: 900px) 30vw, 100vw" width="2559" height="1599" data-full="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012142-2000.jpg" data-srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012142-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012142-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012142-2000.jpg 2000w" alt="The tower’s red-banded sphere above a diagonal row of luminous cyan panels" loading="lazy" decoding="async"></span>
+</figure>
+  </div>
+  <div class="row mt">
+    <figure class="ph gallery-item t-4 rise" style="--c:1 / span 4">
+  <img src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011058-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011058-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011058-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011058-2000.jpg 2000w" sizes="(min-width: 900px) 30vw, 100vw" width="2559" height="1599" data-full="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011058-2000.jpg" data-srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011058-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011058-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011058-2000.jpg 2000w" alt="A person at a wooden table with a glass bowl, the room around them fragmented" loading="lazy" decoding="async">
+</figure>
+    <figure class="ph gallery-item t-4 rise" style="--c:5 / span 4">
+  <img src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011320-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011320-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011320-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011320-2000.jpg 2000w" sizes="(min-width: 900px) 30vw, 100vw" width="2559" height="1599" data-full="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011320-2000.jpg" data-srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-011320-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011320-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-011320-2000.jpg 2000w" alt="A small barbershop seen through its windows, the facade dissolving into black" loading="lazy" decoding="async">
+</figure>
+    <figure class="ph gallery-item t-4 rise" style="--c:9 / -1">
+  <img src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012458-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012458-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012458-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012458-2000.jpg 2000w" sizes="(min-width: 900px) 30vw, 100vw" width="2559" height="1599" data-full="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012458-2000.jpg" data-srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012458-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012458-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012458-2000.jpg 2000w" alt="A barred window on a worn white wall, surrounded by potted plants" loading="lazy" decoding="async">
+</figure>
+  </div>
+  <div class="row mt-l gap-l">
+    <div style="--c:1 / span 4">
+      <p class="h3">The flaws are the look</p>
+      <div class="txt" style="margin-top:.6rem">
+        <p>Luma’s scans are tuned for streaming, so they hold fewer and larger splats, and you can see them. A pedestrian capture follows a line, so angles it never saw become holes. Lighting is baked in, and phone sensors cap the detail.</p>
+        <p>For me that visual language is close to memory. It shows a place the way the corners of the mind replay it.</p>
+      </div>
+    </div>
+    <blockquote class="quote" style="--c:6 / -1">
+      <p class="big">“These reported flaws, however, create a visual language that is unique to Gaussian splatting.”</p>
+      <cite>From the system-paper draft</cite>
+    </blockquote>
+  </div>
+  <div class="row mt-l">
+    <figure class="ph gallery-item rise">
+  <img src="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012742-1000.jpg" srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012742-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012742-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012742-2000.jpg 2000w" sizes="(min-width: 1000px) 90vw, 100vw" width="2559" height="1599" data-full="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012742-2000.jpg" data-srcset="../../images/atlas-of-the-unseen/screenshot-2026-10-15-012742-500.jpg 500w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012742-1000.jpg 1000w, ../../images/atlas-of-the-unseen/screenshot-2026-10-15-012742-2000.jpg 2000w" alt="An industrial interior with a conveyor belt, yellow cages and stacked packages" loading="lazy" decoding="async">
+</figure>
+  </div>
+
+</section>
+
+<section id="why" class="sec">
+  <header class="sec-head row">
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">03</span><span class="pill">Why</span></p>
+    <h2 class="h2" style="--c:4 / -1">Holding on to a place</h2>
+  </header>
+
+  <div class="row gap-l">
+    <div style="--c:1 / span 5">
+      <div class="txt">
+        <p>My own question was about holding on to a place. In the paper draft, I started from André Bazin’s idea that we photograph in order to “mummify” a moment against decay, and from what each medium loses.</p>
+        <p>Gaussian splatting reconstructs a scene directly from photographs, light and passers-by included, and renders fast enough to move through.</p>
+      </div>
+    </div>
+    <ol class="steps is-wide" style="--c:7 / -1">
+      <li><b>A photograph</b><span>A slice of space from one position and one angle.</span></li>
+      <li><b>A film</b><span>Adds time, but “one is obligated to follow the footsteps of the cinematographer.”</span></li>
+      <li><b>A digital twin</b><span>Hands the work back to a human modeler, who becomes a painter again. It also drops what only a lens records: the time of day, the light and shadow, the people passing through.</span></li>
+    </ol>
+  </div>
+  <div class="row mt-l gap-l">
+    <div class="cards" style="--c:1 / -1">
+      <article class="card"><h3 class="card-h"><i>1</i>Document</h3><div class="card-b">Document Shanghai places that are disappearing, “old neighborhoods that are quickly and quietly replaced by newer, more efficient high-rises.”</div></article>
+      <article class="card"><h3 class="card-h"><i>2</i>Open up</h3><div class="card-b">Let non-experts move through those scans from a simple screen interface.</div></article>
+      <article class="card"><h3 class="card-h"><i>3</i>Estrange</h3><div class="card-b">The exhibition audience was mostly people who live in Shanghai. For them, the point was to meet their own city again from a viewpoint they could never occupy in it, and to notice it.</div></article>
+    </div>
+  </div>
+
+</section>
+
+<section id="system" class="sec">
+  <header class="sec-head row">
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">04</span><span class="pill">System</span></p>
+    <h2 class="h2" style="--c:4 / -1">From a phone to a slider</h2>
+  </header>
+
+  <div class="row gap-l">
+    <figure class="plate rise" style="--c:1 / span 8">
+      <div class="flow">
+        <p class="cap flow-h">Data acquisition and model integration</p>
+        <ol class="flow-r">
+          <li class="is-plain"><b>Scene capture</b><span>a walk with a smartphone</span></li>
+          <li class="is-luma"><b>Optimize 3D Gaussians</b><span>from the images</span></li>
+          <li class="is-luma"><b>3DGS models</b><span>the urban scans</span></li>
+          <li class="is-plain"><b>Prune</b><span>exported as .ply, cleaned in SuperSplat</span></li>
+        </ol>
+        <ol class="flow-r">
+          <li class="is-ue"><b>Import into Unreal Engine</b><span>through Luma’s plugin</span></li>
+          <li class="is-plain"><b>Scene composition</b><span>scale, rotation and position of each scan</span></li>
+          <li class="is-plain"><b>Virtual camera setup</b><span>one or two Cine Camera Actors per scan</span></li>
+        </ol>
+        <p class="cap flow-h">Interactive system and real-time interaction</p>
+        <ol class="flow-r">
+          <li class="is-user"><b>User input</b><span>a finger on the touchscreen</span></li>
+          <li class="is-ue"><b>TouchOSC</b><span>buttons to switch views, sliders for traversal</span></li>
+          <li class="is-ue"><b>OSC message</b><span>over a mobile hotspot</span></li>
+          <li class="is-ue"><b>Blueprint</b><span>splits each message into sixteen values</span></li>
+        </ol>
+        <ol class="flow-r">
+          <li class="is-user"><b>Camera movement</b><span>in real time</span></li>
+          <li class="is-user"><b>User feedback</b><span>on the large display</span></li>
+        </ol>
+        <p class="flow-key cap"><span class="is-luma">Luma AI</span><span class="is-ue">TouchOSC + Unreal Engine</span><span class="is-user">User</span></p>
+      </div>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 02</span><span class="fig-t">System diagram</span><span class="fig-d">Simplified from the diagram in the system-paper draft, with details from its text.</span></figcaption>
+    </figure>
+    <div class="stick" style="--c:9 / -1">
+      <ol class="steps">
+        <li><b>Capture</b><span>Students walked each scene with a smartphone, photographing it from as many angles and positions as they could, and uploaded the footage to Luma AI.</span></li>
+        <li><b>Clean</b><span>I exported each scan and pruned it in SuperSplat. A capture always covers more than the scene needs, and cutting the extra splats also lightens the rendering load.</span></li>
+        <li><b>Compose</b><span>I set each scan’s scale, rotation and position, and arranged the scans in relation to one another in a single level. The result is an assembled collage of places, not a continuous map.</span></li>
+        <li><b>Cameras</b><span>Each scan got one or two Cine Camera Actors, which are the visitor’s windows into it.</span></li>
+        <li><b>Controller</b><span>The phone or tablet sends Open Sound Control messages to Unreal’s OSC plugin. A Blueprint actor hosts the OSC server.</span></li>
+        <li><b>Behavior</b><span>A pressed button switches the view to its camera with a blend and then resets itself. The slider’s value scales a preset move, a translation, a rotation or both, that is added to the camera’s starting transform.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="row mt-l gap-l">
+    <div style="--c:1 / span 5">
+      <p class="h3">Later: a controller that pushes back</p>
+      <div class="txt" style="margin-top:.6rem">
+        <p>Because the system only listens for OSC, other controllers plug straight in. I later connected a motorized fader through an Arduino Uno. It sends the same messages as a TouchOSC slider and can also push back: in a demo, the fader flies a small airplane through a scan and rumbles like its engine.</p>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-l">
+    <div class="stats" style="--c:1 / -1">
+      <div class="stat"><b>27</b><span>students made the scans</span></div>
+      <div class="stat"><b>10</b><span>Gaussian-splat scans running together in one level</span></div>
+      <div class="stat"><b>1M<small>+</small></b><span>splats after pruning</span></div>
+      <div class="stat"><b>24–40<small>fps</small></b><span>on a single consumer GPU</span></div>
+    </div>
+  </div>
+
+</section>
+
+<section id="room" class="sec">
+  <header class="sec-head row">
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">05</span><span class="pill">Room</span></p>
+    <h2 class="h2" style="--c:4 / -1">In the exhibition</h2>
+  </header>
+
+  <div class="row">
+    <figure class="ph gallery-item t-8 rise" style="--c:1 / span 8">
+  <img src="../../images/atlas-of-the-unseen/exhibition-phone-1000.jpg" srcset="../../images/atlas-of-the-unseen/exhibition-phone-500.jpg 500w, ../../images/atlas-of-the-unseen/exhibition-phone-1000.jpg 1000w, ../../images/atlas-of-the-unseen/exhibition-phone-2000.jpg 2000w" sizes="(min-width: 900px) 60vw, 100vw" width="3420" height="1932" data-full="../../images/atlas-of-the-unseen/exhibition-phone-2000.jpg" data-srcset="../../images/atlas-of-the-unseen/exhibition-phone-500.jpg 500w, ../../images/atlas-of-the-unseen/exhibition-phone-1000.jpg 1000w, ../../images/atlas-of-the-unseen/exhibition-phone-2000.jpg 2000w" alt="A visitor holding a phone toward the wall-mounted screen, which shows a courtyard scan, while others look on" loading="lazy" decoding="async">
+  <figcaption class="fig-cap"><span class="fig-n">Fig. 03</span><span class="fig-t">The controller sat in front of the display like a remote</span><span class="fig-d">A visitor steers the courtyard scan from a phone.</span></figcaption>
+</figure>
+    <figure class="ph gallery-item is-crop t-4 rise" style="--c:9 / -1">
+  <span class="ph-c" style="aspect-ratio:4 / 4.76"><img src="../../images/atlas-of-the-unseen/exhibition-dark-1000.jpg" srcset="../../images/atlas-of-the-unseen/exhibition-dark-500.jpg 500w, ../../images/atlas-of-the-unseen/exhibition-dark-1000.jpg 1000w, ../../images/atlas-of-the-unseen/exhibition-dark-2000.jpg 2000w" sizes="(min-width: 900px) 30vw, 100vw" width="2710" height="1832" data-full="../../images/atlas-of-the-unseen/exhibition-dark-2000.jpg" data-srcset="../../images/atlas-of-the-unseen/exhibition-dark-500.jpg 500w, ../../images/atlas-of-the-unseen/exhibition-dark-1000.jpg 1000w, ../../images/atlas-of-the-unseen/exhibition-dark-2000.jpg 2000w" alt="A large display in a dark room showing a blurred city walkway, with the red bars of the controller glowing below" style="object-position:50% 50%" loading="lazy" decoding="async"></span>
+  <figcaption class="fig-cap"><span class="fig-n">Fig. 04</span><span class="fig-t">Red sliders in the dark</span><span class="fig-d">The controller’s sliders glow below the display.</span></figcaption>
+</figure>
+  </div>
+  <div class="row mt-l gap-l">
+    <div style="--c:1 / span 6">
+      <p class="h3">Mystery against usability</p>
+      <div class="txt" style="margin-top:.6rem">
+        <p>The controller had no labels and no colors. Visitors went for the sliders first, and nothing happened, because a camera has to be selected before it can move. Most people needed to be shown how it worked.</p>
+        <p>The fix I proposed is to let touching a slider select its camera, so that the button disappears. But not knowing which slider leads where was also part of the fun: people learned the city by trial.</p>
+      </div>
+    </div>
+    <div style="--c:7 / -1">
+      <p class="h3">Gesture and motion don’t always match</p>
+      <div class="txt" style="margin-top:.6rem">
+        <p>For some cameras, sliding forward moved the camera forward and felt natural. For others, the fixed 0-to-1 track felt arbitrary.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+  <a class="pager" href="../../projects/cutting-stone/">
+    <span class="pager-k">Next <i>06/06</i></span>
+    <span class="pager-t">Cutting Stone</span>
+    <span class="pager-a"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+  </a>
+  <footer class="colophon row">
+    <p style="--c:1 / span 7">A collaboration between the University of Hong Kong, the MIT City Science group and the City Science Lab Tongji. Scans by the workshop’s 27 students.</p>
+    <p style="--c:9 / -1">&copy; 2026 David Yuan · <a href="../../">Index</a> · <a href="../../about/">About</a></p>
+  </footer>
+</main>
+
+<script src="../../assets/js/gallery.js?605672414451468031" defer></script>
+<script src="../../assets/js/sheet.js?605672414451468031" defer></script>
+<script src="../../assets/js/fig-atlas.js?640350612392270613" defer></script>
+</body>
+
+</html>

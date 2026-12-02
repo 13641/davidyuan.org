@@ -1,0 +1,290 @@
+// 3D viewer for the CAD models: a line drawing you can turn.
+// Markup:  <div class="cad" data-cad="…/model.bin" data-yaw="-45" data-pitch="35"> <canvas> <img class="cad-still"> </div>
+// The model file comes from _src/tools/cad_pack.js: the mesh Fusion draws, its true surface
+// normals and its sharp edges. Drawn here as a softly shaded solid with ink outlines, in the
+// page's own colors. Drag to turn, double-click to reset. Needs WebGL2; without it the still
+// picture underneath stays.
+(() => {
+  const hosts = [...document.querySelectorAll('[data-cad]')];
+  if (!hosts.length) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const RAD = Math.PI / 180;
+
+  const VS_SOLID = `#version 300 es
+    layout(location=0) in vec3 aPos;
+    layout(location=1) in vec4 aNrm;      // surface normal (bytes); w = which body
+    layout(location=2) in vec3 aSmooth;   // normal averaged over the corner, for the outline
+    uniform mat4 uView; uniform mat3 uRot; uniform vec3 uOrigin; uniform float uStep;
+    uniform float uOutline; uniform vec2 uPixel;
+    out vec3 vN; flat out float vPart;
+    void main() {
+      vec4 c = uView * vec4(uOrigin + aPos * uStep, 1.0);
+      if (uOutline > 0.0) {
+        vec2 d = (uRot * normalize(aSmooth)).xy;
+        c.xy += d / max(length(d), 0.25) * uOutline * uPixel;
+      }
+      vN = uRot * (aNrm.xyz / 127.0); vPart = aNrm.w;
+      gl_Position = c;
+    }`;
+  const FS_SOLID = `#version 300 es
+    precision highp float;
+    in vec3 vN; flat in float vPart;
+    uniform vec3 uLight; uniform vec3 uShade; uniform vec3 uInk; uniform vec3 uAccent;
+    uniform float uOutline; uniform float uHot;
+    out vec4 color;
+    void main() {
+      if (uOutline > 0.0) { color = vec4(uInk, 1.0); return; }
+      vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
+      float lit = max(dot(n, normalize(vec3(-0.45, 0.7, 0.55))), 0.0);
+      float t = 0.22 + 0.78 * lit;
+      vec3 base = mix(uShade, uLight, t);
+      if (uHot >= 0.0 && abs(vPart - uHot) < 0.5) base = mix(base, uAccent, 0.72);
+      color = vec4(base, 1.0);
+    }`;
+  const VS_EDGE = `#version 300 es
+    layout(location=0) in vec2 aCorner;   // x: 0 at one end, 1 at the other; y: side
+    layout(location=1) in vec3 aA;
+    layout(location=2) in vec3 aB;
+    uniform mat4 uView; uniform vec3 uOrigin; uniform float uStep; uniform vec2 uHalf; uniform float uWidth;
+    void main() {
+      vec4 a = uView * vec4(uOrigin + aA * uStep, 1.0);
+      vec4 b = uView * vec4(uOrigin + aB * uStep, 1.0);
+      vec2 dir = (b.xy - a.xy) * uHalf;
+      dir /= max(length(dir), 1e-4);
+      vec4 p = mix(a, b, aCorner.x);
+      p.xy += (vec2(-dir.y, dir.x) * aCorner.y + dir * (aCorner.x * 2.0 - 1.0)) * uWidth * 0.5 / uHalf;
+      p.z -= 0.004;                        // sit just in front of the surface the edge lies on
+      gl_Position = p;
+    }`;
+  const FS_EDGE = `#version 300 es
+    precision highp float;
+    uniform vec3 uInk; out vec4 color;
+    void main() { color = vec4(uInk, 1.0); }`;
+
+  function program(gl, vs, fs) {
+    const p = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p, s);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {};
+    for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const name = gl.getActiveUniform(p, i).name; u[name] = gl.getUniformLocation(p, name); }
+    return { p, u };
+  }
+
+  // resolve a CSS color (a variable, color-mix …) to [r, g, b] in 0..1
+  function cssColor(el, value) {
+    const probe = document.createElement('span');
+    probe.style.cssText = `position:absolute;visibility:hidden;color:${value}`;
+    el.appendChild(probe);
+    const c = document.createElement('canvas').getContext('2d');
+    c.fillStyle = getComputedStyle(probe).color; c.fillRect(0, 0, 1, 1);
+    probe.remove();
+    const d = c.getImageData(0, 0, 1, 1).data;
+    return [d[0] / 255, d[1] / 255, d[2] / 255];
+  }
+
+  const viewers = [];
+
+  class Viewer {
+    constructor(host) {
+      this.host = host;
+      this.canvas = host.querySelector('canvas');
+      this.home = { yaw: Number(host.dataset.yaw || -45), pitch: Number(host.dataset.pitch || 35.26) };
+      this.yaw = this.home.yaw; this.pitch = this.home.pitch;
+      this.hot = -1; this.visible = false; this.dirty = true; this.touched = false; this.hover = false;
+      // numbered dots pinned to points on the model:  <span class="hot" data-at="x,y,z" data-n="0,0,1">1</span>  (millimetres)
+      this.dots = [...host.querySelectorAll('[data-at]')].map((el) => ({ el, at: el.dataset.at.split(',').map(Number), n: el.dataset.n ? el.dataset.n.split(',').map(Number) : null }));
+      this.spin = !reduced.matches && host.dataset.spin !== 'off';
+    }
+
+    async start() {
+      const gl = this.canvas.getContext('webgl2', { antialias: true, alpha: true });
+      if (!gl) return;                                   // the still picture stays
+      const buf = await (await fetch(this.host.dataset.cad)).arrayBuffer();
+      const dv = new DataView(buf);
+      if (String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3)) !== 'CAD1') return;
+      const nV = dv.getUint32(4, true), nI = dv.getUint32(8, true), nE = dv.getUint32(12, true), nParts = dv.getUint32(16, true);
+      const f = (k) => dv.getFloat32(20 + k * 4, true);
+      const min = [f(0), f(1), f(2)], max = [f(3), f(4), f(5)], span = f(6);
+      let o = 48 + nParts * 16;
+      const pos = new Uint16Array(buf, o, nV * 3); o += nV * 6; o += (4 - (o % 4)) % 4;
+      const nrm = new Int8Array(buf, o, nV * 4); o += nV * 4;
+      const wide = nV > 65535;
+      const idx = wide ? new Uint32Array(buf, o, nI) : new Uint16Array(buf, o, nI); o += nI * (wide ? 4 : 2);
+      const edges = new Uint16Array(buf, o, nE * 6);
+
+      // for the outline: one averaged normal per corner, so the outline has no gaps at sharp edges
+      const sums = new Map(); const keys = new Float64Array(nV);
+      for (let v = 0; v < nV; v++) {
+        const k = pos[v * 3] + pos[v * 3 + 1] * 65536 + pos[v * 3 + 2] * 4294967296; keys[v] = k;
+        let s = sums.get(k); if (!s) { s = [0, 0, 0]; sums.set(k, s); }
+        s[0] += nrm[v * 4]; s[1] += nrm[v * 4 + 1]; s[2] += nrm[v * 4 + 2];
+      }
+      const smooth = new Float32Array(nV * 3);
+      for (let v = 0; v < nV; v++) { const s = sums.get(keys[v]); const l = Math.hypot(s[0], s[1], s[2]) || 1; smooth[v * 3] = s[0] / l; smooth[v * 3 + 1] = s[1] / l; smooth[v * 3 + 2] = s[2] / l; }
+
+      this.gl = gl; this.nI = nI; this.nE = nE; this.indexType = wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
+      this.step = span / 65535; this.origin = min;
+      this.centre = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2];
+      this.radius = Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]) / 2;
+
+      this.solid = program(gl, VS_SOLID, FS_SOLID);
+      this.edge = program(gl, VS_EDGE, FS_EDGE);
+      const buffer = (target, data) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, gl.STATIC_DRAW); return b; };
+
+      this.vaoSolid = gl.createVertexArray(); gl.bindVertexArray(this.vaoSolid);
+      buffer(gl.ARRAY_BUFFER, pos); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.UNSIGNED_SHORT, false, 0, 0);
+      buffer(gl.ARRAY_BUFFER, nrm); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.BYTE, false, 0, 0);
+      buffer(gl.ARRAY_BUFFER, smooth); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 0, 0);
+      buffer(gl.ELEMENT_ARRAY_BUFFER, idx);
+
+      this.vaoEdge = gl.createVertexArray(); gl.bindVertexArray(this.vaoEdge);
+      buffer(gl.ARRAY_BUFFER, new Float32Array([0, -1, 0, 1, 1, -1, 1, 1])); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      buffer(gl.ARRAY_BUFFER, edges);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.UNSIGNED_SHORT, false, 12, 0); gl.vertexAttribDivisor(1, 1);
+      gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.UNSIGNED_SHORT, false, 12, 6); gl.vertexAttribDivisor(2, 1);
+      gl.bindVertexArray(null);
+
+      this.colors();
+      this.listen();
+      this.resize();
+      this.ready = true;
+      this.draw();
+      this.host.classList.add('is-live');
+    }
+
+    colors() {
+      const bg = cssColor(this.host, 'var(--fig-bg)');
+      const dark = (bg[0] + bg[1] + bg[2]) / 3 < 0.4;
+      this.ink = cssColor(this.host, 'var(--fg)');
+      this.accent = cssColor(this.host, 'var(--accent)');
+      const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+      this.light = dark ? mix(bg, [1, 1, 1], 0.2) : mix(bg, [1, 1, 1], 0.72);
+      this.shade = dark ? mix(bg, [0, 0, 0], 0.35) : mix(bg, this.ink, 0.22);
+    }
+
+    resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(2, Math.round(this.canvas.clientWidth * dpr)), h = Math.max(2, Math.round(this.canvas.clientHeight * dpr));
+      if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
+      this.dpr = dpr; this.dirty = true;
+    }
+
+    draw() {
+      const gl = this.gl; if (!gl || !this.ready) return;
+      this.dirty = false;
+      const w = this.canvas.width, h = this.canvas.height;
+      const cy = Math.cos(this.yaw * RAD), sy = Math.sin(this.yaw * RAD), cp = Math.cos(this.pitch * RAD), sp = Math.sin(this.pitch * RAD);
+      // rows: screen right, screen up, towards the viewer (z is up in the model)
+      const R = [-sy, cy, 0, -sp * cy, -sp * sy, cp, cp * cy, cp * sy, sp];
+      const k = Math.min(w, h), s = 0.94 / this.radius, sx = (s * k) / w, sz = -1 / (this.radius * 1.05), sY = (s * k) / h;
+      const c = this.centre;
+      const t = [0, 1, 2].map((row) => -(R[row * 3] * c[0] + R[row * 3 + 1] * c[1] + R[row * 3 + 2] * c[2]));
+      const view = new Float32Array([
+        R[0] * sx, R[3] * sY, R[6] * sz, 0,
+        R[1] * sx, R[4] * sY, R[7] * sz, 0,
+        R[2] * sx, R[5] * sY, R[8] * sz, 0,
+        t[0] * sx, t[1] * sY, t[2] * sz, 1,
+      ]);
+      const rot = new Float32Array([R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]]);
+
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(0, 0, 0, 0); gl.clearDepth(1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+
+      const S = this.solid; gl.useProgram(S.p); gl.bindVertexArray(this.vaoSolid);
+      gl.uniformMatrix4fv(S.u.uView, false, view); gl.uniformMatrix3fv(S.u.uRot, false, rot);
+      gl.uniform3fv(S.u.uOrigin, this.origin); gl.uniform1f(S.u.uStep, this.step);
+      gl.uniform2f(S.u.uPixel, 2 / w, 2 / h);
+      gl.uniform3fv(S.u.uLight, this.light); gl.uniform3fv(S.u.uShade, this.shade); gl.uniform3fv(S.u.uInk, this.ink); gl.uniform3fv(S.u.uAccent, this.accent);
+      gl.uniform1f(S.u.uHot, this.hot);
+      // the solid, pushed back a touch so the edges drawn on it stay clear
+      gl.disable(gl.CULL_FACE); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
+      gl.uniform1f(S.u.uOutline, 0);
+      gl.drawElements(gl.TRIANGLES, this.nI, this.indexType, 0);
+      gl.disable(gl.POLYGON_OFFSET_FILL);
+      // the outline: the far side of the solid, swollen by a line's width
+      gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT);
+      gl.uniform1f(S.u.uOutline, 1.35 * this.dpr);
+      gl.drawElements(gl.TRIANGLES, this.nI, this.indexType, 0);
+      gl.disable(gl.CULL_FACE);
+
+      const E = this.edge; gl.useProgram(E.p); gl.bindVertexArray(this.vaoEdge);
+      gl.uniformMatrix4fv(E.u.uView, false, view);
+      gl.uniform3fv(E.u.uOrigin, this.origin); gl.uniform1f(E.u.uStep, this.step);
+      gl.uniform2f(E.u.uHalf, w / 2, h / 2); gl.uniform1f(E.u.uWidth, 1.15 * this.dpr); gl.uniform3fv(E.u.uInk, this.ink);
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.nE);
+      gl.bindVertexArray(null);
+
+      // keep the numbered dots on their points; a dot whose surface faces away is dimmed
+      for (const d of this.dots) {
+        const p = [d.at[0] - c[0], d.at[1] - c[1], d.at[2] - c[2]];
+        const x = (R[0] * p[0] + R[1] * p[1] + R[2] * p[2]) * sx, y = (R[3] * p[0] + R[4] * p[1] + R[5] * p[2]) * sY;
+        d.el.style.setProperty('--x', `${((x * 0.5 + 0.5) * 100).toFixed(2)}%`);
+        d.el.style.setProperty('--y', `${((0.5 - y * 0.5) * 100).toFixed(2)}%`);
+        if (d.n) d.el.classList.toggle('is-back', R[6] * d.n[0] + R[7] * d.n[1] + R[8] * d.n[2] < 0.05);
+      }
+    }
+
+    listen() {
+      const cv = this.canvas;
+      let last = null;
+      cv.addEventListener('pointerdown', (e) => { last = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); this.touched = true; });
+      cv.addEventListener('pointermove', (e) => {
+        if (!last || !cv.hasPointerCapture(e.pointerId)) return;
+        this.yaw -= (e.clientX - last[0]) * 0.45;
+        this.pitch = Math.max(-89, Math.min(89, this.pitch + (e.clientY - last[1]) * 0.45));
+        last = [e.clientX, e.clientY]; this.dirty = true;
+      });
+      const end = () => { last = null; };
+      cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+      cv.addEventListener('pointerenter', () => { this.hover = true; });
+      cv.addEventListener('pointerleave', () => { this.hover = false; });
+      cv.addEventListener('dblclick', () => { this.yaw = this.home.yaw; this.pitch = this.home.pitch; this.dirty = true; });
+      cv.addEventListener('keydown', (e) => {
+        const step = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
+        if (e.key === 'Home') { this.yaw = this.home.yaw; this.pitch = this.home.pitch; } else if (!step) return;
+        else { this.yaw += step[0]; this.pitch = Math.max(-89, Math.min(89, this.pitch + step[1])); }
+        e.preventDefault(); this.touched = true; this.dirty = true;
+      });
+      cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.ready = false; this.host.classList.remove('is-live'); });
+      new ResizeObserver(() => this.resize()).observe(cv);
+      // a legend entry lights up its body:  <li data-cad-part="1" data-cad-for="enclosure1">
+      const name = this.host.dataset.name;
+      document.querySelectorAll(`[data-cad-for="${name}"][data-cad-part]`).forEach((el) => {
+        const on = () => { this.hot = Number(el.dataset.cadPart); this.dirty = true; el.classList.add('is-on'); };
+        const off = () => { this.hot = -1; this.dirty = true; el.classList.remove('is-on'); };
+        el.addEventListener('pointerenter', on); el.addEventListener('pointerleave', off);
+        el.addEventListener('focus', on); el.addEventListener('blur', off);
+      });
+    }
+  }
+
+  let before = 0;
+  function frame(now) {
+    const dt = Math.min(0.1, (now - before) / 1000 || 0); before = now;
+    for (const v of viewers) {
+      if (!v.ready || !v.visible) continue;
+      if (v.spin && !v.touched && !v.hover) { v.yaw += dt * 7; v.dirty = true; }   // a slow turn until someone takes hold of it
+      if (v.dirty) v.draw();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = viewers.find((x) => x.host === e.target);
+      v.visible = e.isIntersecting;
+      if (e.isIntersecting && !v.started) { v.started = true; v.start().catch((err) => console.warn('CAD viewer:', err.message)); }
+      if (e.isIntersecting) v.dirty = true;
+    }
+  }, { rootMargin: '300px 0px' });
+  for (const host of hosts) { const v = new Viewer(host); viewers.push(v); io.observe(host); }
+  requestAnimationFrame(frame);
+  window.__cad = viewers;   // for the automated checks
+})();

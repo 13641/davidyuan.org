@@ -1,0 +1,165 @@
+/* Lightbox for project galleries (used with assets/js/gallery.js).
+   Kept separate so styles.css stays identical to the reference site, which
+   ships its lightbox script without these styles. Uses the same variables.
+   Nothing here changes how the page itself looks; it only styles the viewer
+   that opens when an image is clicked. */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--color-insignia);
+  color: var(--color-dark-text);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &.is-open {
+    opacity: 1;
+  }
+
+  button {
+    appearance: none;
+    background: none;
+    border: 0;
+    margin: 0;
+    padding: var(--unit-sm);
+    color: var(--color-dark-text-dim);
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-dark-text);
+    }
+
+    svg {
+      display: block;
+    }
+  }
+}
+
+.lightbox-track {
+  position: absolute;
+  inset: 0;
+}
+
+.lightbox-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--unit-xl);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+
+  &.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+.lightbox-close {
+  position: absolute;
+  top: var(--unit-base);
+  right: var(--unit-base);
+}
+
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev {
+  left: var(--unit-base);
+}
+
+.lightbox-next {
+  right: var(--unit-base);
+}
+
+.lightbox-pips {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--unit-lg);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--unit-xs);
+  padding: 0 var(--unit-base);
+}
+
+.lightbox .lightbox-pip {
+  padding: var(--unit-xs);
+
+  &::before {
+    content: "";
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+
+  &.is-current {
+    color: var(--color-dark-text);
+  }
+}
+
+/* Phones and tablets: swipe between images.
+   (The opposite of gallery.js's desktop test: hover-capable and 800px+.) */
+@media (hover: none), (max-width: 799.98px) {
+  .lightbox-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .lightbox-slide {
+    position: relative;
+    flex: 0 0 100%;
+    height: 100%;
+    padding: var(--unit-xl) var(--unit-base);
+    opacity: 1;
+    pointer-events: auto;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightbox-slide {
+    transition: none;
+  }
+}

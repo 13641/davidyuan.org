@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#3d4340">
+    <meta name="author" content="David Yuan">
+
+    <link rel="canonical" href="https://davidyuan.org/projects/mycotrace/">
+    <link rel="preload" href="../../assets/fonts/Archivo-Roman-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../sheet.css?605672414451468031" type="text/css">
+    <link rel="stylesheet" href="../../lightbox.css?605672414451468031" type="text/css">
+    <link rel="stylesheet" href="../../transitions.css?605672414451468031" type="text/css">
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="../../site.webmanifest">
+
+    <title>David Yuan · MycoTrace</title>
+    <meta name="description" content="MycoTrace: six Nixie tubes beside a pink oyster mushroom block, glowing with electrical changes inside the substrate, lived with in five homes and a shared workspace.">
+</head>
+
+<body class="sheet sheet--mycotrace" style="--bg:#f3efe6;--fg:#17130f;--dim:#786f63;--line:#d9d1c2;--panel:#e6dfd1;--accent:#ff6a2b;--ink:#17130f">
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail">
+  <a class="rail-name" href="../../" title="Back to the index">
+    <span>David Yuan</span>
+    Index
+  </a>
+  <nav aria-label="Works">
+    <ol>
+      <li><a href="../../projects/bloombeacon/"><b>01</b><span>BloomBeacon</span></a></li>
+      <li><a href="../../projects/mycotrace/" aria-current="page"><b>02</b><span>MycoTrace</span></a></li>
+      <li><a href="../../projects/recompass/"><b>03</b><span>Recompass</span></a></li>
+      <li><a href="../../projects/mycelial-rack/"><b>04</b><span>Mycelial Rack</span></a></li>
+      <li><a href="../../projects/atlas-of-the-unseen/"><b>05</b><span>Atlas of the Unseen</span></a></li>
+      <li><a href="../../projects/cutting-stone/"><b>06</b><span>Cutting Stone</span></a></li>
+    </ol>
+  </nav>
+  <a class="rail-about" href="../../about/"><span>About</span></a>
+</header>
+
+<main id="main" class="page" data-gallery>
+  <div class="bar">
+    <span class="bar-id">02<i>/06</i></span>
+    <span class="bar-title">MycoTrace</span>
+    <nav class="bar-nav" aria-label="On this page"><a href="#question">Question</a><a href="#device">Device</a><a href="#sensing">Sensing</a><a href="#digits">Digits</a><a href="#evaluation">Evaluation</a><a href="#study">Study</a><a href="#next">Next</a></nav>
+    <span class="bar-ctl">
+      <a href="../../projects/bloombeacon/" aria-label="Previous project: BloomBeacon" title="BloomBeacon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+      <a href="../../projects/recompass/" aria-label="Next project: Recompass" title="Recompass"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      <a href="../../" aria-label="Close and go back to the index" title="Index"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    </span>
+  </div>
+
+
+<header class="hero">
+  <img src="../../images/mycotrace/r0008305-1000.jpg" srcset="../../images/mycotrace/r0008305-500.jpg 500w, ../../images/mycotrace/r0008305-1000.jpg 1000w, ../../images/mycotrace/r0008305-2000.jpg 2000w" sizes="(min-width: 1000px) 90vw, 100vw" width="3360" height="2240" alt="A tall cluster of pink oyster mushrooms growing from a wrapped block on a sunny windowsill, behind six glowing Nixie tubes" class="hero-media" style="object-position:50% 46%" fetchpriority="high" decoding="async">
+  <div class="hero-over">
+    <div class="hero-top">
+      <div class="hero-tags"><span class="pill pill--line">Living materials</span><span class="pill pill--line">Embedded sensing</span><span class="pill pill--line">Ambient display</span><span class="pill pill--line">2026</span></div>
+      <p class="cap">Pink oyster mushroom, <i>Pleurotus djamor</i></p>
+    </div>
+    <h1 class="hero-title"><span class="fit">Myco<span class="ol">Trace</span></span></h1>
+  </div>
+</header>
+
+<div class="ticker is-accent" aria-hidden="true"><div class="ticker-track"><span>Six Nixie tubes</span><span>Five voltage differences + one impedance</span><span>Fourteen electrodes</span><span>About 170 V on the anodes</span><span>Three custom boards</span><span>Five homes and a shared workspace</span></div></div>
+
+<div class="intro row gap-l">
+  <div style="--c:1 / span 8">
+    <p class="lead">A mushroom block on a kitchen counter looks like a bag of dirt for days. Inside it, a fungus is spreading, drawing water and getting ready to fruit. <em>MycoTrace places six glowing Nixie tubes beside a pink oyster block.</em></p>
+    <div class="txt mt">
+      <p>Five digits follow voltage differences between electrode pairs placed in different regions of the colonized substrate. The sixth follows the block’s impedance.</p>
+      <p>Five people lived with it at home for a fruiting cycle, and one device also spent five to six days in a shared workspace. They kept diaries and photographs and talked with me afterwards. The numbers didn’t explain the fungus. They gave people something to come back to while nothing visible was happening, and something to argue with once the mushrooms took over.</p>
+    </div>
+  </div>
+  <div style="--c:9 / -1">
+    <dl class="spec"><dt>When</dt><dd>2025–2026. Device, deployments and paper: summer 2026</dd><dt>Lab</dt><dd>Actuated Experience Lab (AxLab), University of Chicago</dd><dt>Authors</dt><dd>David Dajun Yuan, Anup Sathya, Ken Nakagaki</dd><dt>My role</dt><dd>First author and lead. I designed the three boards in KiCad, wrote the firmware, grew the mushrooms, ran the time-lapse and electrical evaluations, ran the diary study and interviews, did the first-pass coding, and wrote the paper.</dd><dt>Media</dt><dd>Pink oyster grow blocks, EMG needle electrodes, ADS124S08 and ADS131M02 ADCs, AD9833 waveform generator, ESP32-S3, HV5622 drivers, six Nixie tubes, microSD logging, diaries, photographs, interviews</dd><dt>Status</dt><dd>Built and deployed in five homes and a shared workspace. Paper in revision</dd></dl>
+  </div>
+</div>
+
+<section id="question" class="sec">
+  <header class="sec-head row">
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">01</span><span class="pill">Question</span></p>
+    <h2 class="h2" style="--c:4 / -1">Presence is not perception</h2>
+  </header>
+
+  <div class="row gap-l">
+    <div style="--c:1 / span 7">
+      <p class="big">“For living things, as such, presence and human perceptibility are not the same thing.”</p>
+      <p class="cap dim" style="margin-top:.8rem">From the paper’s introduction</p>
+    </div>
+    <div style="--c:9 / -1">
+      <div class="txt">
+        <p>In a grow kit, most of the organism is mycelium inside an opaque block, while the visible mushroom is a brief structure made mostly of water. Misting wets the surface but says little about what happens inside. Between acts of care, the fungus keeps growing and the block keeps changing.</p>
+        <p>I wanted to know what happens when part of that hidden change is turned into something a person can glance at. The aim was not to explain the fungus, but to give attention a place to land.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-l">
+    <figure style="--c:1 / -1" class="rise">
+      <div class="lapse"><div class="lapse-f"><div class="lapse-i" style="background-image:url('../../images/mycotrace/timelapse-2000.jpg');background-position:0% 100%" role="img" aria-label="Hydrated block, 0 hours after hydration"></div><p class="cap"><b>0 h</b> <span class="dim">Hydrated block</span></p></div><div class="lapse-f"><div class="lapse-i" style="background-image:url('../../images/mycotrace/timelapse-2000.jpg');background-position:25% 100%" role="img" aria-label="Visible pins, 40 hours after hydration"></div><p class="cap"><b>40 h</b> <span class="dim">Visible pins</span></p></div><div class="lapse-f"><div class="lapse-i" style="background-image:url('../../images/mycotrace/timelapse-2000.jpg');background-position:50% 100%" role="img" aria-label="Cap formation, 64 hours after hydration"></div><p class="cap"><b>64 h</b> <span class="dim">Cap formation</span></p></div><div class="lapse-f"><div class="lapse-i" style="background-image:url('../../images/mycotrace/timelapse-2000.jpg');background-position:75% 100%" role="img" aria-label="Rapid elongation, 76 hours after hydration"></div><p class="cap"><b>76 h</b> <span class="dim">Rapid elongation</span></p></div><div class="lapse-f"><div class="lapse-i" style="background-image:url('../../images/mycotrace/timelapse-2000.jpg');background-position:100% 100%" role="img" aria-label="Maturation, 88 hours after hydration"></div><p class="cap"><b>88 h</b> <span class="dim">Maturation</span></p></div></div>
+      <div class="lapse-axis" aria-hidden="true">
+        <div class="lapse-quiet" style="--b:45.45%"><span class="cap">Almost nothing to see</span></div>
+        <i style="--x:0.00%"><span>0</span></i><i style="--x:45.45%"><span>40</span></i><i style="--x:72.73%"><span>64</span></i><i style="--x:86.36%"><span>76</span></i><i style="--x:100.00%"><span>88</span></i>
+        <p class="cap dim">hours after hydration</p>
+      </div>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 01</span><span class="fig-t">88 hours from hydrated block to mature cluster</span><span class="fig-d">Time-lapse of one block photographed every two minutes after hydration. Across five trials, pins appeared after 41.3 h on average (SD 7.2) and the mushrooms reached full size 55 h later (SD 9.5). For roughly the first two days, there is almost nothing to see.</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="row mt-l gap-l">
+    <div style="--c:1 / span 4">
+      <p class="cap dim">Research question</p>
+      <p class="lead" style="margin-top:.5rem">How do people notice a living mushroom substrate and interpret their care for it through an ambient display of its electrical changes?</p>
+    </div>
+    <div class="cards" style="--c:6 / -1">
+      <article class="card"><h3 class="card-h"><i>1</i>Make electrical change perceptible</h3><div class="card-b">Looking at the substrate, one can only read its color and shape for signs of growth. MycoTrace translates selected changes in electrical measurements into numerals beside the block, giving people something to notice before and alongside visible fruiting while the growing material stays in view.</div></article>
+      <article class="card"><h3 class="card-h"><i>2</i>Accompany cultivation over time</h3><div class="card-b">The display stays beside the same block from waiting for pins, through their emergence, to harvest. Always on between visits, it lets the meaning of a number change as growth gives people new things to observe.</div></article>
+    </div>
+  </div>
+
+</section>
+
+<section id="device" class="sec">
+  <header class="sec-head row">
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">02</span><span class="pill">Device</span></p>
+    <h2 class="h2" style="--c:4 / -1">One block, six digits</h2>
+  </header>
+
+  <div class="row">
+    <article class="card rise t-6" style="--c:1 / span 3"><h3 class="card-h"><i>1</i>Probe the living block</h3><figure class="ph gallery-item is-crop">
+  <span class="ph-c" style="aspect-ratio:4 / 3"><img src="../../images/mycotrace/step1-top-view-1000.jpg" srcset="../../images/mycotrace/step1-top-view-500.jpg 500w, ../../images/mycotrace/step1-top-view-1000.jpg 1000w, ../../images/mycotrace/step1-top-view-2000.jpg 2000w" sizes="(min-width: 900px) 45vw, 100vw" width="4032" height="3024" data-full="../../images/mycotrace/step1-top-view-2000.jpg" data-srcset="../../images/mycotrace/step1-top-view-500.jpg 500w, ../../images/mycotrace/step1-top-view-1000.jpg 1000w, ../../images/mycotrace/step1-top-view-2000.jpg 2000w" alt="Top view of the kit: a wrapped block with a row of yellow electrode connectors along one face and six tubes below" style="transform:scale(1.75);transform-origin:50% 56%" loading="lazy" decoding="async"></span>
+</figure><div class="card-b">Fourteen electrode connectors along one face of the wrapped block, with the six tubes below.</div></article>
+    <article class="card rise t-6" style="--c:4 / span 3"><h3 class="card-h"><i>2</i>Collect raw signals</h3><figure class="ph gallery-item is-crop on-white">
+  <span class="ph-c" style="aspect-ratio:4 / 3"><img src="../../images/mycotrace/step2-raw-voltage-1000.jpg" srcset="../../images/mycotrace/step2-raw-voltage-500.jpg 500w, ../../images/mycotrace/step2-raw-voltage-1000.jpg 1000w, ../../images/mycotrace/step2-raw-voltage-2000.jpg 2000w" sizes="(min-width: 900px) 23vw, 100vw" width="2318" height="1392" data-full="../../images/mycotrace/step2-raw-voltage-2000.jpg" data-srcset="../../images/mycotrace/step2-raw-voltage-500.jpg 500w, ../../images/mycotrace/step2-raw-voltage-1000.jpg 1000w, ../../images/mycotrace/step2-raw-voltage-2000.jpg 2000w" alt="Plot of raw voltage from one passive channel over six hours" loading="lazy" decoding="async"></span>
+</figure><div class="card-b">Raw voltage from one passive channel over six hours from visible pinning (mV); the dashed line marks a misting.</div></article>
+    <article class="card rise t-6" style="--c:7 / span 3"><h3 class="card-h"><i>3</i>Convert to digits</h3><figure class="ph gallery-item is-crop on-white">
+  <span class="ph-c" style="aspect-ratio:4 / 3"><img src="../../images/mycotrace/step3-digits-1000.jpg" srcset="../../images/mycotrace/step3-digits-500.jpg 500w, ../../images/mycotrace/step3-digits-1000.jpg 1000w, ../../images/mycotrace/step3-digits-2000.jpg 1294w" sizes="(min-width: 900px) 23vw, 100vw" width="1294" height="880" data-full="../../images/mycotrace/step3-digits-2000.jpg" data-srcset="../../images/mycotrace/step3-digits-500.jpg 500w, ../../images/mycotrace/step3-digits-1000.jpg 1000w, ../../images/mycotrace/step3-digits-2000.jpg 1294w" alt="Step plot of impedance-tube digits stepping down from 8 to 2 over 72 hours" loading="lazy" decoding="async"></span>
+</figure><div class="card-b">Impedance-tube digits replayed from the deployment logs over their final 72 hours (15-minute medians).</div></article>
+    <article class="card rise t-6" style="--c:10 / -1"><h3 class="card-h"><i>4</i>Show on Nixie tubes</h3><figure class="ph gallery-item is-crop">
+  <span class="ph-c" style="aspect-ratio:4 / 3"><img src="../../images/mycotrace/step4-tubes-1000.jpg" srcset="../../images/mycotrace/step4-tubes-500.jpg 500w, ../../images/mycotrace/step4-tubes-1000.jpg 1000w, ../../images/mycotrace/step4-tubes-2000.jpg 2000w" sizes="(min-width: 900px) 23vw, 100vw" width="2336" height="2064" data-full="../../images/mycotrace/step4-tubes-2000.jpg" data-srcset="../../images/mycotrace/step4-tubes-500.jpg 500w, ../../images/mycotrace/step4-tubes-1000.jpg 1000w, ../../images/mycotrace/step4-tubes-2000.jpg 2000w" alt="Six Nixie tubes glowing orange in front of the block" loading="lazy" decoding="async"></span>
+</figure><div class="card-b">All six tubes lit: five passive digits and, at right, the impedance digit.</div></article>
+  </div>
+
+  <div class="row mt-l gap-l" data-keys>
+    <figure class="plate is-line rise" style="--c:1 / span 8">
+      <div class="callouts crop-l" style="aspect-ratio:1380 / 1000">
+        <img src="../../images/mycotrace/3d1a0792-1000.jpg" srcset="../../images/mycotrace/3d1a0792-500.jpg 500w, ../../images/mycotrace/3d1a0792-1000.jpg 1000w, ../../images/mycotrace/3d1a0792-2000.jpg 2000w" sizes="(min-width: 900px) 60vw, 100vw" width="5472" height="3648" alt="The device from the front with its cover removed: six Nixie tubes on a board above the black shell, with two more circuit boards and cables inside" class="mult" loading="lazy" decoding="async">
+        <span class="hot" data-k="1" style="--x:72.83%;--y:33.00%">1</span><span class="hot" data-k="2" style="--x:71.74%;--y:59.00%">2</span><span class="hot" data-k="3" style="--x:47.46%;--y:57.00%">3</span><span class="hot" data-k="4" style="--x:61.23%;--y:61.20%">4</span><span class="hot" data-k="4" style="--x:55.07%;--y:71.20%">4</span><span class="hot" data-k="5" style="--x:43.48%;--y:79.70%">5</span><span class="hot" data-k="6" style="--x:36.96%;--y:72.70%">6</span><span class="hot" data-k="7" style="--x:18.48%;--y:46.60%">7</span><span class="hot" data-k="8" style="--x:9.78%;--y:62.00%">8</span>
+      </div>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 02</span><span class="fig-t">Front view, cover removed</span><span class="fig-d">The sensing board stands at the back of the shell, the control and power board lies on its floor, and the display board carries the six Nixie tubes on top.</span></figcaption>
+    </figure>
+    <div class="stick" style="--c:9 / -1">
+      <div class="txt">
+        <p>Five tubes follow the voltage drift between electrode pairs, each against its own six-hour range. The sixth starts at 9 and counts down as the block’s impedance rises.</p>
+        <p>Blocks were prepared with the electrodes already inserted, so living with one starts by plugging it in.</p>
+      </div>
+      <ol class="legend mt"><li data-k="1" tabindex="0"><span class="key">1</span><div><b>Electrodes</b><span>Tip-exposed EMG needle electrodes: five passive differential pairs and four impedance electrodes (two drive, two sense)</span></div></li><li data-k="2" tabindex="0"><span class="key">2</span><div><b>Sensing board</b><span>Custom PCB that stands upright at the back. Fourteen electrode inputs; passive about once a second, impedance once a minute</span></div></li><li data-k="3" tabindex="0"><span class="key">3</span><div><b>Sensors</b><span>ADS124S08 24-bit passive ADC, ADS131M02 impedance ADC, AD9833 100 Hz waveform generator</span></div></li><li data-k="4" tabindex="0"><span class="key">4</span><div><b>Microcontrollers</b><span>ESP32-S3-WROOM-1U for sensing and a XIAO ESP32-S3 for control, linked over wired UART</span></div></li><li data-k="5" tabindex="0"><span class="key">5</span><div><b>Control and power board</b><span>Custom PCB on the floor of the shell. Maps readings to digits 0–9 and logs every reading to microSD</span></div></li><li data-k="6" tabindex="0"><span class="key">6</span><div><b>Power supply</b><span>12 V DC input and regulated rails; a boost converter supplies about 170 V</span></div></li><li data-k="7" tabindex="0"><span class="key">7</span><div><b>Display board</b><span>Custom PCB carrying six Nixie tubes and two daisy-chained HV5622 drivers</span></div></li><li data-k="8" tabindex="0"><span class="key">8</span><div><b>Outer shell</b><span>3D-printed enclosure with a removable front cover</span></div></li></ol>
+    </div>
+  </div>
+
+  <div class="row mt-l gap-l" data-keys>
+    <figure class="plate rise" style="--c:1 / span 8">
+      <div class="cad callouts" data-cad="../../media/cad/enclosure1.bin?1029815373713774820" data-name="enclosure1" data-yaw="-45" data-pitch="35" style="aspect-ratio:16 / 10">
+  <canvas tabindex="0" role="img" aria-label="CAD model of the shell: a front compartment with a top plate pierced by six round openings and a separate front cover, and behind it an open tray. Drag to turn it; double-click to reset the view."></canvas>
+  <img src="../../images/mycotrace/cad-enclosure1-1000.png" srcset="../../images/mycotrace/cad-enclosure1-500.png 500w, ../../images/mycotrace/cad-enclosure1-1000.png 1000w, ../../images/mycotrace/cad-enclosure1-2000.png 1476w" sizes="(min-width: 900px) 60vw, 100vw" width="1476" height="922" alt="" class="cad-still" loading="lazy" decoding="async"><span class="hot" data-k="1" data-at="129,26,36" data-n="1,0,0">1</span><span class="hot" data-k="2" data-at="61.5,116.8,12.5" data-n="0,0,1">2</span><span class="hot" data-k="3" data-at="61.5,2,48.3" data-n="0,0,1">3</span><span class="hot" data-k="4" data-at="30,-14,24" data-n="0,-1,0">4</span>
+  <p class="cad-hint cap">Drag to turn</p>
+</div>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 03</span><span class="fig-t">The shell, in CAD</span><span class="fig-d">From my Fusion file. The shell measures 135 × 177 × 49 mm; the front cover is drawn a little apart from it, as it is in the file.</span></figcaption>
+    </figure>
+    <div class="stick" style="--c:9 / -1">
+      <div class="txt">
+        <p>The shell has two parts. The front part is for the electronics; the holder behind it is for the mycelium block.</p>
+      </div>
+      <ol class="legend mt">
+        <li data-k="1" tabindex="0"><span class="key">1</span><div><b>Front part</b><span>For the electronics</span></div></li>
+        <li data-k="2" tabindex="0"><span class="key">2</span><div><b>Holder</b><span>For the mycelium block</span></div></li>
+        <li data-k="3" tabindex="0" data-cad-for="enclosure1" data-cad-part="0"><span class="key">3</span><div><b>Top plate</b><span>Six openings for the Nixie tubes</span></div></li>
+        <li data-k="4" tabindex="0" data-cad-for="enclosure1" data-cad-part="1"><span class="key">4</span><div><b>Front cover</b><span>Removable</span></div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="row mt-l">
+    <figure class="rise t-6" style="--c:1 / span 6">
+      <div class="ph crop-r" style="aspect-ratio:1529 / 1000"><img src="../../images/mycotrace/device-design-1000.jpg" srcset="../../images/mycotrace/device-design-500.jpg 500w, ../../images/mycotrace/device-design-1000.jpg 1000w, ../../images/mycotrace/device-design-2000.jpg 2000w" sizes="(min-width: 1000px) 90vw, 100vw" width="4378" height="1389" alt="Top view of the mushroom block: passive electrode pairs numbered 1 to 5 with impedance electrodes between them, and the six tubes numbered 1 to 5 and I" loading="lazy" decoding="async"></div>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 04</span><span class="fig-t">Top view, electrode layout</span><span class="fig-d">Fourteen electrodes enter the block along one face. Each passive differential pair, numbered 1–5, is shown on the tube with the same number; the four impedance electrodes, marked in white between the pairs, are shown on tube I at right. Figure from the paper draft.</span></figcaption>
+    </figure>
+    <figure class="ph gallery-item is-crop t-6 rise" style="--c:7 / -1">
+  <span class="ph-c" style="aspect-ratio:1529 / 1000"><img src="../../images/mycotrace/r0002737-1000.jpg" srcset="../../images/mycotrace/r0002737-500.jpg 500w, ../../images/mycotrace/r0002737-1000.jpg 1000w, ../../images/mycotrace/r0002737-2000.jpg 2000w" sizes="(min-width: 900px) 45vw, 100vw" width="6000" height="4000" data-full="../../images/mycotrace/r0002737-2000.jpg" data-srcset="../../images/mycotrace/r0002737-500.jpg 500w, ../../images/mycotrace/r0002737-1000.jpg 1000w, ../../images/mycotrace/r0002737-2000.jpg 2000w" alt="Three circuit boards laid out on white paper: the sensing board with yellow electrode wires, the narrow control board and the display board with six tubes" loading="lazy" decoding="async"></span>
+  <figcaption class="fig-cap"><span class="fig-n">Fig. 05</span><span class="fig-t">Three custom boards</span><span class="fig-d">Sensing board: fourteen electrode leads, the two ADCs, the waveform generator and an ESP32-S3. Control board: a XIAO ESP32-S3 and the power supply. Display board: two HV5622 drivers beneath the six Nixie tubes.</span></figcaption>
+</figure>
+  </div>
+  <div class="row mt">
+    <figure class="ph gallery-item t-8 rise" style="--c:1 / span 8">
+  <img src="../../images/mycotrace/r0002735-1000.jpg" srcset="../../images/mycotrace/r0002735-500.jpg 500w, ../../images/mycotrace/r0002735-1000.jpg 1000w, ../../images/mycotrace/r0002735-2000.jpg 2000w" sizes="(min-width: 900px) 60vw, 100vw" width="3360" height="2240" data-full="../../images/mycotrace/r0002735-2000.jpg" data-srcset="../../images/mycotrace/r0002735-500.jpg 500w, ../../images/mycotrace/r0002735-1000.jpg 1000w, ../../images/mycotrace/r0002735-2000.jpg 2000w" alt="The sensing board from above, yellow electrode wires soldered along its edge; the silkscreen reads Living With Pink Oyster Mushroom, David Yuan" loading="lazy" decoding="async">
+  <figcaption class="fig-cap"><span class="fig-n">Fig. 06</span><span class="fig-t">Sensing board</span><span class="fig-d">The silkscreen along the bottom edge reads “Living With Pink Oyster Mushroom :) David Yuan.”</span></figcaption>
+</figure>
+    <figure class="ph gallery-item is-crop t-4 rise" style="--c:9 / -1">
+  <span class="ph-c" style="aspect-ratio:1 / 1"><img src="../../images/mycotrace/img-8129-1000.jpg" srcset="../../images/mycotrace/img-8129-500.jpg 500w, ../../images/mycotrace/img-8129-1000.jpg 1000w, ../../images/mycotrace/img-8129-2000.jpg 2000w" sizes="(min-width: 900px) 30vw, 100vw" width="4032" height="3024" data-full="../../images/mycotrace/img-8129-2000.jpg" data-srcset="../../images/mycotrace/img-8129-500.jpg 500w, ../../images/mycotrace/img-8129-1000.jpg 1000w, ../../images/mycotrace/img-8129-2000.jpg 2000w" alt="The six Nixie tubes glowing orange in a dark room" loading="lazy" decoding="async"></span>
+  <figcaption class="fig-cap"><span class="fig-n">Fig. 07</span><span class="fig-t">The glow itself</span><span class="fig-d">A Nixie tube stacks ten cathodes, so a scrolling digit changes depth as well as shape, and its orange light comes from electricity passing through gas.</span></figcaption>
+</figure>
+  </div>
+
+</section>
+
+<section id="sensing" class="sec">
+  <header class="sec-head row">
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">03</span><span class="pill">Sensing</span></p>
+    <h2 class="h2" style="--c:4 / -1">Two measurements, three boards</h2>
+  </header>
+
+  <div class="row gap-l">
+    <div class="stick" style="--c:1 / span 4">
+      <div class="txt">
+        <p>MycoTrace combines two established measurements. Passive recording follows the voltage difference between two electrodes in the colonized substrate; impedance actively measures how the material responds to an injected waveform. Each offers a different view of the block’s state.</p>
+        <p class="h3">Sampling</p>
+        <p>The sensing board reads the five passive channels about once per second and measures impedance about once per minute, pausing passive logging while it excites the block.</p>
+        <p class="h3">Limits of substrate sensing</p>
+        <p>The electrodes sit in the substrate, not inside fungal cells. A reading may include biological processes as well as hydration, ion movement, electrode contact and mechanical change, and misting or touch can move it too. The measurements make electrical change observable without resolving its causes.</p>
+        <p class="h3">Precedents</p>
+        <p>Phillips et al. recorded voltage between needle pairs 1–2 cm apart in <i>Pleurotus ostreatus</i> substrate, and Buffi et al. used fixed electrode pairs that <i>Fusarium oxysporum</i> grew into contact with. Both define a channel as the potential difference between two sites, as MycoTrace does. Where Phillips et al. swept impedance from 20 Hz to 300 kHz with an LCR meter, MycoTrace measures at a single 100 Hz frequency about once a minute.</p>
+      </div>
+    </div>
+    <div style="--c:5 / -1">
+      <figure class="plate rise">
+        <div class="chain"><p class="chain-l cap">Passive<br><span class="dim">one of five pairs</span></p><ol><li><b>Electrode pair</b><span>two sites in the substrate</span></li><li><b>Input filter</b><span>4.99 kΩ in series · 4.7 nF to ground · 47 nF across the pair</span></li><li><b>Bias</b><span>10 MΩ to the passive virtual ground</span></li><li><b>ADS124S08</b><span>amplifies and digitizes the difference</span></li><li><b>ESP32-S3</b><span>sensing board</span></li></ol></div>
+        <div class="chain"><p class="chain-l cap">Impedance<br><span class="dim">four electrodes</span></p><ol><li><b>AD9833</b><span>100 Hz waveform</span></li><li><b>Voltage follower</b><span>drives through 1 µF and 100 kΩ</span></li><li><b>The block</b><span>two drive and two sense electrodes</span></li><li><b>Buffers + shunt</b><span>TLV9062 buffers sense voltage; 10 kΩ senses current</span></li><li><b>ADS131M02</b><span>records both at once</span></li><li><b>ESP32-S3</b><span>calculates impedance</span></li></ol></div>
+        <div class="chain"><p class="chain-l cap">Control<br><span class="dim">and display</span></p><ol><li><b>Sensing ESP32-S3</b><span>runs both ADCs and the generator</span></li><li><b>Wired UART</b><span>every reading</span></li><li><b>XIAO ESP32-S3</b><span>logs to microSD over SPI</span></li><li><b>CD40109B</b><span>level shifter, 3.3 V logic to 12 V</span></li><li><b>2 × HV5622</b><span>daisy-chained drivers</span></li><li><b>Six Nixie tubes</b><span>ten cathodes each; anode rail about 170 V</span></li></ol></div>
+        <figcaption class="fig-cap"><span class="fig-n">Fig. 08</span><span class="fig-t">Signal chain</span><span class="fig-d">Redrawn from the schematics below. A 12 V supply powers the system.</span></figcaption>
+      </figure>
+      <div class="row mt" style="padding:0">
+        <figure class="rise" style="--c:1 / span 6"><figure class="ph gallery-item on-white">
+  <img src="../../images/mycotrace/schematic-sensing-1000.jpg" srcset="../../images/mycotrace/schematic-sensing-500.jpg 500w, ../../images/mycotrace/schematic-sensing-1000.jpg 1000w, ../../images/mycotrace/schematic-sensing-2000.jpg 2000w" sizes="(min-width: 900px) 30vw, 100vw" width="4717" height="1329" data-full="../../images/mycotrace/schematic-sensing-2000.jpg" data-srcset="../../images/mycotrace/schematic-sensing-500.jpg 500w, ../../images/mycotrace/schematic-sensing-1000.jpg 1000w, ../../images/mycotrace/schematic-sensing-2000.jpg 2000w" alt="Schematic of one passive electrode pair and of the impedance sensing circuit" loading="lazy" decoding="async">
+</figure><figcaption class="fig-cap"><span class="fig-n">Fig. 09</span><span class="fig-t">Sensing schematics</span><span class="fig-d">One of five passive pairs, and the impedance channel.</span></figcaption></figure>
+        <figure class="rise" style="--c:7 / -1"><figure class="ph gallery-item on-white">
+  <img src="../../images/mycotrace/schematic-control-1000.jpg" srcset="../../images/mycotrace/schematic-control-500.jpg 500w, ../../images/mycotrace/schematic-control-1000.jpg 1000w, ../../images/mycotrace/schematic-control-2000.jpg 2000w" sizes="(min-width: 900px) 30vw, 100vw" width="4598" height="1284" data-full="../../images/mycotrace/schematic-control-2000.jpg" data-srcset="../../images/mycotrace/schematic-control-500.jpg 500w, ../../images/mycotrace/schematic-control-1000.jpg 1000w, ../../images/mycotrace/schematic-control-2000.jpg 2000w" alt="Block schematic of the sensing microcontroller, main microcontroller, level shifter, two drivers and the six tubes" loading="lazy" decoding="async">
+</figure><figcaption class="fig-cap"><span class="fig-n">Fig. 10</span><span class="fig-t">Control and display</span><span class="fig-d">From the sensing board to the tubes.</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section id="digits" class="sec">
+  <header class="sec-head row">
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">04</span><span class="pill">Digits</span></p>
+    <h2 class="h2" style="--c:4 / -1">From signal to digit</h2>
+  </header>
+
+  <div class="row gap-l">
+    <p class="lead" style="--c:1 / span 8">None of the six tubes shows an absolute measurement. Each passive tube shows how far its channel has drifted against its own recent range, and the impedance tube shows <em>how far impedance has risen since the first reading.</em></p>
+  </div>
+  <div class="row mt gap-l">
+    <figure class="plate is-night replay rise" style="--c:1 / span 8" data-replay="../../media/mycotrace-replay.json">
+      <div class="tubes"><div class="tube">
+          <div class="nixie"><span>5</span></div>
+          <p class="cap">1</p>
+        </div><div class="tube">
+          <div class="nixie"><span>5</span></div>
+          <p class="cap">2</p>
+        </div><div class="tube">
+          <div class="nixie"><span>5</span></div>
+          <p class="cap">3</p>
+        </div><div class="tube">
+          <div class="nixie"><span>5</span></div>
+          <p class="cap">4</p>
+        </div><div class="tube">
+          <div class="nixie"><span>5</span></div>
+          <p class="cap">5</p>
+        </div><div class="tube is-imp">
+          <div class="nixie"><span>9</span></div>
+          <p class="cap">I</p>
+        </div></div>
+      <div class="replay-bar">
+        <button class="chip" type="button" data-toggle aria-pressed="false"><span>Play</span></button>
+        <div class="replay-track" data-track role="slider" tabindex="0" aria-label="Time in the recording, in hours" aria-valuemin="0" aria-valuemax="122" aria-valuenow="0"><b class="replay-fill"></b><i style="--x:0.00%"><span>Day 1</span></i><i style="--x:19.67%"><span>Day 2</span></i><i style="--x:39.35%"><span>Day 3</span></i><i style="--x:59.02%"><span>Day 4</span></i><i style="--x:78.70%"><span>Day 5</span></i><i style="--x:98.37%"></i></div>
+        <p class="cap replay-clock"><span data-o="clock">Hour 0</span> <span class="dim">of 122</span></p>
+      </div>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 11</span><span class="fig-t">Five days of digits</span><span class="fig-d">The digits one study device’s tubes showed over 122 hours with a participant, as it logged them to its SD card once a second. Replayed at 120 times the speed: one second here is two minutes there. Each change is drawn with the tube’s scroll through its ten cathodes.</span></figcaption>
+    </figure>
+    <div class="stick" style="--c:9 / -1">
+      <div class="txt">
+        <p class="h3">A moving baseline for each channel</p>
+        <p>Each minute the controller stores a channel’s average displacement from its first-minute zero. It takes the last six hours of those averages, finds the 5th and 95th percentiles, pads the span by 10% on each side (at least 25 µV) and sets target bounds. The bounds glide toward the targets with a 2-minute time constant when the range widens and 30 minutes when it narrows; the score is where the displacement sits between them.</p>
+        <p class="h3">Why every tube has its own scale</p>
+        <p>The five electrode pairs sit in different regions of the block, with different substrate conditions. A shared, fixed scale would let one or two channels dominate while the rest sat near zero; scaling each channel to its own recent history keeps every tube moving.</p>
+        <p class="h3">The impedance tube</p>
+        <p>It starts at 9 on the first valid reading and counts down to 0 at 185% of that value. The range came from five test cycles, in which impedance at harvest was about twice its starting value.</p>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-l">
+    <figure class="plate is-line rise" style="--c:1 / span 7">
+      <p class="cap dim" style="margin-bottom:.8rem">MainboardControl.ino · class PassiveDynamics</p>
+      <pre class="code"><code><span class="ln">357</span><span>score = clamp((displacement - low) / (high - low));</span>
+<span class="ln">358</span><span class="c">// Use the full 0..9 range after calibration. The dead band is in</span>
+<span class="ln">359</span><span class="c">// visible digit units.</span>
+<span class="ln">360</span><span><span class="k">const float</span> position = PASSIVE_MAX_DIGIT * score;</span>
+<span class="ln">361</span><span><span class="k">int</span> nextDigit = <span class="k">static_cast</span>&lt;<span class="k">int</span>&gt;(floorf(position + 0.5f));</span>
+<span class="ln">362</span><span><span class="k">if</span> (nextDigit &gt; digit &amp;&amp; position &lt; digit + 0.5f + PASSIVE_DIGIT_HYSTERESIS) nextDigit = digit;</span>
+<span class="ln">363</span><span><span class="k">if</span> (nextDigit &lt; digit &amp;&amp; position &gt; digit - 0.5f - PASSIVE_DIGIT_HYSTERESIS) nextDigit = digit;</span></code></pre>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 12</span><span class="fig-t">Seven lines of the controller</span><span class="fig-d">The score is rounded to a digit with a small dead band, and a new digit must repeat before it is shown.</span></figcaption>
+    </figure>
+    <figure class="rise" style="--c:8 / -1">
+      <figure class="ph gallery-item on-white">
+  <img src="../../images/mycotrace/display-replay-1000.jpg" srcset="../../images/mycotrace/display-replay-500.jpg 500w, ../../images/mycotrace/display-replay-1000.jpg 1000w, ../../images/mycotrace/display-replay-2000.jpg 2000w" sizes="(min-width: 900px) 38vw, 100vw" width="3450" height="1044" data-full="../../images/mycotrace/display-replay-2000.jpg" data-srcset="../../images/mycotrace/display-replay-500.jpg 500w, ../../images/mycotrace/display-replay-1000.jpg 1000w, ../../images/mycotrace/display-replay-2000.jpg 2000w" alt="Left: impedance-tube digits stepping down from 8 to 2 over 72 hours. Right: a blue heat map of passive-tube digits for Nate, Daisy, Michael, Gaby and the communal unit" loading="lazy" decoding="async">
+</figure>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 13</span><span class="fig-t">What participants saw, final 72 hours</span><span class="fig-d">Deployment logs replayed through the controller (15-minute medians, scrolling excluded). Left, the impedance tube steps down as measured impedance rises. Right, one band per deployment and one row per passive tube; darker blue means a higher digit. Because each channel is scaled to its own range, every tube keeps moving.</span></figcaption>
+    </figure>
+  </div>
+
+</section>
+
+<section id="evaluation" class="sec">
+  <header class="sec-head row">
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">05</span><span class="pill">Evaluation</span></p>
+    <h2 class="h2" style="--c:4 / -1">What the block did</h2>
+  </header>
+
+  <div class="row gap-l">
+    <div class="stats" style="--c:1 / -1">
+      <div class="stat"><b>41.3<small>h</small></b><span>to visible pins on average (SD 7.2), from five time-lapses</span></div>
+      <div class="stat"><b>+55<small>h</small></b><span>more to full size (SD 9.5)</span></div>
+      <div class="stat"><b>9–12<small>µV</small></b><span>voltage variation while growing, against about 3 µV on dry reference blocks</span></div>
+      <div class="stat"><b>5<small>of</small>5</b><span>logs in which impedance rose over the first 120 hours</span></div>
+    </div>
+  </div>
+  <div class="row mt-l">
+    <figure class="rise t-6" style="--c:1 / span 6">
+      <figure class="ph gallery-item on-white">
+  <img src="../../images/mycotrace/passive-voltage-1000.jpg" srcset="../../images/mycotrace/passive-voltage-500.jpg 500w, ../../images/mycotrace/passive-voltage-1000.jpg 1000w, ../../images/mycotrace/passive-voltage-2000.jpg 1904w" sizes="(min-width: 900px) 45vw, 100vw" width="1904" height="1024" data-full="../../images/mycotrace/passive-voltage-2000.jpg" data-srcset="../../images/mycotrace/passive-voltage-500.jpg 500w, ../../images/mycotrace/passive-voltage-1000.jpg 1000w, ../../images/mycotrace/passive-voltage-2000.jpg 1904w" alt="Line chart on a log scale: grey lines for individual channels, a black pooled median rising from about 3 to about 10 microvolts over 24 hours, and a flat blue dry-reference median near 3 microvolts" loading="lazy" decoding="async">
+</figure>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 14</span><span class="fig-t">Passive voltage, first 24 hours</span><span class="fig-d">Voltage variation in each five-minute window (95th minus 5th percentile, µV, log scale). Grey lines are the 25 channels from five deployments, black is their pooled median, and blue is the median of 15 channels on three dry blocks recorded after harvest. This is more variation during growth; it does not isolate fungal activity from water, ions, electrode contact or the room.</span></figcaption>
+    </figure>
+    <figure class="rise t-6" style="--c:7 / -1">
+      <figure class="ph gallery-item on-white">
+  <img src="../../images/mycotrace/impedance-1000.jpg" srcset="../../images/mycotrace/impedance-500.jpg 500w, ../../images/mycotrace/impedance-1000.jpg 1000w, ../../images/mycotrace/impedance-2000.jpg 1986w" sizes="(min-width: 900px) 45vw, 100vw" width="1986" height="1024" data-full="../../images/mycotrace/impedance-2000.jpg" data-srcset="../../images/mycotrace/impedance-500.jpg 500w, ../../images/mycotrace/impedance-1000.jpg 1000w, ../../images/mycotrace/impedance-2000.jpg 1986w" alt="Line chart of impedance magnitude at 100 hertz for five devices over 120 hours; the lines stay low and then rise steeply after about 72 hours" loading="lazy" decoding="async">
+</figure>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 15</span><span class="fig-t">Impedance at 100 Hz, first 120 hours</span><span class="fig-d">Impedance magnitude of the five participant devices (15-minute medians; the dotted segment bridges missing data). Despite different starting values and early dips, the trajectories generally rise, most steeply late in cultivation. Drying of the substrate as water moves into the fruiting bodies and evaporates is a plausible contributor, though water content was not measured.</span></figcaption>
+    </figure>
+  </div>
+
+</section>
+
+<section id="study" class="sec">
+  <header class="sec-head row">
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">06</span><span class="pill">Study</span></p>
+    <h2 class="h2" style="--c:4 / -1">Living with MycoTrace</h2>
+  </header>
+
+  <div class="row gap-l">
+    <div style="--c:1 / span 4">
+      <div class="txt">
+        <p>Five participants aged 20 to 29, none of whom had grown mushrooms before, each grew a block of pink oyster mushrooms at home across one fruiting cycle. One device also sat in a shared co-working space for five to six days beside a communal notebook.</p>
+        <p>Blocks were soaked and scratched the night before pickup with the electrodes already inserted, so participants only had to plug the device in. They were asked to mist twice a day and were told only that the five tubes on the left record electrical changes in the block, while the rightmost tube records impedance, which moisture may affect.</p>
+      </div>
+    </div>
+    <figure class="plate rise" style="--c:5 / -1">
+      <div class="days">
+        <div><p class="pill pill--fg">Day 1</p><p class="h3">Set up</p><p class="small">Receive the kit. Place it and power it.</p></div>
+        <div><p class="pill pill--fg">Days 1–5</p><p class="h3">Care, notice and document</p><p class="small">Live with the block and keep a daily diary and photo record. Repeated encounters and reflections.</p></div>
+        <div><p class="pill pill--fg">Day 6</p><p class="h3">Reflect</p><p class="small">Return for a final interview.</p></div>
+      </div>
+      <div class="days is-shared">
+        <div><p class="pill pill--line">Shared space</p></div>
+        <div><p class="small">A communal diary beside the device.</p></div>
+        <div><p class="small">A guided group reflection to close.</p></div>
+      </div>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 16</span><span class="fig-t">Study structure</span><span class="fig-d">Interviews of 10–15 minutes were recorded and transcribed. With the diaries and photographs, I coded them openly, and all authors refined the themes.</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="row mt-l">
+    <figure class="ph gallery-item t-8 rise" style="--c:1 / span 9">
+  <img src="../../images/mycotrace/home-1000.jpg" srcset="../../images/mycotrace/home-500.jpg 500w, ../../images/mycotrace/home-1000.jpg 1000w, ../../images/mycotrace/home-2000.jpg 2000w" sizes="(min-width: 900px) 68vw, 100vw" width="4687" height="1825" data-full="../../images/mycotrace/home-2000.jpg" data-srcset="../../images/mycotrace/home-500.jpg 500w, ../../images/mycotrace/home-1000.jpg 1000w, ../../images/mycotrace/home-2000.jpg 2000w" alt="Three homes: the device on a wooden table beside a countertop oven, on a coffee-bar table beside a milk frother, and among houseplants by a window" loading="lazy" decoding="async">
+  <figcaption class="fig-cap"><span class="fig-n">Fig. 17</span><span class="fig-t">Where it lived</span><span class="fig-d">On a wooden table beside a countertop oven, on a coffee-bar table, and among houseplants by a window. Placement was a negotiation between looks and the nearest outlet, and the device ended up on routes people already walked.</span></figcaption>
+</figure>
+    <figure class="rise t-4" style="--c:10 / -1">
+      <figure class="ph gallery-item is-crop">
+  <span class="ph-c" style="aspect-ratio:632 / 760"><img src="../../images/mycotrace/diary-questions-1000.jpg" srcset="../../images/mycotrace/diary-questions-500.jpg 500w, ../../images/mycotrace/diary-questions-1000.jpg 632w" sizes="(min-width: 900px) 23vw, 100vw" width="632" height="512" data-full="../../images/mycotrace/diary-questions-2000.jpg" data-srcset="../../images/mycotrace/diary-questions-500.jpg 500w, ../../images/mycotrace/diary-questions-1000.jpg 632w" alt="A notebook page with handwritten guiding questions" loading="lazy" decoding="async"></span>
+</figure>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 18</span><span class="fig-t">Diary prompts</span><span class="fig-d">Every notebook opened with guiding questions: What are you seeing? What do you notice first? What are you thinking about as you look at this? What do you think is going on? How does this make you feel? Does this remind you of something you’ve experienced?</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="row mt-l">
+    <div class="cards is-3" style="--c:1 / -1">
+      <article class="card"><h3 class="card-h"><i>1</i>Something to look at while nothing happened</h3><div class="card-b"><p>Before pinning, the glow and the moving digits reassured participants that the block was alive.</p><blockquote class="q">“It gave me something, like, solid to look at.”<cite>Michael</cite></blockquote></div></article>
+      <article class="card"><h3 class="card-h"><i>2</i>Reassurance is not trust</h3><div class="card-b"><p>Digits jumped when people watered or lifted the plastic. Falling digits were read as a countdown, death, sleep or a region done growing.</p><blockquote class="q">“So I wasn’t fully certain of trusting them.”<cite>Nate</cite></blockquote></div></article>
+      <article class="card"><h3 class="card-h"><i>3</i>Legible and illegible digits</h3><div class="card-b"><p>Participants read the impedance tube as a moisture gauge, while the five passive tubes invited their own theories about where and why the block was active.</p><blockquote class="q">“I know more about how to grow a mushroom because I have that kind of insight.”<cite>Gaby</cite></blockquote></div></article>
+      <article class="card"><h3 class="card-h"><i>4</i>Degrees of care</h3><div class="card-b"><p>The moisture digit helped people judge when care was enough, and it could feel like a verdict. For Nate, scrolling digits meant he had used enough water.</p><blockquote class="q">“Am I a bad parent if it reaches a certain number?”<cite>Daisy</cite></blockquote></div></article>
+      <article class="card"><h3 class="card-h"><i>5</i>The mushrooms taking over</h3><div class="card-b"><p>Once pins appeared, attention moved to the organism. When a digit and the mushrooms disagreed, participants believed the mushrooms.</p><blockquote class="q">“…once the mushroom grows, oh, it’s so pretty. So my attention changed.”<cite>Shared workspace</cite></blockquote></div></article>
+      <article class="card"><h3 class="card-h"><i>6</i>A social device</h3><div class="card-b"><p>Visitors asked about the glowing block, turning caregivers into its spokespeople and prompting them to look more closely themselves.</p><blockquote class="q">“Yo, you got to check out these mushrooms.”<cite>Michael</cite></blockquote></div></article>
+    </div>
+    <p class="small dim" style="--c:1 / -1">Participant names are pseudonyms; quotations are verbatim from interviews.</p>
+  </div>
+
+  <div class="row mt-l">
+    <figure class="ph gallery-item t-6 rise" style="--c:1 / span 6">
+  <img src="../../images/mycotrace/r0003473-1000.jpg" srcset="../../images/mycotrace/r0003473-500.jpg 500w, ../../images/mycotrace/r0003473-1000.jpg 1000w, ../../images/mycotrace/r0003473-2000.jpg 2000w" sizes="(min-width: 900px) 45vw, 100vw" width="3360" height="2240" data-full="../../images/mycotrace/r0003473-2000.jpg" data-srcset="../../images/mycotrace/r0003473-500.jpg 500w, ../../images/mycotrace/r0003473-1000.jpg 1000w, ../../images/mycotrace/r0003473-2000.jpg 2000w" alt="The device on a windowsill before fruiting: six glowing digits in front of a wrapped block with no mushrooms yet" loading="lazy" decoding="async">
+  <figcaption class="fig-cap"><span class="fig-n">Fig. 19</span><span class="fig-t">Before visible fruiting</span><span class="fig-d">For the first days the block looks like little more than discolored dirt. This is where making electrical change perceptible does most of its work: the glow and the moving digits give people something to notice while nothing seems to happen.</span></figcaption>
+</figure>
+    <figure class="ph gallery-item is-crop t-6 rise" style="--c:7 / -1">
+  <span class="ph-c" style="aspect-ratio:3 / 2"><img src="../../images/mycotrace/img-8074-1000.jpg" srcset="../../images/mycotrace/img-8074-500.jpg 500w, ../../images/mycotrace/img-8074-1000.jpg 1000w, ../../images/mycotrace/img-8074-2000.jpg 2000w" sizes="(min-width: 900px) 45vw, 100vw" width="3024" height="4032" data-full="../../images/mycotrace/img-8074-2000.jpg" data-srcset="../../images/mycotrace/img-8074-500.jpg 500w, ../../images/mycotrace/img-8074-1000.jpg 1000w, ../../images/mycotrace/img-8074-2000.jpg 2000w" alt="Orange-pink mushrooms fanning out behind the wired electrodes and six glowing tubes" loading="lazy" decoding="async"></span>
+  <figcaption class="fig-cap"><span class="fig-n">Fig. 20</span><span class="fig-t">Once the mushrooms took over</span><span class="fig-d">When pins appeared, attention moved to the organism and the tubes became supporting cast.</span></figcaption>
+</figure>
+  </div>
+
+</section>
+
+<section id="next" class="sec">
+  <header class="sec-head row">
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">07</span><span class="pill">Next</span></p>
+    <h2 class="h2" style="--c:4 / -1">What I would do next</h2>
+  </header>
+
+  <div class="row gap-l">
+    <ol class="steps is-wide" style="--c:1 / span 7">
+      <li><b>Electrode placement</b><span>Put electrodes in or on the fruiting body, with shielding and uninoculated controls, so the digits respond to more eventful signals.</span></li>
+      <li><b>The whole life cycle</b><span>Follow successive flushes and the dormant interval after harvest. That is when there is nothing to mist or photograph, and the tubes would be the only sign the block is not finished.</span></li>
+      <li><b>Calibration</b><span>Calibrate the moisture digit against measured water content, while keeping the passive digits open to interpretation.</span></li>
+    </ol>
+    <p class="lead" style="--c:9 / -1">It realizes what <i>Mycelial Rack</i> only imagined: <em>a fungus as a houseguest.</em></p>
+  </div>
+
+</section>
+
+
+  <a class="pager" href="../../projects/recompass/">
+    <span class="pager-k">Next <i>03/06</i></span>
+    <span class="pager-t">Recompass</span>
+    <span class="pager-a"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+  </a>
+  <footer class="colophon row">
+    <p style="--c:1 / span 7">Research at the Actuated Experience Lab, University of Chicago, with Anup Sathya and Ken Nakagaki. Plots, schematics and study figures are from the paper draft and my print portfolio; the other diagrams were redrawn for this page.</p>
+    <p style="--c:9 / -1">&copy; 2026 David Yuan · <a href="../../">Index</a> · <a href="../../about/">About</a></p>
+  </footer>
+</main>
+
+<script src="../../assets/js/gallery.js?605672414451468031" defer></script>
+<script src="../../assets/js/sheet.js?605672414451468031" defer></script>
+<script src="../../assets/js/fig-mycotrace.js?104161169708858399" defer></script>
+<script src="../../assets/js/cad.js?1029466425804090787" defer></script>
+</body>
+
+</html>

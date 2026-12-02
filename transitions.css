@@ -1,0 +1,68 @@
+/* Page-to-page motion (browsers without view transitions simply skip it).
+   Clicking a work on the index slides its sheet in from the right over 90% of
+   the window while the dark nav column narrows into the rail; closing a sheet
+   reverses it. Nothing here changes how a page looks once it has loaded. */
+
+@view-transition {
+  navigation: auto;
+}
+
+body > header,
+.rail {
+  view-transition-name: site-nav;
+}
+
+/* the light panel on the About page, and the sheet on a project page
+   (project pages also use <article> for small cards, so name only these two) */
+body > article,
+body > .page {
+  view-transition-name: sheet;
+}
+
+::view-transition-group(site-nav),
+::view-transition-group(sheet) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* keep the nav text from stretching while its column changes width */
+::view-transition-old(site-nav),
+::view-transition-new(site-nav) {
+  width: auto;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+
+::view-transition-old(sheet),
+::view-transition-new(sheet) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+/* a sheet that appears from nothing (index -> work) or leaves to nothing */
+::view-transition-new(sheet):only-child {
+  animation: sheet-in 0.5s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+::view-transition-old(sheet):only-child {
+  animation: sheet-out 0.4s cubic-bezier(0.5, 0, 0.8, 0.4) both;
+}
+
+@keyframes sheet-in {
+  from { transform: translateX(100%); }
+}
+
+@keyframes sheet-out {
+  to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
