@@ -315,6 +315,10 @@ body.sheet {
   background: #000;
 }
 .hero-media.is-contain { object-fit: contain; }
+/* a title picture that alternates with a second one: the second lies over the first and fades in and out */
+.hero--swap .hero-media--b { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; opacity: 0; animation: hero-swap 16s ease-in-out infinite; }
+@keyframes hero-swap { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero--swap .hero-media--b { animation: none; } }
 .hero-stage { position: relative; }
 .hero-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .hero-over {
