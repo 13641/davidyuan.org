@@ -563,10 +563,19 @@ svg.iso .f { stroke-width: 0.7px; }
 .is-dark .links a:hover, .links a:hover span:first-child { color: inherit; }
 .links a > span:first-child { font: 500 0.625rem/1.75 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .links svg { width: 0.8rem; height: 0.8rem; margin-top: 0.2rem; }
+/* a list of links that is the point of its section: larger, with more room in each row */
+.links--l { font-size: clamp(1.05rem, 1.55vw, 1.5rem); line-height: 1.2; letter-spacing: -0.01em; }
+.links--l a { grid-template-columns: minmax(4.5rem, 7.5rem) 1fr auto; align-items: baseline; padding: 1rem 0; }
+.links--l svg { width: 1rem; height: 1rem; margin-top: 0; align-self: center; }
 
-/* The band of colour under a hero. It used to carry a scrolling line of facts; now it is colour only. */
-.ticker { height: 2.4rem; background: var(--fg); }
-.ticker.is-accent { background: var(--accent); }
+/* The strip under a hero: one phrase per project, repeated, rolling slowly from right to left. */
+.ticker { overflow: hidden; background: var(--fg); color: var(--bg); font: 500 0.75rem/2.4rem var(--sans); font-stretch: 125%; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.ticker.is-accent { background: var(--accent); color: var(--ink); }
+.ticker-track { display: inline-flex; animation: ticker var(--dur, 60s) linear infinite; will-change: transform; }
+.ticker-track > span { padding-right: 2.5rem; }
+.ticker-track > span::after { content: "\2022"; padding-left: 2.5rem; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
 
 /* - A logarithmic scale strip ----------------------------------------------------- */
