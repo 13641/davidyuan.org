@@ -862,9 +862,11 @@ svg.iso .f { stroke-width: 0.7px; }
 
 /* - Atlas of the Unseen ------------------------------------------------------------------------ */
 
-.console { padding: 0; overflow: hidden; --bg: #050505; --fig-bg: #050505; background: #050505; }
+.console { padding: 0; overflow: hidden; --bg: #050505; --fig-bg: #050505; background: #050505; --track-h: 9.5rem; --btn-h: 4rem; }
 .console > .fig-cap { margin: 0; padding: 1rem clamp(1rem, 2vw, 1.75rem) 1.25rem; }
-.console-stage { position: relative; aspect-ratio: 2559 / 1300; overflow: hidden; background: #000; }
+/* the picture is kept low enough for it and the controller to be on screen together */
+.console-stage { position: relative; aspect-ratio: 2559 / 1300; overflow: hidden; background: #000; margin-inline: auto;
+  width: min(100%, calc(max(14rem, 100dvh - var(--bar) - var(--track-h) - var(--btn-h) - 5.25rem) * 2559 / 1300)); }
 .console-stage img {
   position: absolute; left: -5%; top: -5%; width: 110%; height: 110%; max-width: none; object-fit: cover;
   opacity: 0; transition: opacity 0.9s ease, transform 0.25s linear;
@@ -872,9 +874,9 @@ svg.iso .f { stroke-width: 0.7px; }
 }
 .console-stage img.is-on { opacity: 1; }
 .console-tag { position: absolute; left: 1rem; top: 0.9rem; padding: 0.3rem 0.45rem; background: rgb(0 0 0 / 0.55); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-radius: 3px; }
-.console-deck { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(12rem, 1fr); gap: clamp(1rem, 3vw, 3rem); padding: clamp(1rem, 2vw, 1.75rem); border-top: 1px solid var(--line); align-items: end; }
+.console-deck { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(13rem, 1fr); gap: clamp(0.75rem, 1.6vw, 1.5rem); padding: clamp(1rem, 2vw, 1.75rem); border-top: 1px solid var(--line); align-items: start; }
 .faders { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #000; border-radius: 3px; }
-.fader { display: grid; grid-template-rows: 9.5rem 2.1rem; gap: 4px; }
+.fader { display: grid; grid-template-rows: var(--track-h) var(--btn-h); gap: 4px; }
 .fader-track {
   position: relative; overflow: hidden; cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none;
   background: linear-gradient(to top, #7a1410 0 calc(var(--v) * 100%), #3a0705 calc(var(--v) * 100%) 100%);
@@ -885,7 +887,17 @@ svg.iso .f { stroke-width: 0.7px; }
 .fader button:hover { background: #7a1410; }
 .fader button[aria-pressed="true"] { background: #ff3b2f; }
 .fader:not(.is-on) .fader-track { opacity: 0.6; }
-.console-read .mono { margin: 0.35rem 0 0.9rem; font: 400 clamp(1rem, 1.7vw, 1.5rem)/1.1 var(--mono); color: #ff5a4f; font-variant-numeric: tabular-nums; }
+/* the two hints sit beside the two rows they explain: sliders above, buttons below */
+.console-how { display: grid; grid-template-rows: var(--track-h) var(--btn-h); gap: 4px; padding-block: 4px; }
+.how { display: flex; flex-direction: column; justify-content: center; gap: 0.3rem; min-width: 0; }
+.how--slide { justify-content: flex-end; padding-bottom: 0.6rem; }
+.how p { margin: 0; }
+.how-k { display: flex; align-items: center; gap: 0.6rem; font: 600 clamp(1rem, 1.5vw, 1.4rem)/1 var(--sans); font-stretch: 125%; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+.how-a { color: #ff5a4f; font-family: var(--mono); font-weight: 400; }
+.how-n { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: #ff3b2f; color: #050505; font: 600 0.72em/1 var(--mono); letter-spacing: 0; }
+.how-d { font-size: var(--t-small, 0.875rem); line-height: 1.35; color: var(--fg); max-width: 30ch; }
+.how-out { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.75rem; margin-top: 0.5rem !important; }
+.how-out .mono { font: 400 clamp(0.95rem, 1.3vw, 1.2rem)/1.1 var(--mono); color: #ff5a4f; font-variant-numeric: tabular-nums; }
 
 .flow { display: grid; gap: 0.75rem; }
 .flow-h { padding-top: 0.75rem; border-top: 1px dashed color-mix(in srgb, var(--fg) 45%, transparent); color: var(--dim); }
@@ -904,10 +916,15 @@ svg.iso .f { stroke-width: 0.7px; }
 
 @media (max-width: 899.98px) {
   .console-deck { grid-template-columns: 1fr; }
+  .console { --track-h: 7.5rem; --btn-h: 3.4rem; }
+  .console-how { grid-template-rows: auto; gap: 0.9rem; padding-block: 0.25rem 0; }   /* under the controller: press first, then slide */
+  .how--press { order: -1; }
+  .how--slide { padding-bottom: 0; }
+  .how-a { display: none; }
+  .how-d { max-width: none; }
   .flow-r { grid-template-columns: 1fr 1fr; }
   .flow-r li:nth-child(odd)::before, .flow-r li:nth-child(odd)::after { content: none; }
   .console-stage { aspect-ratio: 4 / 3; }
-  .fader { grid-template-rows: 7.5rem 2.1rem; }
 }
 
 /* - Cutting Stone ---------------------------------------------------------------------------------- */
