@@ -4,14 +4,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#a89a87">
+    <meta name="theme-color" content="#3d4340">
     <meta name="author" content="David Yuan">
 
     <link rel="canonical" href="https://davidyuan.org/projects/recompass/">
     <link rel="preload" href="../../assets/fonts/Archivo-Roman-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../sheet.css?434262113322976678" type="text/css">
-    <link rel="stylesheet" href="../../lightbox.css?434262113322976678" type="text/css">
-    <link rel="stylesheet" href="../../transitions.css?434262113322976678" type="text/css">
+    <link rel="stylesheet" href="../../sheet.css?571671526751553628" type="text/css">
+    <link rel="stylesheet" href="../../lightbox.css?571671526751553628" type="text/css">
+    <link rel="stylesheet" href="../../transitions.css?571671526751553628" type="text/css">
     <link rel="icon" href="../../favicon.ico" sizes="any">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="manifest" href="../../site.webmanifest">
@@ -20,7 +20,7 @@
     <meta name="description" content="Recompass: a compass that points to a place you choose instead of north. So far, a real needle steered by two coils printed inside a circuit board, designed and brought up in conversation with Claude Code.">
 </head>
 
-<body class="sheet sheet--recompass text-l" style="--bg:#e9ebe6;--fg:#0e1512;--dim:#59635d;--line:#cfd5ce;--panel:#dce0da;--accent:#0a7d57;--ink:#ffffff;--rail-bg:#a89a87;--rail-fg:#14110d;--rail-dim:#3b332a">
+<body class="sheet sheet--recompass text-l" style="--bg:#e9ebe6;--fg:#0e1512;--dim:#59635d;--line:#cfd5ce;--panel:#dce0da;--accent:#0a7d57;--ink:#ffffff">
 <a class="skip" href="#main">Skip to content</a>
 <header class="rail">
   <a class="rail-name" href="../../" title="Back to the index">
@@ -67,7 +67,10 @@
         </div>
     <ul class="hero-facts is-right">
       <li class="is-live"><b><span data-hero-phi>–</span><small>°</small></b><span>needle</span></li>
-      <li class="is-live is-pair"><div><b data-hero-x>–</b><span>sin θ · X coil</span></div><div><b data-hero-y>–</b><span>cos θ · Y coil</span></div></li>
+      <li class="is-live is-bars" role="img" aria-label="Two bars show the current in the two coils as the needle turns: the X coil follows sin θ and the Y coil follows cos θ.">
+        <div class="herobar" data-hero-bar="x"><div class="herobar-t"><i></i></div><span>X coil · sin θ</span></div>
+        <div class="herobar" data-hero-bar="y"><div class="herobar-t"><i></i></div><span>Y coil · cos θ</span></div>
+      </li>
     </ul>
   </div>
   <h1 class="hero-title"><span class="fit">Re<span class="ol">compass</span></span></h1>
@@ -732,9 +735,9 @@
   </footer>
 </main>
 
-<script src="../../assets/js/gallery.js?434262113322976678" defer></script>
-<script src="../../assets/js/sheet.js?434262113322976678" defer></script>
-<script src="../../assets/js/fig-recompass.js?100826488521773833" defer></script>
+<script src="../../assets/js/gallery.js?571671526751553628" defer></script>
+<script src="../../assets/js/sheet.js?571671526751553628" defer></script>
+<script src="../../assets/js/fig-recompass.js?162729955233141051" defer></script>
 </body>
 
 </html>

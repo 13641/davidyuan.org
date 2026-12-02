@@ -67,17 +67,25 @@
     if (v) el.addEventListener('click', () => { hold(v, !v.paused); el.dispatchEvent(new CustomEvent('held', { bubbles: true })); });
   });
 
-  // ---- hero: the needle's direction and the two coil values, read off the recording as it plays
+  // ---- hero: the needle's direction and the two coils' share of the field (two bars), read off the recording as it plays
   const heroVideo = $('.disc--hero video');
   if (heroVideo) {
-    const outPhi = $('[data-hero-phi]'); const outX = $('[data-hero-x]'); const outY = $('[data-hero-y]');
+    const outPhi = $('[data-hero-phi]');
+    // a bar grows from its middle: to the right for a positive value, to the left for a negative one
+    const heroBar = (name, v) => {
+      const el = $(`[data-hero-bar="${name}"]`); if (!el) return;
+      const fill = $('i', el);
+      fill.style.left = `${(v >= 0 ? 50 : 50 + v * 50).toFixed(2)}%`;
+      fill.style.width = `${(Math.abs(v) * 50).toFixed(2)}%`;
+      el.dataset.v = signed(v, 2);
+    };
     getData().then((d) => {
       const T = d.turn;
       onFrame(heroVideo, (t) => {
         const i = frameOf(t, T.fps, T.frames);
         if (outPhi) outPhi.textContent = pad3(T.phi[i]);
-        if (outX) outX.textContent = signed(Math.sin(T.theta[i] * rad), 2);
-        if (outY) outY.textContent = signed(Math.cos(T.theta[i] * rad), 2);
+        heroBar('x', Math.sin(T.theta[i] * rad));
+        heroBar('y', Math.cos(T.theta[i] * rad));
       });
     }).catch(() => {});
   }

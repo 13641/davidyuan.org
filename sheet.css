@@ -1082,8 +1082,12 @@ body.sheet.text-l {
 .hero-facts.is-right li > span { margin-left: auto; }
 .hero-facts .is-live b { font-variant-numeric: tabular-nums; }   /* these change 30 times a second: equal-width digits keep them still */
 .hero-facts .is-live b > span { display: inline-block; min-width: 1.95em; }
-.hero-facts .is-pair { display: flex; gap: clamp(0.9rem, 1.8vw, 1.75rem); justify-content: flex-end; }
-.hero-facts .is-pair b { font-size: clamp(1.35rem, 2.6vw, 2.6rem); min-width: 3.1em; }
+/* the two coils as two bars: each grows from its middle, right for a positive current and left for a negative one */
+.hero-facts .is-bars { display: grid; gap: clamp(0.7rem, 1.2vw, 1.1rem); width: clamp(9rem, 15vw, 15rem); }
+.herobar-t { position: relative; height: clamp(0.5rem, 0.8vw, 0.8rem); background: color-mix(in srgb, var(--fg) 14%, transparent); }
+.herobar-t::after { content: ""; position: absolute; left: 50%; top: -0.25rem; bottom: -0.25rem; width: 1px; background: var(--fg); }
+.herobar-t i { position: absolute; top: 0; bottom: 0; left: 50%; width: 0; background: var(--fg); }
+.hero-facts .is-bars .herobar > span { display: block; margin-top: 0.4rem; font-size: var(--t-small, 0.75rem); line-height: 1.3; color: var(--dim); }
 .hero--disc .hero-title { margin-top: clamp(0.25rem, 1vw, 1rem); }
 
 /* the process: whose work was whose, then the steps down a line */
@@ -1357,7 +1361,6 @@ body.sheet.text-l {
   .hero-facts.is-right { justify-items: start; text-align: left; }
   .hero-facts.is-right li { border-right: 0; border-left: 1px solid var(--fg); padding: 0.1rem 0 0.2rem 0.75rem; }
   .hero-facts.is-right li > span { margin-left: 0; }
-  .hero-facts .is-pair { justify-content: flex-start; }
   .hero-disc-top .cap { display: none; }
   .hand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .aim, .tour { grid-template-columns: minmax(0, 1fr); }
