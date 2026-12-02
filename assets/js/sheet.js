@@ -186,13 +186,6 @@
         else if (!e.isIntersecting) video.pause();
       }, { threshold: 0.25 }).observe(video);
     }
-    // frames in a storyboard jump the film to their moment
-    $$('[data-seek]').forEach((b) => b.addEventListener('click', () => {
-      video.currentTime = Number(b.dataset.seek);
-      wanted = true;
-      video.play().catch(() => {});
-      wrap.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
-    }));
     sync();
   });
 

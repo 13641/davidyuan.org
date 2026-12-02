@@ -651,7 +651,7 @@ svg.iso .f { stroke-width: 0.7px; }
     overflow: visible;
   }
   .rail-name { flex: none; }
-  .rail-name span { display: inline; margin-right: 0.5ch; }
+  .rail-name span { display: inline; }
   .rail nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .rail nav::-webkit-scrollbar { display: none; }
   .rail ol { display: flex; gap: 1rem; white-space: nowrap; }
@@ -767,11 +767,6 @@ svg.iso .f { stroke-width: 0.7px; }
 /* - Film strip: stills from a video; each jumps the film to its moment --------------- */
 
 .strip { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: var(--g); }
-.frame { appearance: none; display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.frame img { width: 100%; border-radius: 2px; transition: opacity 0.2s ease, outline-color 0.2s ease; outline: 1px solid transparent; outline-offset: 3px; }
-.frame:hover img, .frame:focus-visible img { outline-color: var(--accent); }
-.frame-t { display: flex; gap: 0.6rem; margin-top: 0.5rem; font-size: 0.75rem; line-height: 1.35; }
-.frame-t b { flex: none; font: 500 0.625rem/1.65 var(--mono); letter-spacing: 0.06em; color: var(--dim); }
 @media (max-width: 899.98px) { .strip { grid-template-columns: 1fr 1fr; } }
 
 /* - Image treatments ---------------------------------------------------------------------- */
@@ -974,7 +969,6 @@ body.sheet.text-l {
 .text-l .readout,
 .text-l .links,
 .text-l .stat span,
-.text-l .frame-t { font-size: var(--t-small); }
 .text-l .fig-cap { font-size: var(--t-cap); }
 .text-l .spec dt,
 .text-l .steps > li::before,
