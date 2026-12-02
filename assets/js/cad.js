@@ -197,6 +197,9 @@
       this.step = span / 65535; this.origin = min;
       this.centre = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2];
       this.radius = Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]) / 2;
+      // data-sphere="x,y,z,r": a closer sphere around the model than the one around its bounding box, worked out when the model was packed
+      const sphere = (this.host.dataset.sphere || '').split(',').map(Number);
+      if (sphere.length === 4 && sphere.every(Number.isFinite) && sphere[3] > 0) { this.centre = sphere.slice(0, 3); this.radius = sphere[3]; }
 
       this.solid = program(gl, VS_SOLID, FS_SOLID);
       this.edge = program(gl, VS_EDGE, FS_EDGE);

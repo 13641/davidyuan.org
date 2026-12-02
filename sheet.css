@@ -1030,7 +1030,12 @@ body.sheet.text-l {
 /* - CAD models that can be turned (assets/js/cad.js) ------------------------------------------------ */
 
 .cad { position: relative; aspect-ratio: var(--ratio, 4 / 3); }
-@media (max-width: 599.98px) { .cad[data-parts] { aspect-ratio: 1 / 1; } }   /* on a phone, a taller box: the parts to press are drawn larger */
+/* on a phone, a taller box: the parts to press are drawn larger. The line of help gets a strip of its own
+   under the drawing, because the model can reach every edge of a square picture. */
+@media (max-width: 599.98px) {
+  .cad[data-parts] { aspect-ratio: 10 / 11; }
+  .cad[data-parts] canvas, .cad[data-parts] .cad-still { height: calc(100% - 1.6rem); }
+}
 .cad canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; outline-offset: 4px; }
 .cad.is-over canvas { cursor: pointer; }
 .cad canvas:active { cursor: grabbing; }
