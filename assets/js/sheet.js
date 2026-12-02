@@ -226,9 +226,6 @@
     });
   });
 
-  // ---- tickers: repeat the text so the loop has no seam
-  $$('.ticker-track').forEach((track) => { track.innerHTML += track.innerHTML; });
-
   // ---- figures fade up as they arrive
   const rises = $$('.rise');
   if (rises.length && 'IntersectionObserver' in window && !reduced.matches) {
