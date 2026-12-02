@@ -564,14 +564,9 @@ svg.iso .f { stroke-width: 0.7px; }
 .links a > span:first-child { font: 500 0.625rem/1.75 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
 .links svg { width: 0.8rem; height: 0.8rem; margin-top: 0.2rem; }
 
-/* The strip of facts under a hero: a still band of colour. It used to scroll; now the facts sit in a row
-   that wraps inside the band, lined up with the page margin. */
-.ticker { background: var(--fg); color: var(--bg); padding: 0.7rem var(--m); font: 500 0.75rem/1.7 var(--sans); font-stretch: 125%; letter-spacing: 0.06em; text-transform: uppercase; }
-.ticker.is-accent { background: var(--accent); color: var(--ink); }
-.ticker-track { text-wrap: balance; }                                   /* rows of about the same length */
-.ticker-track > span { display: inline-block; max-width: 100%; margin-right: 2rem; padding-left: 1.3em; text-indent: -1.3em; vertical-align: top; }
-.ticker-track > span:last-child { margin-right: 0; }
-.ticker-track > span::before { content: "\2022"; display: inline-block; width: 1.3em; text-indent: 0; }   /* a fact that runs over keeps its second line clear of the dot */
+/* The band of colour under a hero. It used to carry a scrolling line of facts; now it is colour only. */
+.ticker { height: 2.4rem; background: var(--fg); }
+.ticker.is-accent { background: var(--accent); }
 
 
 /* - A logarithmic scale strip ----------------------------------------------------- */
