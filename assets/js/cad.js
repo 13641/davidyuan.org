@@ -2,8 +2,9 @@
 // Markup:  <div class="cad" data-cad="…/model.bin" data-yaw="-45" data-pitch="35"> <canvas> <img class="cad-still"> </div>
 // The model file comes from _src/tools/cad_pack.js: the mesh Fusion draws, its true surface
 // normals and its sharp edges. Drawn here as a softly shaded solid with ink outlines, in the
-// page's own colors. Drag to turn, double-click to reset. Needs WebGL2; without it the still
-// picture underneath stays.
+// page's own colors; with data-style="wire" as a wireframe instead: no surfaces, every edge
+// drawn, the ones behind a surface fainter. Drag to turn, double-click to reset. Needs WebGL2;
+// without it the still picture underneath stays.
 (() => {
   const hosts = [...document.querySelectorAll('[data-cad]')];
   if (!hosts.length) return;
@@ -58,8 +59,8 @@
     }`;
   const FS_EDGE = `#version 300 es
     precision highp float;
-    uniform vec3 uInk; out vec4 color;
-    void main() { color = vec4(uInk, 1.0); }`;
+    uniform vec3 uInk; uniform float uAlpha; out vec4 color;
+    void main() { color = vec4(uInk * uAlpha, uAlpha); }`;
 
   function program(gl, vs, fs) {
     const p = gl.createProgram();
@@ -99,6 +100,7 @@
       // numbered dots pinned to points on the model:  <span class="hot" data-at="x,y,z" data-n="0,0,1">1</span>  (millimetres)
       this.dots = [...host.querySelectorAll('[data-at]')].map((el) => ({ el, at: el.dataset.at.split(',').map(Number), n: el.dataset.n ? el.dataset.n.split(',').map(Number) : null }));
       this.spin = !reduced.matches && host.dataset.spin !== 'off';
+      this.wire = host.dataset.style === 'wire';
     }
 
     async start() {
@@ -203,21 +205,33 @@
       gl.uniform2f(S.u.uPixel, 2 / w, 2 / h);
       gl.uniform3fv(S.u.uLight, this.light); gl.uniform3fv(S.u.uShade, this.shade); gl.uniform3fv(S.u.uInk, this.ink); gl.uniform3fv(S.u.uAccent, this.accent);
       gl.uniform1f(S.u.uHot, this.hot);
-      // the solid, pushed back a touch so the edges drawn on it stay clear
+      // the solid, pushed back a touch so the edges drawn on it stay clear.
+      // As a wireframe it is not painted at all: it only records which lines lie behind a surface.
+      if (this.wire) gl.colorMask(false, false, false, false);
       gl.disable(gl.CULL_FACE); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
       gl.uniform1f(S.u.uOutline, 0);
       gl.drawElements(gl.TRIANGLES, this.nI, this.indexType, 0);
       gl.disable(gl.POLYGON_OFFSET_FILL);
+      gl.colorMask(true, true, true, true);
       // the outline: the far side of the solid, swollen by a line's width
       gl.enable(gl.CULL_FACE); gl.cullFace(gl.FRONT);
-      gl.uniform1f(S.u.uOutline, 1.35 * this.dpr);
+      gl.uniform1f(S.u.uOutline, (this.wire ? 1.0 : 1.35) * this.dpr);
       gl.drawElements(gl.TRIANGLES, this.nI, this.indexType, 0);
       gl.disable(gl.CULL_FACE);
 
       const E = this.edge; gl.useProgram(E.p); gl.bindVertexArray(this.vaoEdge);
       gl.uniformMatrix4fv(E.u.uView, false, view);
       gl.uniform3fv(E.u.uOrigin, this.origin); gl.uniform1f(E.u.uStep, this.step);
-      gl.uniform2f(E.u.uHalf, w / 2, h / 2); gl.uniform1f(E.u.uWidth, 1.15 * this.dpr); gl.uniform3fv(E.u.uInk, this.ink);
+      gl.uniform2f(E.u.uHalf, w / 2, h / 2); gl.uniform3fv(E.u.uInk, this.ink);
+      if (this.wire) {
+        // every edge, faintly and through the surfaces: the ones that are hidden stay like this
+        gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.uniform1f(E.u.uWidth, 0.85 * this.dpr); gl.uniform1f(E.u.uAlpha, 0.2);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.nE);
+        gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST);
+      }
+      // the edges in view, at full strength
+      gl.uniform1f(E.u.uWidth, (this.wire ? 1.0 : 1.15) * this.dpr); gl.uniform1f(E.u.uAlpha, 1);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.nE);
       gl.bindVertexArray(null);
 

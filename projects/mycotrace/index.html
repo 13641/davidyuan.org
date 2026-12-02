@@ -43,7 +43,7 @@
   <div class="bar">
     <span class="bar-id">02<i>/06</i></span>
     <span class="bar-title">MycoTrace</span>
-    <nav class="bar-nav" aria-label="On this page"><a href="#question">Question</a><a href="#device">Device</a><a href="#sensing">Sensing</a><a href="#digits">Digits</a><a href="#evaluation">Evaluation</a><a href="#study">Study</a><a href="#next">Next</a></nav>
+    <nav class="bar-nav" aria-label="On this page"><a href="#question">Question</a><a href="#device">Device</a><a href="#sensing">Sensing</a><a href="#evaluation">Evaluation</a><a href="#study">Study</a><a href="#next">Next</a></nav>
     <span class="bar-ctl">
       <a href="../../projects/bloombeacon/" aria-label="Previous project: BloomBeacon" title="BloomBeacon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
       <a href="../../projects/recompass/" aria-label="Next project: Recompass" title="Recompass"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
@@ -81,7 +81,7 @@
 <section id="question" class="sec">
   <header class="sec-head row">
     <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">01</span><span class="pill">Question</span></p>
-    <h2 class="h2" style="--c:4 / -1">Presence is not perception</h2>
+    <h2 class="h2" style="--c:4 / -1">How can we notice the “livingness” of objects around us?</h2>
   </header>
 
   <div class="row gap-l">
@@ -124,8 +124,8 @@
 
 <section id="device" class="sec">
   <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">02</span><span class="pill">Device</span></p>
-    <h2 class="h2" style="--c:4 / -1">One block, six digits</h2>
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">02</span></p>
+    <h2 class="h2" style="--c:4 / -1">Device</h2>
   </header>
 
   <div class="row">
@@ -243,79 +243,9 @@
 
 </section>
 
-<section id="digits" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">04</span><span class="pill">Digits</span></p>
-    <h2 class="h2" style="--c:4 / -1">From signal to digit</h2>
-  </header>
-
-  <div class="row gap-l">
-    <p class="lead" style="--c:1 / span 8">None of the six tubes shows an absolute measurement. Each passive tube shows how far its channel has drifted against its own recent range, and the impedance tube shows <em>how far impedance has risen since the first reading.</em></p>
-  </div>
-  <div class="row mt gap-l">
-    <figure class="plate is-night replay rise" style="--c:1 / span 8" data-replay="../../media/mycotrace-replay.json">
-      <div class="tubes"><div class="tube">
-          <div class="nixie"><span>5</span></div>
-          <p class="cap">1</p>
-        </div><div class="tube">
-          <div class="nixie"><span>5</span></div>
-          <p class="cap">2</p>
-        </div><div class="tube">
-          <div class="nixie"><span>5</span></div>
-          <p class="cap">3</p>
-        </div><div class="tube">
-          <div class="nixie"><span>5</span></div>
-          <p class="cap">4</p>
-        </div><div class="tube">
-          <div class="nixie"><span>5</span></div>
-          <p class="cap">5</p>
-        </div><div class="tube is-imp">
-          <div class="nixie"><span>9</span></div>
-          <p class="cap">I</p>
-        </div></div>
-      <div class="replay-bar">
-        <button class="chip" type="button" data-toggle aria-pressed="false"><span>Play</span></button>
-        <div class="replay-track" data-track role="slider" tabindex="0" aria-label="Time in the recording, in hours" aria-valuemin="0" aria-valuemax="122" aria-valuenow="0"><b class="replay-fill"></b><i style="--x:0.00%"><span>Day 1</span></i><i style="--x:19.67%"><span>Day 2</span></i><i style="--x:39.35%"><span>Day 3</span></i><i style="--x:59.02%"><span>Day 4</span></i><i style="--x:78.70%"><span>Day 5</span></i><i style="--x:98.37%"></i></div>
-        <p class="cap replay-clock"><span data-o="clock">Hour 0</span> <span class="dim">of 122</span></p>
-      </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 11</span><span class="fig-t">Five days of digits</span><span class="fig-d">The digits one study device’s tubes showed over 122 hours with a participant, as it logged them to its SD card once a second. Replayed at 120 times the speed: one second here is two minutes there. Each change is drawn with the tube’s scroll through its ten cathodes.</span></figcaption>
-    </figure>
-    <div class="stick" style="--c:9 / -1">
-      <div class="txt">
-        <p class="h3">A moving baseline for each channel</p>
-        <p>Each minute the controller stores a channel’s average displacement from its first-minute zero. It takes the last six hours of those averages, finds the 5th and 95th percentiles, pads the span by 10% on each side (at least 25 µV) and sets target bounds. The bounds glide toward the targets with a 2-minute time constant when the range widens and 30 minutes when it narrows; the score is where the displacement sits between them.</p>
-        <p class="h3">Why every tube has its own scale</p>
-        <p>The five electrode pairs sit in different regions of the block, with different substrate conditions. A shared, fixed scale would let one or two channels dominate while the rest sat near zero; scaling each channel to its own recent history keeps every tube moving.</p>
-        <p class="h3">The impedance tube</p>
-        <p>It starts at 9 on the first valid reading and counts down to 0 at 185% of that value. The range came from five test cycles, in which impedance at harvest was about twice its starting value.</p>
-      </div>
-    </div>
-  </div>
-  <div class="row mt-l">
-    <figure class="plate is-line rise" style="--c:1 / span 7">
-      <p class="cap dim" style="margin-bottom:.8rem">MainboardControl.ino · class PassiveDynamics</p>
-      <pre class="code"><code><span class="ln">357</span><span>score = clamp((displacement - low) / (high - low));</span>
-<span class="ln">358</span><span class="c">// Use the full 0..9 range after calibration. The dead band is in</span>
-<span class="ln">359</span><span class="c">// visible digit units.</span>
-<span class="ln">360</span><span><span class="k">const float</span> position = PASSIVE_MAX_DIGIT * score;</span>
-<span class="ln">361</span><span><span class="k">int</span> nextDigit = <span class="k">static_cast</span>&lt;<span class="k">int</span>&gt;(floorf(position + 0.5f));</span>
-<span class="ln">362</span><span><span class="k">if</span> (nextDigit &gt; digit &amp;&amp; position &lt; digit + 0.5f + PASSIVE_DIGIT_HYSTERESIS) nextDigit = digit;</span>
-<span class="ln">363</span><span><span class="k">if</span> (nextDigit &lt; digit &amp;&amp; position &gt; digit - 0.5f - PASSIVE_DIGIT_HYSTERESIS) nextDigit = digit;</span></code></pre>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 12</span><span class="fig-t">Seven lines of the controller</span><span class="fig-d">The score is rounded to a digit with a small dead band, and a new digit must repeat before it is shown.</span></figcaption>
-    </figure>
-    <figure class="rise" style="--c:8 / -1">
-      <figure class="ph gallery-item on-white">
-  <img src="../../images/mycotrace/display-replay-1000.jpg" srcset="../../images/mycotrace/display-replay-500.jpg 500w, ../../images/mycotrace/display-replay-1000.jpg 1000w, ../../images/mycotrace/display-replay-2000.jpg 2000w" sizes="(min-width: 900px) 38vw, 100vw" width="3450" height="1044" data-full="../../images/mycotrace/display-replay-2000.jpg" data-srcset="../../images/mycotrace/display-replay-500.jpg 500w, ../../images/mycotrace/display-replay-1000.jpg 1000w, ../../images/mycotrace/display-replay-2000.jpg 2000w" alt="Left: impedance-tube digits stepping down from 8 to 2 over 72 hours. Right: a blue heat map of passive-tube digits for Nate, Daisy, Michael, Gaby and the communal unit" loading="lazy" decoding="async">
-</figure>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 13</span><span class="fig-t">What participants saw, final 72 hours</span><span class="fig-d">Deployment logs replayed through the controller (15-minute medians, scrolling excluded). Left, the impedance tube steps down as measured impedance rises. Right, one band per deployment and one row per passive tube; darker blue means a higher digit. Because each channel is scaled to its own range, every tube keeps moving.</span></figcaption>
-    </figure>
-  </div>
-
-</section>
-
 <section id="evaluation" class="sec">
   <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">05</span><span class="pill">Evaluation</span></p>
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">04</span><span class="pill">Evaluation</span></p>
     <h2 class="h2" style="--c:4 / -1">What the block did</h2>
   </header>
 
@@ -332,13 +262,13 @@
       <figure class="ph gallery-item on-white">
   <img src="../../images/mycotrace/passive-voltage-1000.jpg" srcset="../../images/mycotrace/passive-voltage-500.jpg 500w, ../../images/mycotrace/passive-voltage-1000.jpg 1000w, ../../images/mycotrace/passive-voltage-2000.jpg 1904w" sizes="(min-width: 900px) 45vw, 100vw" width="1904" height="1024" data-full="../../images/mycotrace/passive-voltage-2000.jpg" data-srcset="../../images/mycotrace/passive-voltage-500.jpg 500w, ../../images/mycotrace/passive-voltage-1000.jpg 1000w, ../../images/mycotrace/passive-voltage-2000.jpg 1904w" alt="Line chart on a log scale: grey lines for individual channels, a black pooled median rising from about 3 to about 10 microvolts over 24 hours, and a flat blue dry-reference median near 3 microvolts" loading="lazy" decoding="async">
 </figure>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 14</span><span class="fig-t">Passive voltage, first 24 hours</span><span class="fig-d">Voltage variation in each five-minute window (95th minus 5th percentile, µV, log scale). Grey lines are the 25 channels from five deployments, black is their pooled median, and blue is the median of 15 channels on three dry blocks recorded after harvest. This is more variation during growth; it does not isolate fungal activity from water, ions, electrode contact or the room.</span></figcaption>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 11</span><span class="fig-t">Passive voltage, first 24 hours</span><span class="fig-d">Voltage variation in each five-minute window (95th minus 5th percentile, µV, log scale). Grey lines are the 25 channels from five deployments, black is their pooled median, and blue is the median of 15 channels on three dry blocks recorded after harvest. This is more variation during growth; it does not isolate fungal activity from water, ions, electrode contact or the room.</span></figcaption>
     </figure>
     <figure class="rise t-6" style="--c:7 / -1">
       <figure class="ph gallery-item on-white">
   <img src="../../images/mycotrace/impedance-1000.jpg" srcset="../../images/mycotrace/impedance-500.jpg 500w, ../../images/mycotrace/impedance-1000.jpg 1000w, ../../images/mycotrace/impedance-2000.jpg 1986w" sizes="(min-width: 900px) 45vw, 100vw" width="1986" height="1024" data-full="../../images/mycotrace/impedance-2000.jpg" data-srcset="../../images/mycotrace/impedance-500.jpg 500w, ../../images/mycotrace/impedance-1000.jpg 1000w, ../../images/mycotrace/impedance-2000.jpg 1986w" alt="Line chart of impedance magnitude at 100 hertz for five devices over 120 hours; the lines stay low and then rise steeply after about 72 hours" loading="lazy" decoding="async">
 </figure>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 15</span><span class="fig-t">Impedance at 100 Hz, first 120 hours</span><span class="fig-d">Impedance magnitude of the five participant devices (15-minute medians; the dotted segment bridges missing data). Despite different starting values and early dips, the trajectories generally rise, most steeply late in cultivation. Drying of the substrate as water moves into the fruiting bodies and evaporates is a plausible contributor, though water content was not measured.</span></figcaption>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 12</span><span class="fig-t">Impedance at 100 Hz, first 120 hours</span><span class="fig-d">Impedance magnitude of the five participant devices (15-minute medians; the dotted segment bridges missing data). Despite different starting values and early dips, the trajectories generally rise, most steeply late in cultivation. Drying of the substrate as water moves into the fruiting bodies and evaporates is a plausible contributor, though water content was not measured.</span></figcaption>
     </figure>
   </div>
 
@@ -346,7 +276,7 @@
 
 <section id="study" class="sec">
   <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">06</span><span class="pill">Study</span></p>
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">05</span><span class="pill">Study</span></p>
     <h2 class="h2" style="--c:4 / -1">Living with MycoTrace</h2>
   </header>
 
@@ -368,20 +298,20 @@
         <div><p class="small">A communal diary beside the device.</p></div>
         <div><p class="small">A guided group reflection to close.</p></div>
       </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 16</span><span class="fig-t">Study structure</span><span class="fig-d">Interviews of 10–15 minutes were recorded and transcribed. With the diaries and photographs, I coded them openly, and all authors refined the themes.</span></figcaption>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 13</span><span class="fig-t">Study structure</span><span class="fig-d">Interviews of 10–15 minutes were recorded and transcribed. With the diaries and photographs, I coded them openly, and all authors refined the themes.</span></figcaption>
     </figure>
   </div>
 
   <div class="row mt-l">
     <figure class="ph gallery-item t-8 rise" style="--c:1 / span 9">
   <img src="../../images/mycotrace/home-1000.jpg" srcset="../../images/mycotrace/home-500.jpg 500w, ../../images/mycotrace/home-1000.jpg 1000w, ../../images/mycotrace/home-2000.jpg 2000w" sizes="(min-width: 900px) 68vw, 100vw" width="4687" height="1825" data-full="../../images/mycotrace/home-2000.jpg" data-srcset="../../images/mycotrace/home-500.jpg 500w, ../../images/mycotrace/home-1000.jpg 1000w, ../../images/mycotrace/home-2000.jpg 2000w" alt="Three homes: the device on a wooden table beside a countertop oven, on a coffee-bar table beside a milk frother, and among houseplants by a window" loading="lazy" decoding="async">
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 17</span><span class="fig-t">Where it lived</span><span class="fig-d">On a wooden table beside a countertop oven, on a coffee-bar table, and among houseplants by a window. Placement was a negotiation between looks and the nearest outlet, and the device ended up on routes people already walked.</span></figcaption>
+  <figcaption class="fig-cap"><span class="fig-n">Fig. 14</span><span class="fig-t">Where it lived</span><span class="fig-d">On a wooden table beside a countertop oven, on a coffee-bar table, and among houseplants by a window. Placement was a negotiation between looks and the nearest outlet, and the device ended up on routes people already walked.</span></figcaption>
 </figure>
     <figure class="rise t-4" style="--c:10 / -1">
       <figure class="ph gallery-item is-crop">
   <span class="ph-c" style="aspect-ratio:632 / 760"><img src="../../images/mycotrace/diary-questions-1000.jpg" srcset="../../images/mycotrace/diary-questions-500.jpg 500w, ../../images/mycotrace/diary-questions-1000.jpg 632w" sizes="(min-width: 900px) 23vw, 100vw" width="632" height="512" data-full="../../images/mycotrace/diary-questions-2000.jpg" data-srcset="../../images/mycotrace/diary-questions-500.jpg 500w, ../../images/mycotrace/diary-questions-1000.jpg 632w" alt="A notebook page with handwritten guiding questions" loading="lazy" decoding="async"></span>
 </figure>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 18</span><span class="fig-t">Diary prompts</span><span class="fig-d">Every notebook opened with guiding questions: What are you seeing? What do you notice first? What are you thinking about as you look at this? What do you think is going on? How does this make you feel? Does this remind you of something you’ve experienced?</span></figcaption>
+      <figcaption class="fig-cap"><span class="fig-n">Fig. 15</span><span class="fig-t">Diary prompts</span><span class="fig-d">Every notebook opened with guiding questions: What are you seeing? What do you notice first? What are you thinking about as you look at this? What do you think is going on? How does this make you feel? Does this remind you of something you’ve experienced?</span></figcaption>
     </figure>
   </div>
 
@@ -400,11 +330,11 @@
   <div class="row mt-l">
     <figure class="ph gallery-item t-6 rise" style="--c:1 / span 6">
   <img src="../../images/mycotrace/r0003473-1000.jpg" srcset="../../images/mycotrace/r0003473-500.jpg 500w, ../../images/mycotrace/r0003473-1000.jpg 1000w, ../../images/mycotrace/r0003473-2000.jpg 2000w" sizes="(min-width: 900px) 45vw, 100vw" width="3360" height="2240" data-full="../../images/mycotrace/r0003473-2000.jpg" data-srcset="../../images/mycotrace/r0003473-500.jpg 500w, ../../images/mycotrace/r0003473-1000.jpg 1000w, ../../images/mycotrace/r0003473-2000.jpg 2000w" alt="The device on a windowsill before fruiting: six glowing digits in front of a wrapped block with no mushrooms yet" loading="lazy" decoding="async">
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 19</span><span class="fig-t">Before visible fruiting</span><span class="fig-d">For the first days the block looks like little more than discolored dirt. This is where making electrical change perceptible does most of its work: the glow and the moving digits give people something to notice while nothing seems to happen.</span></figcaption>
+  <figcaption class="fig-cap"><span class="fig-n">Fig. 16</span><span class="fig-t">Before visible fruiting</span><span class="fig-d">For the first days the block looks like little more than discolored dirt. This is where making electrical change perceptible does most of its work: the glow and the moving digits give people something to notice while nothing seems to happen.</span></figcaption>
 </figure>
     <figure class="ph gallery-item is-crop t-6 rise" style="--c:7 / -1">
   <span class="ph-c" style="aspect-ratio:3 / 2"><img src="../../images/mycotrace/img-8074-1000.jpg" srcset="../../images/mycotrace/img-8074-500.jpg 500w, ../../images/mycotrace/img-8074-1000.jpg 1000w, ../../images/mycotrace/img-8074-2000.jpg 2000w" sizes="(min-width: 900px) 45vw, 100vw" width="3024" height="4032" data-full="../../images/mycotrace/img-8074-2000.jpg" data-srcset="../../images/mycotrace/img-8074-500.jpg 500w, ../../images/mycotrace/img-8074-1000.jpg 1000w, ../../images/mycotrace/img-8074-2000.jpg 2000w" alt="Orange-pink mushrooms fanning out behind the wired electrodes and six glowing tubes" loading="lazy" decoding="async"></span>
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 20</span><span class="fig-t">Once the mushrooms took over</span><span class="fig-d">When pins appeared, attention moved to the organism and the tubes became supporting cast.</span></figcaption>
+  <figcaption class="fig-cap"><span class="fig-n">Fig. 17</span><span class="fig-t">Once the mushrooms took over</span><span class="fig-d">When pins appeared, attention moved to the organism and the tubes became supporting cast.</span></figcaption>
 </figure>
   </div>
 
@@ -412,7 +342,7 @@
 
 <section id="next" class="sec">
   <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">07</span><span class="pill">Next</span></p>
+    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">06</span><span class="pill">Next</span></p>
     <h2 class="h2" style="--c:4 / -1">What I would do next</h2>
   </header>
 
@@ -441,8 +371,7 @@
 
 <script src="../../assets/js/gallery.js?133421421595307995" defer></script>
 <script src="../../assets/js/sheet.js?133421421595307995" defer></script>
-<script src="../../assets/js/fig-mycotrace.js?104161169708858399" defer></script>
-<script src="../../assets/js/cad.js?1029466425804090787" defer></script>
+<script src="../../assets/js/cad.js?123859861167361084" defer></script>
 </body>
 
 </html>
