@@ -9,9 +9,9 @@
 
     <link rel="canonical" href="https://davidyuan.org/projects/bloombeacon/">
     <link rel="preload" href="../../assets/fonts/Archivo-Roman-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../sheet.css?142614107742574109" type="text/css">
-    <link rel="stylesheet" href="../../lightbox.css?142614107742574109" type="text/css">
-    <link rel="stylesheet" href="../../transitions.css?142614107742574109" type="text/css">
+    <link rel="stylesheet" href="../../sheet.css?520739570751533755" type="text/css">
+    <link rel="stylesheet" href="../../lightbox.css?520739570751533755" type="text/css">
+    <link rel="stylesheet" href="../../transitions.css?520739570751533755" type="text/css">
     <link rel="icon" href="../../favicon.ico" sizes="any">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="manifest" href="../../site.webmanifest">
@@ -174,12 +174,13 @@
     <h2 class="h2" style="--c:4 / -1">Device</h2>
   </header>
 
-  <div class="row gap-l" data-keys>
+  <div class="row gap-l">
     <figure class="plate rise" style="--c:1 / span 9">
-      <div class="cad callouts" data-cad="../../media/cad/bloombeacon.bin?472748800432863178" data-name="bloombeacon" data-yaw="-45" data-pitch="30" style="aspect-ratio:3 / 2">
-  <canvas tabindex="0" role="img" aria-label="Exploded CAD model of the device, from the bottom up: a square base with posts, a small microcontroller board, a round bottom plate, a brushless motor, a cylindrical outer shell, a slip ring, a pulley, and a round hinge in three pieces. Beside the hinge lies a long flat blade with a row of slots, and two thin strips. Drag to turn it; double-click to reset the view."></canvas>
-  <img src="../../images/bloombeacon/cad-bloombeacon-1000.png" srcset="../../images/bloombeacon/cad-bloombeacon-500.png 500w, ../../images/bloombeacon/cad-bloombeacon-1000.png 1000w, ../../images/bloombeacon/cad-bloombeacon-2000.png 1682w" sizes="(min-width: 900px) 68vw, 100vw" width="1682" height="1122" alt="" class="cad-still" loading="lazy" decoding="async"><span class="hot" data-k="1" data-at="90.4,-0.1,166.2" data-n="0,0,1">1</span><span class="hot" data-k="2" data-at="117.5,54.1,164.4" data-n="0,0,1">2</span><span class="hot" data-k="3" data-at="13,0,165.7" data-n="0,0,1">3</span><span class="hot" data-k="4" data-at="0,0,140.5" data-n="0,0,1">4</span><span class="hot" data-k="5" data-at="8,-1,107.9" data-n="0,0,1">5</span><span class="hot" data-k="6" data-at="16.4,-16.4,59.7" data-n="0.71,-0.71,0">6</span><span class="hot" data-k="7" data-at="10.4,-10,11.7" data-n="0.71,-0.71,0">7</span><span class="hot" data-k="8" data-at="13,-13,-14" data-n="0,0,1">8</span><span class="hot" data-k="9" data-at="-6.8,-0.5,-35.5" data-n="0,0,1">9</span><span class="hot" data-k="10" data-at="26,-26,-49" data-n="0,0,1">10</span>
-  <p class="cad-hint cap">Drag to turn</p>
+      <div class="cad callouts" data-cad="../../media/cad/bloombeacon.bin?472748800432863178" data-name="bloombeacon" data-parts="Sensing blade|Electrode strips|Hinge|Driving pulley|Slip ring|Outer shell|Brushless motor|Bottom plate|Microcontroller|Base" data-yaw="-45" data-pitch="30" style="--ratio:3 / 2">
+  <canvas tabindex="0" role="img" aria-label="Exploded CAD model of the device, from the bottom up: a square base with posts, a small microcontroller board, a round bottom plate, a brushless motor, a cylindrical outer shell, a slip ring, a pulley, and a round hinge in three pieces. Beside the hinge lies a long flat blade with a row of slots, and two thin strips. Drag to turn it; press a part to select it; double-click to reset the view."></canvas>
+  <img src="../../images/bloombeacon/cad-bloombeacon-1000.png" srcset="../../images/bloombeacon/cad-bloombeacon-500.png 500w, ../../images/bloombeacon/cad-bloombeacon-1000.png 1000w, ../../images/bloombeacon/cad-bloombeacon-2000.png 1682w" sizes="(min-width: 900px) 68vw, 100vw" width="1682" height="1122" alt="" class="cad-still" loading="lazy" decoding="async">
+  <p class="cad-pick" aria-hidden="true"></p>
+  <p class="cad-hint cap">Drag to turn · Press a part to select it</p>
 </div>
       <figcaption class="fig-cap"><span class="fig-n">Fig. 08</span><span class="fig-t">Exploded view</span><span class="fig-d">From my Fusion files “Hinge1”, “mediumextrude” and “Vertiq 23-06 Distributable”. Each part keeps its shape and size. The parts are moved apart for the drawing, and where the hinge and blade sit is my arrangement. The motor, slip ring and microcontroller are stand-in models from the housing file.</span></figcaption>
     </figure>
@@ -190,7 +191,7 @@
         <p>No extra mechanism unfolds the display: at rest the blades hang down, and once the motor spins, centrifugal force raises them into a flat disc 30 cm across.</p>
         <p class="small dim">Not in the drawing: the LED blade, the CAP1188 touch sensor, and the magnet and hall sensor that mark each turn.</p>
       </div>
-      <ol class="legend mt"><li data-k="1" data-cad-part="0" data-cad-for="bloombeacon" tabindex="0"><span class="key">1</span><div><b>Sensing blade</b><span>Its soft TPU base, 120 × 35 × 2.2 mm</span></div></li><li data-k="2" data-cad-part="1" data-cad-for="bloombeacon" tabindex="0"><span class="key">2</span><div><b>Electrode strips</b><span>Conductive and non-conductive TPU, 0.4 mm thick</span></div></li><li data-k="3" data-cad-part="2" data-cad-for="bloombeacon" tabindex="0"><span class="key">3</span><div><b>Hinge</b><span>A 40 mm disc in three pieces; the outer two fold</span></div></li><li data-k="4" data-cad-part="3" data-cad-for="bloombeacon" tabindex="0"><span class="key">4</span><div><b>Driving pulley</b><span>Ø 20 × 21 mm</span></div></li><li data-k="5" data-cad-part="4" data-cad-for="bloombeacon" tabindex="0"><span class="key">5</span><div><b>Slip ring</b><span>Power and I²C to the spinning plate</span></div></li><li data-k="6" data-cad-part="5" data-cad-for="bloombeacon" tabindex="0"><span class="key">6</span><div><b>Outer shell</b><span>Ø 46 × 42 mm</span></div></li><li data-k="7" data-cad-part="6" data-cad-for="bloombeacon" tabindex="0"><span class="key">7</span><div><b>Brushless motor</b><span>Vertiq 23-06, up to 550 RPM</span></div></li><li data-k="8" data-cad-part="7" data-cad-for="bloombeacon" tabindex="0"><span class="key">8</span><div><b>Bottom plate</b><span>Ø 46 × 3.5 mm</span></div></li><li data-k="9" data-cad-part="8" data-cad-for="bloombeacon" tabindex="0"><span class="key">9</span><div><b>Microcontroller</b><span>XIAO ESP32-S3, dual core</span></div></li><li data-k="10" data-cad-part="9" data-cad-for="bloombeacon" tabindex="0"><span class="key">10</span><div><b>Base</b><span>79 × 79 × 20 mm</span></div></li></ol>
+      <ol class="legend legend--pick mt"><li><button type="button" class="pick" data-cad-part="0" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Sensing blade</b><span>Its soft TPU base, 120 × 35 × 2.2 mm</span></span></button></li><li><button type="button" class="pick" data-cad-part="1" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Electrode strips</b><span>Conductive and non-conductive TPU, 0.4 mm thick</span></span></button></li><li><button type="button" class="pick" data-cad-part="2" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Hinge</b><span>A 40 mm disc in three pieces; the outer two fold</span></span></button></li><li><button type="button" class="pick" data-cad-part="3" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Driving pulley</b><span>Ø 20 × 21 mm</span></span></button></li><li><button type="button" class="pick" data-cad-part="4" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Slip ring</b><span>Power and I²C to the spinning plate</span></span></button></li><li><button type="button" class="pick" data-cad-part="5" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Outer shell</b><span>Ø 46 × 42 mm</span></span></button></li><li><button type="button" class="pick" data-cad-part="6" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Brushless motor</b><span>Vertiq 23-06, up to 550 RPM</span></span></button></li><li><button type="button" class="pick" data-cad-part="7" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Bottom plate</b><span>Ø 46 × 3.5 mm</span></span></button></li><li><button type="button" class="pick" data-cad-part="8" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Microcontroller</b><span>XIAO ESP32-S3, dual core</span></span></button></li><li><button type="button" class="pick" data-cad-part="9" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Base</b><span>79 × 79 × 20 mm</span></span></button></li></ol>
     </div>
   </div>
   <div class="row mt-l">
@@ -477,10 +478,10 @@
   </footer>
 </main>
 
-<script src="../../assets/js/gallery.js?142614107742574109" defer></script>
-<script src="../../assets/js/sheet.js?142614107742574109" defer></script>
+<script src="../../assets/js/gallery.js?520739570751533755" defer></script>
+<script src="../../assets/js/sheet.js?520739570751533755" defer></script>
 <script src="../../assets/js/fig-bloombeacon.js?495621588446560259" defer></script>
-<script src="../../assets/js/cad.js?123859861167361084" defer></script>
+<script src="../../assets/js/cad.js?718783329417371791" defer></script>
 </body>
 
 </html>

@@ -5,6 +5,8 @@
 // page's own colors; with data-style="wire" as a wireframe instead: no surfaces, every edge
 // drawn, the ones behind a surface fainter. Drag to turn, double-click to reset. Needs WebGL2;
 // without it the still picture underneath stays.
+// With data-parts="Name|Name|…" (one name per body) the bodies can be selected in the drawing itself:
+// pointing at one lights it up, pressing it keeps it lit, and its name shows in the corner.
 (() => {
   const hosts = [...document.querySelectorAll('[data-cad]')];
   if (!hosts.length) return;
@@ -17,6 +19,7 @@
     layout(location=2) in vec3 aSmooth;   // normal averaged over the corner, for the outline
     uniform mat4 uView; uniform mat3 uRot; uniform vec3 uOrigin; uniform float uStep;
     uniform float uOutline; uniform vec2 uPixel;
+    uniform vec4 uCrop;                   // centre and half size of the part of the view to draw; (0, 0, 1, 1) = all of it
     out vec3 vN; flat out float vPart;
     void main() {
       vec4 c = uView * vec4(uOrigin + aPos * uStep, 1.0);
@@ -24,6 +27,7 @@
         vec2 d = (uRot * normalize(aSmooth)).xy;
         c.xy += d / max(length(d), 0.25) * uOutline * uPixel;
       }
+      c.xy = (c.xy - uCrop.xy) / uCrop.zw;
       vN = uRot * (aNrm.xyz / 127.0); vPart = aNrm.w;
       gl_Position = c;
     }`;
@@ -31,9 +35,10 @@
     precision highp float;
     in vec3 vN; flat in float vPart;
     uniform vec3 uLight; uniform vec3 uShade; uniform vec3 uInk; uniform vec3 uAccent;
-    uniform float uOutline; uniform float uHot;
+    uniform float uOutline; uniform float uHot; uniform float uPick;
     out vec4 color;
     void main() {
+      if (uPick > 0.0) { color = vec4((vPart + 1.0) / 255.0, 0.0, 0.0, 1.0); return; }   // which body is here, as a number
       if (uOutline > 0.0) { color = vec4(uInk, 1.0); return; }
       vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
       float lit = max(dot(n, normalize(vec3(-0.45, 0.7, 0.55))), 0.0);
@@ -101,6 +106,65 @@
       this.dots = [...host.querySelectorAll('[data-at]')].map((el) => ({ el, at: el.dataset.at.split(',').map(Number), n: el.dataset.n ? el.dataset.n.split(',').map(Number) : null }));
       this.spin = !reduced.matches && host.dataset.spin !== 'off';
       this.wire = host.dataset.style === 'wire';
+      // bodies that can be selected in the drawing. lit: pointed at in the list; over: pointed at in the drawing; sel: pressed
+      this.names = host.dataset.parts ? host.dataset.parts.split('|') : null;
+      this.tag = host.querySelector('.cad-pick');
+      this.rows = [...document.querySelectorAll(`[data-cad-for="${host.dataset.name}"][data-cad-part]`)];
+      this.lit = -1; this.over = -1; this.sel = -1;
+    }
+
+    // which body is lit now, in the drawing, in the list beside it and in the name in the corner
+    show() {
+      const hot = this.lit >= 0 ? this.lit : this.over >= 0 ? this.over : this.sel;
+      if (hot !== this.hot) { this.hot = hot; this.dirty = true; }
+      for (const el of this.rows) {
+        const k = Number(el.dataset.cadPart);
+        el.classList.toggle('is-on', k === hot);
+        if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', String(k === this.sel));
+      }
+      if (this.tag) this.tag.textContent = (hot >= 0 && this.names && this.names[hot]) || '';
+      this.host.classList.toggle('is-over', this.over >= 0);
+    }
+
+    // which body is drawn at this point of the canvas (CSS pixels from its top left corner); -1 for none.
+    // The few pixels around the point are drawn once more with each body's number as its color.
+    // A point just beside a body still counts (reach, in CSS pixels), so that thin parts are not hard to hit.
+    pick(x, y, reach = 6) {
+      const gl = this.gl; if (!gl || !this.ready || !this.view) return -1;
+      const w = this.canvas.width, h = this.canvas.height;
+      const MAX = 49;                                    // the pick picture is at most 49 pixels on a side
+      const r = Math.min((MAX - 1) / 2, Math.round(reach * this.dpr)), n = 2 * r + 1;
+      if (!this.pickFbo) {
+        this.pickFbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, this.pickFbo);
+        const color = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, color); gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, MAX, MAX);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, color);
+        const depth = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, depth); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, MAX, MAX);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
+        this.pickPx = new Uint8Array(MAX * MAX * 4);
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, this.pickFbo);
+      gl.viewport(0, 0, n, n);
+      gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+      gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      const S = this.solid; gl.useProgram(S.p); gl.bindVertexArray(this.vaoSolid);
+      gl.uniformMatrix4fv(S.u.uView, false, this.view); gl.uniformMatrix3fv(S.u.uRot, false, this.rot);
+      gl.uniform3fv(S.u.uOrigin, this.origin); gl.uniform1f(S.u.uStep, this.step);
+      gl.uniform1f(S.u.uOutline, 0); gl.uniform1f(S.u.uPick, 1);
+      const cw = this.canvas.clientWidth || 1, ch = this.canvas.clientHeight || 1;
+      gl.uniform4f(S.u.uCrop, (x / cw) * 2 - 1, 1 - (y / ch) * 2, n / w, n / h);
+      gl.drawElements(gl.TRIANGLES, this.nI, this.indexType, 0);
+      gl.readPixels(0, 0, n, n, gl.RGBA, gl.UNSIGNED_BYTE, this.pickPx);
+      gl.uniform1f(S.u.uPick, 0); gl.uniform4f(S.u.uCrop, 0, 0, 1, 1);
+      gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      const px = this.pickPx;
+      if (px[(r * n + r) * 4]) return px[(r * n + r) * 4] - 1;          // right under the point
+      let best = -1, near = r * r + 1;
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+        const v = px[(j * n + i) * 4]; if (!v) continue;
+        const d = (i - r) * (i - r) + (j - r) * (j - r);
+        if (d < near) { near = d; best = v - 1; }
+      }
+      return best;
     }
 
     async start() {
@@ -193,6 +257,7 @@
         t[0] * sx, t[1] * sY, t[2] * sz, 1,
       ]);
       const rot = new Float32Array([R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]]);
+      this.view = view; this.rot = rot;                  // pick() looks through the same view
 
       gl.viewport(0, 0, w, h);
       gl.clearColor(0, 0, 0, 0); gl.clearDepth(1);
@@ -204,7 +269,7 @@
       gl.uniform3fv(S.u.uOrigin, this.origin); gl.uniform1f(S.u.uStep, this.step);
       gl.uniform2f(S.u.uPixel, 2 / w, 2 / h);
       gl.uniform3fv(S.u.uLight, this.light); gl.uniform3fv(S.u.uShade, this.shade); gl.uniform3fv(S.u.uInk, this.ink); gl.uniform3fv(S.u.uAccent, this.accent);
-      gl.uniform1f(S.u.uHot, this.hot);
+      gl.uniform1f(S.u.uHot, this.hot); gl.uniform1f(S.u.uPick, 0); gl.uniform4f(S.u.uCrop, 0, 0, 1, 1);
       // the solid, pushed back a touch so the edges drawn on it stay clear.
       // As a wireframe it is not painted at all: it only records which lines lie behind a surface.
       if (this.wire) gl.colorMask(false, false, false, false);
@@ -247,18 +312,33 @@
 
     listen() {
       const cv = this.canvas;
-      let last = null;
-      cv.addEventListener('pointerdown', (e) => { last = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); this.touched = true; });
+      let last = null, from = null, moved = false;
+      const at = (e) => { const q = cv.getBoundingClientRect(); return this.pick(e.clientX - q.left, e.clientY - q.top, e.pointerType === 'touch' ? 12 : 6); };   // a finger is less exact
+      cv.addEventListener('pointerdown', (e) => { last = from = [e.clientX, e.clientY]; moved = false; cv.setPointerCapture(e.pointerId); this.touched = true; });
       cv.addEventListener('pointermove', (e) => {
-        if (!last || !cv.hasPointerCapture(e.pointerId)) return;
+        if (!last || !cv.hasPointerCapture(e.pointerId)) {
+          // only pointing: light the body under the pointer
+          if (this.names && e.pointerType !== 'touch') { const k = at(e); if (k !== this.over) { this.over = k; this.show(); } }
+          return;
+        }
+        if (!moved && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 4) { moved = true; if (this.over >= 0) { this.over = -1; this.show(); } }
+        if (this.names && !moved) return;                // a press that wobbles a little is still a press: it must not nudge the model
         this.yaw -= (e.clientX - last[0]) * 0.45;
         this.pitch = Math.max(-89, Math.min(89, this.pitch + (e.clientY - last[1]) * 0.45));
         last = [e.clientX, e.clientY]; this.dirty = true;
       });
-      const end = () => { last = null; };
-      cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+      cv.addEventListener('pointerup', (e) => {
+        const press = last && !moved; last = null;
+        if (!this.names) return;
+        if (this.dirty) this.draw();                     // look through the view as it is now
+        const k = at(e);
+        if (press) this.sel = k >= 0 && k !== this.sel ? k : -1;       // a press, not a drag: select the body, or let go of it
+        this.over = e.pointerType === 'touch' ? -1 : k;
+        this.show();
+      });
+      cv.addEventListener('pointercancel', () => { last = null; });
       cv.addEventListener('pointerenter', () => { this.hover = true; });
-      cv.addEventListener('pointerleave', () => { this.hover = false; });
+      cv.addEventListener('pointerleave', () => { this.hover = false; if (this.over >= 0) { this.over = -1; this.show(); } });
       cv.addEventListener('dblclick', () => { this.yaw = this.home.yaw; this.pitch = this.home.pitch; this.dirty = true; });
       cv.addEventListener('keydown', (e) => {
         const step = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
@@ -269,13 +349,18 @@
       cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.ready = false; this.host.classList.remove('is-live'); });
       new ResizeObserver(() => this.resize()).observe(cv);
       // a legend entry lights up its body:  <li data-cad-part="1" data-cad-for="enclosure1">
-      const name = this.host.dataset.name;
-      document.querySelectorAll(`[data-cad-for="${name}"][data-cad-part]`).forEach((el) => {
-        const on = () => { this.hot = Number(el.dataset.cadPart); this.dirty = true; el.classList.add('is-on'); };
-        const off = () => { this.hot = -1; this.dirty = true; el.classList.remove('is-on'); };
+      // As a button (<button data-cad-part … aria-pressed="false">) pressing it also selects the body.
+      for (const el of this.rows) {
+        const k = Number(el.dataset.cadPart);
+        const button = el.hasAttribute('aria-pressed');
+        const on = () => { this.lit = k; this.show(); };
+        const off = () => { if (this.lit === k) { this.lit = -1; this.show(); } };
         el.addEventListener('pointerenter', on); el.addEventListener('pointerleave', off);
-        el.addEventListener('focus', on); el.addEventListener('blur', off);
-      });
+        // a button that was pressed keeps the focus; only focus reached from the keyboard lights its body
+        el.addEventListener('focus', () => { if (!button || el.matches(':focus-visible')) on(); });
+        el.addEventListener('blur', off);
+        if (button) el.addEventListener('click', () => { this.sel = this.sel === k ? -1 : k; this.show(); });
+      }
     }
   }
 

@@ -509,6 +509,12 @@ svg.iso .f { stroke-width: 0.7px; }
 .legend b { display: block; font-weight: 600; }
 .legend span { color: var(--dim); }
 .legend.cols-2 { grid-template-columns: 1fr 1fr; column-gap: var(--g); }
+/* a legend whose lines are buttons: each selects its body in the 3D drawing beside it (assets/js/cad.js) */
+.legend--pick li { display: block; }
+.legend .pick { appearance: none; display: grid; grid-template-columns: 1.3rem 1fr; gap: 0.7rem; align-items: start; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.legend .pick .key { width: 0.8rem; height: 0.8rem; margin: 0.12rem 0 0 0.25rem; background: transparent; box-shadow: inset 0 0 0 1.5px var(--fg); }
+.legend .pick.is-on .key { background: var(--accent); }
+.legend .pick-t { display: block; color: inherit; }
 
 /* - Small parts ----------------------------------------------------------------- */
 
@@ -1023,14 +1029,20 @@ body.sheet.text-l {
 
 /* - CAD models that can be turned (assets/js/cad.js) ------------------------------------------------ */
 
-.cad { position: relative; aspect-ratio: 4 / 3; }
+.cad { position: relative; aspect-ratio: var(--ratio, 4 / 3); }
+@media (max-width: 599.98px) { .cad[data-parts] { aspect-ratio: 1 / 1; } }   /* on a phone, a taller box: the parts to press are drawn larger */
 .cad canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; outline-offset: 4px; }
+.cad.is-over canvas { cursor: pointer; }
 .cad canvas:active { cursor: grabbing; }
 .cad-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; transition: opacity 0.3s ease; }
 .cad.is-live .cad-still { opacity: 0; }
 .cad .hot { transition: opacity 0.2s ease, background-color 0.15s ease, color 0.15s ease, transform 0.15s ease; }
 .cad .hot.is-back { opacity: 0.3; }
-.cad:not(.is-live) .hot, .cad:not(.is-live) .cad-hint { display: none; }   /* they only make sense on the live model */
+.cad:not(.is-live) .hot, .cad:not(.is-live) .cad-hint, .cad:not(.is-live) .cad-pick { display: none; }   /* they only make sense on the live model */
+/* the name of the body that is lit, when bodies can be selected in the drawing */
+.cad-pick { position: absolute; left: 0; top: 0; margin: 0; display: flex; align-items: center; gap: 0.5rem; font: 600 0.8125rem/1.2 var(--sans); pointer-events: none; }
+.cad-pick::before { content: ""; flex: none; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 1.5px var(--fg); }
+.cad-pick:empty { display: none; }
 .cad-hint { position: absolute; right: 0; bottom: 0; color: var(--dim); pointer-events: none; }
 .plate-tag + .cad { margin-top: 0.5rem; }
 .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem) var(--g); }
