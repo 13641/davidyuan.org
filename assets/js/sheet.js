@@ -180,6 +180,25 @@
     if (toggle) toggle.addEventListener('click', () => { wanted = video.paused; if (video.paused) video.play().catch(() => {}); else video.pause(); });
     if (sound) sound.addEventListener('click', () => { video.muted = !video.muted; if (!video.muted && video.paused) { wanted = true; video.play().catch(() => {}); } });
     if (full) full.addEventListener('click', () => { (video.requestFullscreen || video.webkitEnterFullscreen || (() => {})).call(video); });
+    // a film that lies over the title photograph shows itself once it has a frame to show
+    video.addEventListener('playing', () => hero.classList.add('is-live'));
+    // speed buttons (a time-lapse): each sets how fast the film runs; the line beside them says it in the film's own terms
+    const rates = $$('[data-rate]', wrap);
+    if (rates.length) {
+      const out = wrap.querySelector('[data-rate-out]');
+      const per = Number(wrap.dataset.per) || 0;     // hours of the recording that pass in a second at normal speed
+      const setRate = (r) => {
+        video.defaultPlaybackRate = r; video.playbackRate = r;
+        rates.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === r)));
+        if (out && per) { const n = per * r; out.textContent = `${Number.isInteger(n) ? n : n.toFixed(1)} hours a second`; }
+      };
+      rates.forEach((b) => b.addEventListener('click', () => {
+        setRate(Number(b.dataset.rate));
+        if (video.paused) { wanted = true; video.play().catch(() => {}); }
+      }));
+      video.addEventListener('loadedmetadata', () => { video.playbackRate = video.defaultPlaybackRate; });   // a browser may reset the speed when it picks its source
+      setRate(Number((rates.find((b) => b.getAttribute('aria-pressed') === 'true') || rates[0]).dataset.rate));
+    }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => {
         if (e.isIntersecting && wanted) video.play().catch(() => {});
