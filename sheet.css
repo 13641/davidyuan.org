@@ -556,6 +556,22 @@ svg.iso .f { stroke-width: 0.7px; }
 .steps span { grid-column: 2; color: var(--dim); }
 .steps.is-wide > li span { color: inherit; }
 
+/* A few parallel points, each a word set large under a line. No numbers and no boxes. */
+.aims { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem) var(--g); }
+.aims > li { container-type: inline-size; border-top: 1px solid var(--fg); padding-top: clamp(0.8rem, 1.2vw, 1.1rem); }
+.aims b { display: block; font: 300 clamp(1.75rem, 4vw, 4rem)/0.95 var(--sans); font-stretch: 125%; letter-spacing: -0.035em; white-space: nowrap; }
+@supports (font-size: 1cqi) { .aims b { font-size: clamp(1.75rem, 15cqi, 4.5rem); } }   /* the word always fits its column */
+.aims span { display: block; margin-top: clamp(0.8rem, 1.4vw, 1.4rem); max-width: 38ch; text-wrap: pretty; }
+
+/* Stages that follow one another: one line runs through them, with a dot where each begins. No numbers. */
+.trail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3rem) var(--g); }
+.trail > li { position: relative; padding-top: clamp(1.4rem, 2vw, 1.9rem); }
+.trail > li::before { content: ""; position: absolute; left: 0; right: calc(-1 * var(--g)); top: 0.3rem; border-top: 1px solid var(--fg); }   /* carried across the gap to the next stage */
+.trail > li:last-child::before { right: 0; }
+.trail > li::after { content: ""; position: absolute; left: 0; top: 0; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--bg); }
+.trail h3 { font: 500 clamp(1.05rem, 1.45vw, 1.5rem)/1.12 var(--sans); font-stretch: 112%; letter-spacing: -0.005em; text-wrap: balance; }
+.trail p { margin-top: 0.6rem; max-width: 40ch; font-size: var(--t-small, 0.8125rem); line-height: 1.45; text-wrap: pretty; }
+
 .quote { border-top: 1px solid var(--fg); padding-top: 0.8rem; }
 .quote p { font: 400 clamp(1.05rem, 1.55vw, 1.5rem)/1.18 var(--sans); letter-spacing: -0.012em; text-wrap: balance; }
 .quote p.big { font-size: clamp(1.5rem, 3vw, 3rem); line-height: 1.04; letter-spacing: -0.02em; }
@@ -697,10 +713,23 @@ svg.iso .f { stroke-width: 0.7px; }
   .hero--yt.is-film .hero-sub { display: none; }
   .hero-film-ctl { left: 0.6rem; bottom: 0.6rem; }
   .legend.cols-2, .bullets.cols-2 { grid-template-columns: 1fr; }
+  .aims { grid-template-columns: 1fr; }
+  .trail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trail > li:nth-child(2n)::before { right: 0; }
   .colophon p:last-child { text-align: left; }
   .pager { grid-template-columns: 1fr auto; }
   .pager-k { grid-column: 1 / -1; padding-bottom: 0; }
   .pager-k i { display: inline; margin-left: 0.5ch; }
+}
+
+@media (max-width: 599.98px) {
+  /* on a phone the line of a sequence runs down the side */
+  .trail { grid-template-columns: 1fr; gap: 0; }
+  .trail > li { padding: 0 0 1.75rem 1.6rem; }
+  .trail > li:last-child { padding-bottom: 0; }
+  .trail > li::before, .trail > li:nth-child(2n)::before { left: 0.3rem; right: auto; top: 0.35rem; bottom: -0.35rem; border-top: 0; border-left: 1px solid var(--fg); }
+  .trail > li:last-child::before { display: none; }
+  .trail > li::after { top: 0.3rem; }
 }
 
 @media (min-width: 600px) and (max-width: 899.98px) {
@@ -892,7 +921,7 @@ svg.iso .f { stroke-width: 0.7px; }
 .plate.console { padding: 0; overflow: hidden; --bg: #0b0c0f; --fg: #ecedf0; --dim: #8d929c; --line: #24272d; --fig-bg: #0b0c0f; background: #0b0c0f; --deck: clamp(18rem, 23vw, 23rem); --btn-h: 4rem;
   width: min(100%, calc((100dvh - var(--bar) - 9.5rem) * 16 / 9 + var(--deck))); margin-inline: auto; }
 .console > .fig-cap { margin: 0; padding: 0.9rem clamp(1rem, 2vw, 1.5rem) 1.1rem; border-top: 1px solid var(--line); }
-.console > .fig-cap .fig-d, .map > .fig-cap .fig-d, .clean > .fig-cap .fig-d { max-width: 86ch; }
+.console > .fig-cap .fig-d { max-width: 86ch; }
 .console-main { display: grid; grid-template-columns: minmax(0, 1fr) var(--deck); }
 .console-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
 .console-stage img {
@@ -949,52 +978,9 @@ svg.iso .f { stroke-width: 0.7px; }
 .plate-t { margin-top: 0.15rem; font: 500 clamp(1rem, 1.3vw, 1.35rem)/1.15 var(--sans); font-stretch: 112%; }
 .sheet .plates-note { margin-top: clamp(1.1rem, 1.8vw, 1.75rem); }
 
-/* The six steps, left to right. The rule over each step is the colour of the tool that does it. */
-.pipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--g); counter-reset: pipe; }
-.pipe > li { counter-increment: pipe; display: flex; flex-direction: column; gap: 0.5rem; padding-top: 0.8rem; border-top: 2px solid var(--tool, var(--fg)); font-size: var(--t-cap, 0.75rem); line-height: 1.45; }
-.pipe > li::before { content: counter(pipe, decimal-leading-zero); font: 500 var(--t-label, 0.625rem)/1 var(--mono); letter-spacing: 0.08em; color: var(--dim); }
-.pipe b { font: 600 clamp(0.95rem, 1.25vw, 1.3rem)/1.1 var(--sans); font-stretch: 125%; letter-spacing: 0.02em; text-transform: uppercase; }
-.pipe-tool { order: 1; font: 500 var(--t-label, 0.625rem)/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--tool, var(--dim)); }
-.pipe b { order: 0; }
-.pipe > li > span:last-child { order: 2; color: var(--dim); }
-.pipe .is-luma { --tool: #8fb1ff; }
-.pipe .is-ue { --tool: #ffb878; }
-.pipe .is-user { --tool: #ff5a4f; }
-.pipe .is-plain { --tool: #ecedf0; }
-
-/* The level from above, with the cameras drawn over it. */
-.plate.map { padding: clamp(0.6rem, 1.2vw, 1rem); --bg: #0b0c0f; --fg: #ecedf0; --dim: #8d929c; --line: #24272d; --fig-bg: #0b0c0f; background: #0b0c0f; }
-.map-box { position: relative; width: min(100%, calc((100dvh - var(--bar) - 11rem) * var(--ar, 1.2))); margin-inline: auto; overflow: hidden; border-radius: 2px; }
-.map-box img { width: 100%; height: 100%; object-fit: cover; }
-.map-box svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.map-cam path { fill: none; stroke: #ff3b2f; stroke-width: 0.3; stroke-linecap: round; stroke-linejoin: round; }
-.map-cam .map-fov { fill: rgb(255 59 47 / 0.3); stroke-width: 0.16; }
-.map-cam circle { fill: #ff3b2f; stroke: #050505; stroke-width: 0.22; }
-.map-cam text { font: 600 2.1px var(--mono); fill: #fff; paint-order: stroke; stroke: #050505; stroke-width: 0.55px; stroke-linejoin: round; text-anchor: middle; }
-.map > .fig-cap { margin-top: clamp(0.6rem, 1.2vw, 1rem); }
-.moves { list-style: none; margin: 0.7rem 0 0; padding: 0; }
-.moves li { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.5rem; padding: 0.5rem 0; border-top: 1px solid var(--line); font-size: var(--t-cap, 0.8125rem); line-height: 1.35; }
-.moves li:last-child { border-bottom: 1px solid var(--line); }
-.moves b { font: 600 var(--t-label, 0.6875rem)/1.7 var(--mono); color: var(--accent); }
-.moves span { color: var(--dim); }
-.moves i { font-style: normal; font-weight: 600; color: var(--fg); margin-right: 0.45em; }
-
-/* Cleaning, counted: one row per scan, a bar for the file as exported and one over it for the cleaned file. */
-.clean { padding: clamp(1rem, 2vw, 1.75rem); }
-.clean table { width: 100%; border-collapse: collapse; font: 400 var(--t-cap, 0.75rem)/1.3 var(--mono); font-variant-numeric: tabular-nums; }
-.clean th, .clean td { padding: 0.55rem 0 0.55rem 1rem; text-align: right; border-top: 1px solid var(--line); white-space: nowrap; font-weight: 400; }
-.clean thead th { border-top: 0; padding-top: 0; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--t-label, 0.625rem); vertical-align: bottom; }
-.clean th:first-child { padding-left: 0; text-align: left; white-space: normal; }
-.clean thead th:nth-child(2) { text-align: left; }
-.clean-bar { width: 38%; }
-.clean-bar span { display: block; position: relative; height: 0.75rem; }
-.clean-bar span::before, .clean-bar span::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 2px 2px 0; }
-.clean-bar span::before { width: var(--a); background: color-mix(in srgb, var(--fg) 26%, transparent); }
-.clean-bar span::after { width: var(--b); background: var(--fg); }
-.clean-key { display: inline-flex; align-items: center; gap: 0.4rem; margin-right: 1rem; white-space: nowrap; }
-.clean-key i { width: 0.7rem; height: 0.7rem; border-radius: 1px; background: var(--fg); }
-.clean-key i.is-a { background: color-mix(in srgb, var(--fg) 26%, transparent); }
-.clean > .fig-cap { margin-top: clamp(1rem, 2vw, 1.5rem); }
+/* The system diagram is my slide, whole, on white as it was drawn. It is never taller than the window. */
+.plate.slide { padding: clamp(0.5rem, 1vw, 0.9rem); width: min(100%, calc(100dvh - var(--bar) - 3.5rem)); margin-inline: auto; }
+.plate.slide .ph img { display: block; width: 100%; height: auto; border-radius: 3px; background: #fff; }
 
 @media (max-width: 999.98px) {
   /* the controller goes under the display */
@@ -1002,20 +988,15 @@ svg.iso .f { stroke-width: 0.7px; }
   .console-main { grid-template-columns: 1fr; }
   .console-deck { border-left: 0; border-top: 1px solid var(--line); }
   .faders { flex: none; height: 11.5rem; }
-  .pipe { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: clamp(1.5rem, 4vw, 2.5rem); }
 }
 @media (max-width: 899.98px) {
   .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .map-box { width: 100%; }
+  .plate.slide { width: 100%; }
 }
 @media (max-width: 599.98px) {
   .intro-two { grid-template-columns: 1fr; }
-  .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plate-k { flex-wrap: wrap; gap: 0.1rem 0.5rem; }
   .plate-c { margin-left: 0; flex-basis: 100%; }      /* the count on a line of its own, so that every label is the same height */
-  .clean-bar, .clean thead th:nth-child(2) { display: none; }
-  .clean th, .clean td { padding-left: 0.6rem; }
-  .map-cam text { font-size: 3.2px; }
 }
 
 /* - Cutting Stone ---------------------------------------------------------------------------------- */

@@ -9,9 +9,9 @@
 
     <link rel="canonical" href="https://davidyuan.org/projects/atlas-of-the-unseen/">
     <link rel="preload" href="../../assets/fonts/Archivo-Roman-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../sheet.css?958586900739355889" type="text/css">
-    <link rel="stylesheet" href="../../lightbox.css?958586900739355889" type="text/css">
-    <link rel="stylesheet" href="../../transitions.css?958586900739355889" type="text/css">
+    <link rel="stylesheet" href="../../sheet.css?1021268041397074478" type="text/css">
+    <link rel="stylesheet" href="../../lightbox.css?1021268041397074478" type="text/css">
+    <link rel="stylesheet" href="../../transitions.css?1021268041397074478" type="text/css">
     <link rel="icon" href="../../favicon.ico" sizes="any">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
     <link rel="manifest" href="../../site.webmanifest">
@@ -322,8 +322,7 @@
   </div>
   <div class="row mt-l gap-l">
     <div style="--c:1 / span 5">
-      <p class="h3">The flaws are the look</p>
-      <div class="txt" style="margin-top:.6rem">
+      <div class="txt">
         <p>Luma’s scans are tuned for streaming, so they hold fewer and larger splats, and you can see them. A pedestrian capture follows a line, so angles it never saw become holes. Lighting is baked in, and phone sensors cap the detail.</p>
         <p>For me that visual language is close to memory. It shows a place the way the corners of the mind replay it.</p>
       </div>
@@ -342,25 +341,16 @@
     <h2 class="h2" style="--c:4 / -1">Holding on to a place</h2>
   </header>
 
-  <div class="row gap-l">
-    <div style="--c:1 / span 5">
-      <div class="txt">
-        <p>My own question was about holding on to a place. In the paper draft, I started from André Bazin’s idea that we photograph in order to “mummify” a moment against decay, and from what each medium loses.</p>
-        <p>Gaussian splatting reconstructs a scene directly from photographs, light and passers-by included, and renders fast enough to move through.</p>
-      </div>
-    </div>
-    <ol class="steps is-wide" style="--c:7 / -1">
-      <li><b>A photograph</b><span>A slice of space from one position and one angle.</span></li>
-      <li><b>A film</b><span>Adds time, but “one is obligated to follow the footsteps of the cinematographer.”</span></li>
-      <li><b>A digital twin</b><span>Hands the work back to a human modeler, who becomes a painter again. It also drops what only a lens records: the time of day, the light and shadow, the people passing through.</span></li>
-    </ol>
+  <div class="row">
+    <p style="--c:1 / span 4">My own question was about holding on to a place. In the paper draft, I started from André Bazin’s idea that we photograph in order to “mummify” a moment against decay, and from what each medium loses.</p>
+    <p style="--c:5 / span 4">Gaussian splatting reconstructs a scene directly from photographs, light and passers-by included, and renders fast enough to move through.</p>
   </div>
-  <div class="row mt-l gap-l">
-    <div class="cards" style="--c:1 / -1">
-      <article class="card"><h3 class="card-h"><i>1</i>Document</h3><div class="card-b">Document Shanghai places that are disappearing, “old neighborhoods that are quickly and quietly replaced by newer, more efficient high-rises.”</div></article>
-      <article class="card"><h3 class="card-h"><i>2</i>Open up</h3><div class="card-b">Let non-experts move through those scans from a simple screen interface.</div></article>
-      <article class="card"><h3 class="card-h"><i>3</i>Estrange</h3><div class="card-b">The exhibition audience was mostly people who live in Shanghai. For them, the point was to meet their own city again from a viewpoint they could never occupy in it, and to notice it.</div></article>
-    </div>
+  <div class="row mt-l">
+    <ul class="aims" style="--c:1 / -1">
+      <li><b>Document</b><span>Shanghai places that are disappearing, “old neighborhoods that are quickly and quietly replaced by newer, more efficient high-rises.”</span></li>
+      <li><b>Open up</b><span>Let non-experts move through those scans from a simple screen interface.</span></li>
+      <li><b>Estrange</b><span>The exhibition audience was mostly people who live in Shanghai. For them, the point was to meet their own city again from a viewpoint they could never occupy in it, and to notice it.</span></li>
+    </ul>
   </div>
 
 </section>
@@ -372,139 +362,10 @@
   </header>
 
   <div class="row">
-    <ol class="pipe" style="--c:1 / -1">
-      <li class="is-luma"><span class="pipe-tool">Phone, Luma AI</span><b>Capture</b><span>Students walked each scene with a smartphone, photographing it from as many angles and positions as they could, and uploaded the footage to Luma AI.</span></li>
-      <li class="is-plain"><span class="pipe-tool">SuperSplat</span><b>Clean</b><span>I exported each scan and pruned it in SuperSplat. A capture always covers more than the scene needs, and cutting the extra splats also lightens the rendering load.</span></li>
-      <li class="is-ue"><span class="pipe-tool">Unreal Engine</span><b>Compose</b><span>I set each scan’s scale, rotation and position, and arranged the scans in relation to one another in a single level. The result is an assembled collage of places, not a continuous map.</span></li>
-      <li class="is-ue"><span class="pipe-tool">Unreal Engine</span><b>Cameras</b><span>Each scan got one or two Cine Camera Actors, which are the visitor’s windows into it.</span></li>
-      <li class="is-user"><span class="pipe-tool">TouchOSC</span><b>Controller</b><span>The phone or tablet sends Open Sound Control messages over a mobile hotspot to Unreal’s OSC plugin. A Blueprint actor hosts the OSC server and sorts the messages into sixteen values: eight buttons, eight sliders.</span></li>
-      <li class="is-ue"><span class="pipe-tool">Blueprint</span><b>Behavior</b><span>A pressed button switches the view to its camera and then resets itself. The slider’s value scales a preset move, a translation, a rotation or both, that is added to the camera’s starting transform.</span></li>
-    </ol>
-  </div>
-  <div class="row mt-l gap-l">
-    <figure class="plate is-night map rise" style="--c:1 / span 8">
-      <div class="map-box" style="aspect-ratio:2000 / 1667;--ar:1.200">
-        <img src="../../images/atlas-of-the-unseen/level-map-1000.jpg" srcset="../../images/atlas-of-the-unseen/level-map-500.jpg 500w, ../../images/atlas-of-the-unseen/level-map-1000.jpg 1000w, ../../images/atlas-of-the-unseen/level-map-2000.jpg 2000w" sizes="(min-width: 900px) 60vw, 100vw" width="2000" height="1667" alt="The level seen from straight above: eight islands of scanned ground on black, the warehouse the largest, the others scattered around it" loading="lazy" decoding="async">
-        <svg viewBox="0 0 100 83.350" aria-hidden="true">
-        <g class="map-cam">
-          <path d="M42.71,36.49 L43.94,35.32 L45.18,34.15 L46.41,32.98 L47.65,31.82" />
-          <path class="map-fov" d="M43.1,36.11 L42.92,31.62 L46.98,33.84 Z" />
-          <circle cx="43.1" cy="36.11" r="1.25" />
-          <text x="41.87" y="39.18">1</text>
-        </g>
-        <g class="map-cam">
-          <path d="M51.2,36.96 L44.59,31.98 L38,27.02 L31.42,22.08 L24.87,17.15" />
-          <path class="map-fov" d="M45.38,32.58 L40.87,32.38 L42.92,28.79 Z" />
-          <circle cx="45.38" cy="32.58" r="1.25" />
-          <text x="47.63" y="34.67">2</text>
-        </g>
-        <g class="map-cam">
-          <path d="M36.26,75.23 L41.07,74.72 L45.88,74.21 L50.68,73.7 L55.48,73.19" />
-          <path class="map-fov" d="M37.8,75.07 L41.25,72.22 L41.94,76.77 Z" />
-          <circle cx="37.8" cy="75.07" r="1.25" />
-          <text x="35.26" y="76.25">3</text>
-        </g>
-        <g class="map-cam">
-          <path d="M53.92,37.44 L53.92,37.44 L53.92,37.44 L53.92,37.44 L53.92,37.44" />
-          <path class="map-fov" d="M53.92,37.44 L56.41,41.19 L49.49,38.3 Z" />
-          <circle cx="53.92" cy="37.44" r="1.25" />
-          <text x="54.91" y="35.85">4</text>
-        </g>
-        <g class="map-cam">
-          <path d="M80.83,47.27 L80.83,47.27 L80.83,47.27 L80.83,47.27 L80.83,47.27" />
-          <path class="map-fov" d="M80.83,47.27 L78.38,50.94 L78.38,43.6 Z" />
-          <circle cx="80.83" cy="47.27" r="1.25" />
-          <text x="83.37" y="48.07">5</text>
-        </g>
-        <g class="map-cam">
-          <path d="M78.94,21.45 L78.95,21.32 L78.97,21.2 L78.98,21.07 L78.99,20.95" />
-          <path class="map-fov" d="M78.97,21.22 L78.56,16.78 L81.48,17.54 Z" />
-          <circle cx="78.97" cy="21.22" r="1.25" />
-          <text x="78.32" y="24.5">6</text>
-        </g>
-        <g class="map-cam">
-          <path d="M47.67,72.95 L47.74,72.31 L47.81,71.68 L47.88,71.05 L47.95,70.42" />
-          <path class="map-fov" d="M47.69,72.75 L46.7,68.37 L49.57,68.67 Z" />
-          <circle cx="47.69" cy="72.75" r="1.25" />
-          <text x="47.42" y="76.11">7</text>
-        </g>
-        <g class="map-cam">
-          <path d="M65.96,30.68 L65.76,30.36 L65.56,30.03 L65.36,29.7 L65.15,29.37" />
-          <path class="map-fov" d="M65.46,29.87 L63.89,25.64 L69.96,30.05 Z" />
-          <circle cx="65.46" cy="29.87" r="1.25" />
-          <text x="63.94" y="32.77">8</text>
-        </g>
-        </svg>
-      </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 02</span><span class="fig-t">The level from above</span><span class="fig-d">The eight scans where the level file places them, drawn from the scan files; splats higher than 10 m are left out so that the ground shows. In red, the eight cameras: where each starts, what it sees, and the path its slider moves it along. The side of the picture is 90 m in the level’s units.</span></figcaption>
-    </figure>
-    <div style="--c:9 / -1">
-      <p class="h3">What each slider does</p>
-      <ol class="moves">
-          <li><b>1</b><span><i>Lane</i> travels 6.1 m, turns 30°</span></li>
-          <li><b>2</b><span><i>Warehouse</i> travels 29.4 m</span></li>
-          <li><b>3</b><span><i>Street</i> travels 17.3 m, turns 15°</span></li>
-          <li><b>4</b><span><i>Window</i> tilts 36.6°, turns 33.8°</span></li>
-          <li><b>5</b><span><i>Table</i> turns once around</span></li>
-          <li><b>6</b><span><i>Walkway</i> travels 0.45 m, tilts 15°</span></li>
-          <li><b>7</b><span><i>Barbershop</i> travels 2.3 m</span></li>
-          <li><b>8</b><span><i>Roof terrace</i> travels 1.4 m, turns 40°</span></li>
-      </ol>
-      <p class="small dim" style="margin-top:.9rem">From the level’s Blueprint; distances are in the level’s units. The level’s last save, from February 2025, has it wired to the later motorized fader. The touchscreen’s buttons and sliders are still in the graph, unplugged, and these are their numbers.</p>
-    </div>
-  </div>
-  <div class="row mt-l gap-l">
-    <figure class="plate is-line clean rise" style="--c:1 / span 8">
-      <table>
-        <thead><tr><th scope="col">Scan</th><th scope="col"><span class="clean-key"><i class="is-a"></i>as exported</span><span class="clean-key"><i class="is-b"></i>after cleaning</span></th><th scope="col">Exported</th><th scope="col">Cleaned</th><th scope="col">Cut</th></tr></thead>
-        <tbody>
-        <tr>
-          <th scope="row">gs_<wbr>021</th>
-          <td class="clean-bar"><span style="--a:91.89%;--b:86.55%"></span></td>
-          <td>1,066,001</td><td>1,004,087</td><td>6%</td>
-        </tr>
-        <tr>
-          <th scope="row">gs_<wbr>025</th>
-          <td class="clean-bar"><span style="--a:91.69%;--b:87.16%"></span></td>
-          <td>1,063,750</td><td>1,011,210</td><td>5%</td>
-        </tr>
-        <tr>
-          <th scope="row">gs_<wbr>Delivery_<wbr>3</th>
-          <td class="clean-bar"><span style="--a:97.89%;--b:87.31%"></span></td>
-          <td>1,135,699</td><td>1,012,894</td><td>11%</td>
-        </tr>
-        <tr>
-          <th scope="row">gs_<wbr>elevated_<wbr>walkway</th>
-          <td class="clean-bar"><span style="--a:75.67%;--b:67.82%"></span></td>
-          <td>877,913</td><td>786,849</td><td>10%</td>
-        </tr>
-        <tr>
-          <th scope="row">gs_<wbr>Pulling_<wbr>shrimp_<wbr>out</th>
-          <td class="clean-bar"><span style="--a:83.95%;--b:33.80%"></span></td>
-          <td>973,963</td><td>392,169</td><td>60%</td>
-        </tr>
-        <tr>
-          <th scope="row">gs_<wbr>Tree004_<wbr>Big_<wbr>Full</th>
-          <td class="clean-bar"><span style="--a:100.00%;--b:77.08%"></span></td>
-          <td>1,160,139</td><td>894,275</td><td>23%</td>
-        </tr>
-        </tbody>
-      </table>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 03</span><span class="fig-t">Cleaning, counted in splats</span><span class="fig-d">Six scans whose file as exported from Luma AI is kept beside the cleaned one. Every splat of a cleaned file sits exactly where a splat of the exported file does; what went was the far background.</span></figcaption>
-    </figure>
-    <div style="--c:9 / -1">
-      <p class="h3">Later: a controller that pushes back</p>
-      <div class="txt" style="margin-top:.6rem">
-        <p>Because the system only listens for OSC, other controllers plug straight in. I later connected a motorized fader through an Arduino Uno. It sends the same messages as a TouchOSC slider and can also push back: in a demo, the fader flies a small airplane through a scan and rumbles like its engine.</p>
-      </div>
-    </div>
-  </div>
-  <div class="row mt-l">
-    <div class="stats" style="--c:1 / -1">
-      <div class="stat"><b>27</b><span>students made the scans</span></div>
-      <div class="stat"><b>10</b><span>Gaussian-splat scans running together in one level</span></div>
-      <div class="stat"><b>6.65M</b><span>splats in the eight scans the level file holds today</span></div>
-      <div class="stat"><b>24–40<small>fps</small></b><span>on a single consumer GPU</span></div>
+    <div class="plate is-paper slide rise" style="--c:1 / -1">
+      <figure class="ph gallery-item">
+  <img src="../../images/atlas-of-the-unseen/system-diagram-1000.png" srcset="../../images/atlas-of-the-unseen/system-diagram-500.png 500w, ../../images/atlas-of-the-unseen/system-diagram-1000.png 1000w, ../../images/atlas-of-the-unseen/system-diagram-2000.png 2000w" sizes="(min-width: 900px) min(90vw, 100vh), 100vw" width="3000" height="3000" data-full="../../images/atlas-of-the-unseen/system-diagram-2000.png" data-srcset="../../images/atlas-of-the-unseen/system-diagram-500.png 500w, ../../images/atlas-of-the-unseen/system-diagram-1000.png 1000w, ../../images/atlas-of-the-unseen/system-diagram-2000.png 2000w" alt="A flow diagram in two frames. Above, data acquisition and model integration: scene capture with a phone; Luma AI optimizes 3D Gaussians from the images and rasterizes the 3D data onto a 2D surface, giving 3DGS models of the urban landscape; these are imported into Unreal Engine, where scale, rotation and position adjustments compose the virtual scene and virtual cameras are set up. Below, interactive system development and real-time interaction: in TouchOSC a control interface is made, with buttons to switch views and sliders for traversal; it is connected to the cameras and sends OSC messages to Unreal Engine 5; user input on its eight red sliders controls camera movement in real time, with user feedback. Key: blue for Luma AI, orange for TouchOSC and Unreal Engine, pink for the user." loading="lazy" decoding="async">
+</figure>
     </div>
   </div>
 
@@ -535,7 +396,7 @@
   </div>
   <div class="row mt-l gap-l">
     <div style="--c:1 / span 6">
-      <p class="h3">Mystery against usability</p>
+      <p class="h3">Usability</p>
       <div class="txt" style="margin-top:.6rem">
         <p>The controller had no labels and no colors. Visitors went for the sliders first, and nothing happened, because a camera has to be selected before it can move. Most people needed to be shown how it worked.</p>
         <p>The fix I proposed is to let touching a slider select its camera, so that the button disappears. But not knowing which slider leads where was also part of the fun: people learned the city by trial.</p>
@@ -563,8 +424,8 @@
   </footer>
 </main>
 
-<script src="../../assets/js/gallery.js?958586900739355889" defer></script>
-<script src="../../assets/js/sheet.js?958586900739355889" defer></script>
+<script src="../../assets/js/gallery.js?1021268041397074478" defer></script>
+<script src="../../assets/js/sheet.js?1021268041397074478" defer></script>
 <script src="../../assets/js/splat.js?318785295809387550" defer></script>
 <script src="../../assets/js/fig-atlas.js?100332209271098683" defer></script>
 </body>
