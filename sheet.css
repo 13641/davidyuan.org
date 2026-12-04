@@ -327,6 +327,27 @@ body.sheet {
 .hero--lapse .hero-run { display: none; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .hero--lapse.is-open .hero-run { display: inline-flex; }
 .hero--lapse.is-open .play { display: none; }
+/* that button is quieter than the photograph it lies on: a small pane of frosted glass with a thin rim, a ring
+   around the arrow and spaced small capitals. It fills in white under the pointer, as the page's other chips do. */
+.hero--lapse .play {
+  gap: 0.75rem;
+  padding: 0.4rem 1.25rem 0.4rem 0.4rem;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  background: rgb(14 16 15 / 0.3);
+  color: #fff;
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  font: 500 clamp(0.72rem, 0.62rem + 0.2vw, 0.84rem)/1 var(--sans);
+  font-stretch: 125%;
+  letter-spacing: 0.11em;
+  opacity: 0.9;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+.hero--lapse .play svg { width: 2.25rem; height: 2.25rem; }
+.hero--lapse .play .play-ring { fill: rgb(255 255 255 / 0.12); stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hero--lapse .play .play-arrow { fill: currentColor; }
+.hero--lapse .play:hover, .hero--lapse .play:focus-visible { transform: none; background: rgb(255 255 255 / 0.94); color: #101211; border-color: transparent; opacity: 1; }
 /* the title stays over it, as it did over the photograph */
 .hero.hero--lapse.is-rolling .hero-title, .hero.hero--lapse.is-rolling .hero-top { opacity: 1; }
 .hero.hero--lapse.is-rolling .hero-over { background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 42%), linear-gradient(to bottom, rgb(0 0 0 / 0.4), transparent 22%); }
