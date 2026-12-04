@@ -164,7 +164,11 @@
     const clock = wrap.querySelector('[data-clock]');
     video.controls = false;          // our own buttons take over from the browser's
     const hero = wrap.closest('.hero') || wrap;
-    let wanted = !reduced.matches;   // the viewer has not paused it
+    // data-ask: the film waits behind its title photograph until its Play button is pressed, runs once,
+    // and gives the photograph back when it ends
+    const ask = wrap.hasAttribute('data-ask');
+    const start = wrap.querySelector('[data-play]');
+    let wanted = !reduced.matches && !ask;   // the viewer wants it running (and has not paused it)
     const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
     const sync = () => {
       if (toggle) { toggle.setAttribute('aria-pressed', String(!video.paused)); toggle.querySelector('span').textContent = video.paused ? 'Play' : 'Pause'; }
@@ -182,6 +186,23 @@
     if (full) full.addEventListener('click', () => { (video.requestFullscreen || video.webkitEnterFullscreen || (() => {})).call(video); });
     // a film that lies over the title photograph shows itself once it has a frame to show
     video.addEventListener('playing', () => hero.classList.add('is-live'));
+    if (ask && start) {
+      const front = () => {            // back to the photograph and its Play button
+        const inside = hero.contains(document.activeElement) && document.activeElement !== start;
+        wanted = false;
+        hero.classList.remove('is-open', 'is-live', 'is-rolling');
+        if (inside) start.focus({ preventScroll: true });
+      };
+      start.addEventListener('click', () => {
+        wanted = true;
+        hero.classList.add('is-open');             // its own controls take the button's place
+        if (video.ended || video.currentTime > 0) { try { video.currentTime = 0; } catch (e) { /* not seekable yet */ } }
+        video.play().catch(front);
+        if (toggle) toggle.focus({ preventScroll: true });
+      });
+      video.addEventListener('ended', front);
+      video.addEventListener('error', front);
+    }
     // speed buttons (a time-lapse): each sets how fast the film runs; the line beside them says it in the film's own terms
     const rates = $$('[data-rate]', wrap);
     if (rates.length) {
