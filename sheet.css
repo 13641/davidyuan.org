@@ -327,27 +327,6 @@ body.sheet {
 .hero--lapse .hero-run { display: none; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .hero--lapse.is-open .hero-run { display: inline-flex; }
 .hero--lapse.is-open .play { display: none; }
-/* that button is quieter than the photograph it lies on: a small pane of frosted glass with a thin rim, a ring
-   around the arrow and spaced small capitals. It fills in white under the pointer, as the page's other chips do. */
-.hero--lapse .play {
-  gap: 0.75rem;
-  padding: 0.4rem 1.25rem 0.4rem 0.4rem;
-  border: 1px solid rgb(255 255 255 / 0.4);
-  background: rgb(14 16 15 / 0.3);
-  color: #fff;
-  -webkit-backdrop-filter: blur(12px) saturate(1.15);
-  backdrop-filter: blur(12px) saturate(1.15);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
-  font: 500 clamp(0.72rem, 0.62rem + 0.2vw, 0.84rem)/1 var(--sans);
-  font-stretch: 125%;
-  letter-spacing: 0.11em;
-  opacity: 0.9;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
-}
-.hero--lapse .play svg { width: 2.25rem; height: 2.25rem; }
-.hero--lapse .play .play-ring { fill: rgb(255 255 255 / 0.12); stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.hero--lapse .play .play-arrow { fill: currentColor; }
-.hero--lapse .play:hover, .hero--lapse .play:focus-visible { transform: none; background: rgb(255 255 255 / 0.94); color: #101211; border-color: transparent; opacity: 1; }
 /* the title stays over it, as it did over the photograph */
 .hero.hero--lapse.is-rolling .hero-title, .hero.hero--lapse.is-rolling .hero-top { opacity: 1; }
 .hero.hero--lapse.is-rolling .hero-over { background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 42%), linear-gradient(to bottom, rgb(0 0 0 / 0.4), transparent 22%); }
@@ -421,26 +400,34 @@ html:not(.js) .hero--lapse .hero-ctl { display: none; }   /* without scripts the
 .hero [hidden] { display: none !important; }
 html:not(.js) .hero--yt .play { display: none; }   /* without scripts, only the YouTube link shows */
 
+/* The button that starts a film from a page's front photograph (BloomBeacon, MycoTrace). It is quieter than the
+   photograph it lies on: a small pane of frosted glass with a thin rim, a ring around the arrow and spaced small
+   capitals. Under the pointer it fills in white, as the page's other chips do. */
 .play {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: clamp(0.7rem, 1.1vw, 1.1rem);
-  padding: clamp(0.5rem, 0.7vw, 0.7rem) clamp(1.2rem, 2vw, 2rem) clamp(0.5rem, 0.7vw, 0.7rem) clamp(0.5rem, 0.7vw, 0.7rem);
-  border: 0;
+  gap: 0.75rem;
+  padding: 0.4rem 1.25rem 0.4rem 0.4rem;
+  border: 1px solid rgb(255 255 255 / 0.4);
   border-radius: 999px;
-  background: var(--accent);
-  color: var(--ink);
-  font: 600 clamp(1rem, 1.45vw, 1.5rem)/1 var(--sans);
+  background: rgb(14 16 15 / 0.3);
+  color: #fff;
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  font: 500 clamp(0.72rem, 0.62rem + 0.2vw, 0.84rem)/1 var(--sans);
   font-stretch: 125%;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 0.4rem 1.6rem rgb(0 0 0 / 0.35);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  opacity: 0.9;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
 }
-.play:hover { transform: scale(1.04); }
-.play svg { width: clamp(2.5rem, 3.6vw, 3.75rem); height: clamp(2.5rem, 3.6vw, 3.75rem); }
+.play svg { width: 2.25rem; height: 2.25rem; }
+.play-ring { fill: rgb(255 255 255 / 0.12); stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.play-arrow { fill: currentColor; }
+.play:hover, .play:focus-visible { background: rgb(255 255 255 / 0.94); color: #101211; border-color: transparent; opacity: 1; }
 .hero-hit { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
 
 .chip {
