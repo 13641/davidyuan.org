@@ -5,9 +5,10 @@
 //   - "Point it yourself": dragging looks up the frame of the recording whose needle points that way
 //   - the charts follow their videos, show values under the pointer, and jump the video when clicked
 //   - KiCad 3D views that turn when dragged; the base board, part by part, stepping through its stops by itself
-//   - copper layers, the wall of compasses
-// Every number shown comes from media/recompass/data.json (measured from the recordings)
-// or from the firmware's drive rule, repeated below.
+//   - copper layers
+//   - "All at once": five ways of moving the needle, simulated live with the model in needle-sim.js
+// Every number shown comes from media/recompass/data.json (measured from the recordings),
+// from the firmware's drive rule, repeated below, or, in the simulated figure, from the needle model.
 (() => {
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -62,7 +63,7 @@
   autos.forEach((v) => { v.muted = true; if (io) io.observe(v); else { st(v).inView = true; sync(v); } });
   document.addEventListener('visibilitychange', () => autos.forEach(sync));
   // a click on a plain disc pauses or plays it
-  $$('.disc--hero, .disc--rec, .tl-cell .disc, .wall').forEach((el) => {
+  $$('.disc--hero, .disc--rec, .tl-cell .disc').forEach((el) => {
     const v = $('video', el);
     if (v) el.addEventListener('click', () => { hold(v, !v.paused); el.dispatchEvent(new CustomEvent('held', { bubbles: true })); });
   });
@@ -546,18 +547,122 @@
     $$('.lay', fig).forEach(link);
   });
 
-  // ---- the wall of compasses: eight on a wide window, four on a narrow one
-  $$('[data-wall]').forEach((wall) => {
-    const v = $('video', wall); if (!v) return;
-    const mq = window.matchMedia('(max-width: 699.98px)');
-    const apply = () => {
-      const narrow = mq.matches;
-      const src = narrow ? wall.dataset.narrow : wall.dataset.wide;
-      wall.classList.toggle('is-4', narrow);
-      if (v.getAttribute('src') !== src) { v.poster = narrow ? wall.dataset.posterNarrow : wall.dataset.posterWide; v.src = src; sync(v); }
+  // ---- "All at once": five ways of moving the needle, simulated as you watch
+  // The needle model and the five motions are in needle-sim.js, which the build also uses to draw the figure's
+  // still state. Here the same needles are stepped on in real time, so a needle that is dragged aside and let go
+  // swings back the way the model says. The figure's clock runs through one plot (4 s) after another.
+  $$('[data-prims]').forEach((fig) => {
+    const Sim = window.NeedleSim; if (!Sim) return;
+    const w0 = Number(fig.dataset.w0); const zeta = Number(fig.dataset.zeta);
+    const HZ = 60; const WIN = Sim.WINDOW; const NW = WIN * HZ; const DT = Sim.DT;
+    const btn = $('[data-prims-toggle]', fig);
+    const xs = Array.from({ length: NW + 1 }, (_, i) => i / NW);
+    let t = 0;                       // the figure's clock, seconds
+    let win = 0;                     // which plot it is in
+    let held = reduced.matches;      // paused by the visitor, or waiting to be asked
+    let inView = false; let raf = 0; let last = 0;
+
+    const panels = Sim.primitives(w0, zeta).map((p) => {
+      const el = $(`[data-prim="${p.id}"]`, fig); if (!el) return null;
+      const plan = Sim.settled(p, w0, zeta, HZ);
+      return { p, el, plan, wrap: Sim.wraps(p), s: { th: plan.th[0], om: plan.om[0] }, grab: null, tx: [], tv: [], trail: [],
+        dial: $('.dial', el), needle: $('.dial-needle', el), field: $('.dial-field', el), ghosts: $$('.dial-ghost', el), out: $('[data-prim-v]', el),
+        chart: $('.chart', el), plot: $('.chart-plot', el), head: $('.chart-head', el), live: $('[data-prim-live]', el), planPath: $('[data-prim-plan]', el), fieldPath: $('[data-prim-field]', el) };
+    }).filter(Boolean);
+    if (!panels.length) return;
+
+    // the settled motion at sample i of the plot the clock is in (the motions repeat every two plots)
+    const at = (o, i) => (win % 2) * NW + i;
+    const shown = (o, v) => (o.wrap ? Sim.mod(v) : v);
+    const q = (v) => clamp(1 - (v - Sim.Y0) / (Sim.Y1 - Sim.Y0), 0, 1);
+
+    function paintPlan(o) {           // the whole of this plot's motion: the field, and the needle once it has settled into it
+      const a = (win % 2) * NW;
+      o.planPath.setAttribute('d', Sim.pathOf(xs, o.plan.th.slice(a, a + NW + 1), o.wrap));
+      o.fieldPath.setAttribute('d', Sim.pathOf(xs, o.plan.phi.slice(a, a + NW + 1), o.wrap));
+      o.dial.dataset.dir = win % 2 ? 'back' : 'there';
+    }
+    function paint(o) {               // one instrument and its plot, as they are now
+      const th = Sim.mod(o.s.th); const x = clamp((t - win * WIN) / WIN, 0, 1);
+      o.needle.setAttribute('transform', `rotate(${th.toFixed(2)})`);
+      o.field.setAttribute('transform', `rotate(${Sim.mod(o.p.field(t)).toFixed(2)})`);
+      // where the needle was a moment ago, fainter the further back: only seen while it moves
+      o.trail.push(o.s.th); if (o.trail.length > 10) o.trail.shift();
+      o.ghosts.forEach((g, k) => {
+        const past = o.trail[Math.max(0, o.trail.length - 1 - (k + 1) * 3)];
+        const away = Math.abs(o.s.th - past);
+        g.setAttribute('transform', `rotate(${Sim.mod(past).toFixed(2)})`);
+        g.style.opacity = (clamp((away - 1.5) / 22, 0, 1) * [0.2, 0.13, 0.07][k]).toFixed(3);
+      });
+      o.out.textContent = deg(o.s.th);
+      o.live.setAttribute('d', Sim.pathOf(o.tx, o.tv, o.wrap));
+      o.head.style.setProperty('--p', x.toFixed(5));
+      o.head.style.setProperty('--q', q(shown(o, o.s.th)).toFixed(5));
+    }
+    function note(o) { o.tx.push(clamp((t - win * WIN) / WIN, 0, 1)); o.tv.push(o.s.th); }
+    function turnOver() {             // the clock has run into the next plot
+      win = Math.floor(t / WIN + 1e-9);
+      panels.forEach((o) => { o.tx = []; o.tv = []; paintPlan(o); note(o); });
+    }
+    function advance(dt) {
+      for (let n = Math.max(1, Math.round(dt / DT)); n > 0; n--) {
+        panels.forEach((o) => { if (!o.grab) Sim.step(o.s, o.p.field(t), DT, w0, zeta); });
+        t += DT;
+        if (Math.floor(t / WIN + 1e-9) !== win) turnOver();
+      }
+      panels.forEach(note);
+    }
+    // put every needle where its settled motion has it at sample i of this plot (used by the plots: click to jump)
+    function jump(i) {
+      t = win * WIN + i / HZ;
+      panels.forEach((o) => {
+        const k = at(o, i);
+        o.s.th = o.p.field(t) - (o.plan.phi[k] - o.plan.th[k]); o.s.om = o.plan.om[k]; o.grab = null; o.trail = [];
+        const a = (win % 2) * NW; const base = o.s.th - o.plan.th[k];
+        o.tx = xs.slice(0, i + 1); o.tv = o.plan.th.slice(a, a + i + 1).map((v) => v + base);
+        paint(o);
+      });
+    }
+
+    const running = () => inView && !held && !document.hidden;
+    const tick = (now) => {
+      raf = 0; if (!running()) return;
+      advance(Math.min(0.05, last ? (now - last) / 1000 : 1 / 60)); last = now;
+      panels.forEach(paint);
+      raf = requestAnimationFrame(tick);
     };
-    apply();
-    if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
+    const kick = () => { if (running()) { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } } else if (raf) { cancelAnimationFrame(raf); raf = 0; } paintBtn(); };
+    function paintBtn() { if (!btn) return; btn.setAttribute('aria-pressed', String(!held)); btn.firstElementChild.textContent = held ? 'Play' : 'Pause'; }
+    const start = () => { held = false; fig.classList.add('is-live'); panels.forEach((o) => o.chart.classList.add('is-live')); kick(); };
+
+    // dragging a needle: it goes where the pointer is, and on letting go it is the model's again
+    const angleTo = (o, e) => { const r = o.dial.getBoundingClientRect(); const cx = r.left + r.width * (52 / 104); const cy = r.top + r.height * (59.5 / 111.5); return Math.atan2(e.clientX - cx, cy - e.clientY) / rad; };
+    panels.forEach((o) => {
+      o.dial.addEventListener('pointerdown', (e) => {
+        if (e.button) return;
+        const a = angleTo(o, e);
+        o.grab = { id: e.pointerId, off: wrap(a - o.s.th), at: performance.now(), th: o.s.th };
+        o.dial.classList.add('is-held'); try { o.dial.setPointerCapture(e.pointerId); } catch (err) { /* not capturable */ }
+        if (held) start();
+      });
+      o.dial.addEventListener('pointermove', (e) => {
+        if (!o.grab || e.pointerId !== o.grab.id) return;
+        const want = o.s.th + wrap(angleTo(o, e) - o.grab.off - o.s.th); const now = performance.now();
+        const dt = Math.max(0.008, (now - o.grab.at) / 1000);
+        o.s.om = clamp(0.6 * o.s.om + 0.4 * (want - o.s.th) / dt, -1440, 1440); o.s.th = want; o.grab.at = now;
+      });
+      const drop = (e) => { if (!o.grab || (e.pointerId !== undefined && e.pointerId !== o.grab.id)) return; if (performance.now() - o.grab.at > 120) o.s.om = 0; o.grab = null; o.dial.classList.remove('is-held'); };
+      o.dial.addEventListener('pointerup', drop); o.dial.addEventListener('pointercancel', drop); o.dial.addEventListener('lostpointercapture', drop);
+      // the plot: values under the pointer, and a click puts the whole figure at that moment
+      setupChart(o.chart, { n: NW, fps: HZ, now: () => Math.round((t - win * WIN) * HZ), seek: (i) => { jump(i); if (!running()) panels.forEach(paint); },
+        value: (i) => shown(o, o.plan.th[at(o, i)]),
+        rows: (i) => [['', time(i, HZ), 'into the motion'], ['k-line', deg(o.plan.th[at(o, i)]), 'needle'], ['k-dash', deg(o.plan.phi[at(o, i)]), 'coils’ field']] });
+    });
+    if (btn) btn.addEventListener('click', () => { if (held) start(); else { held = true; kick(); } });
+    onScreen(fig, (on) => { inView = on; kick(); }, 0.15);
+    document.addEventListener('visibilitychange', kick);
+    fig.__prims = { panels, state: () => ({ t, win, held, running: running() }) };       // for the site's own checks
+    if (!held) start(); else paintBtn();
   });
 
   window.__recompass = { getData, st };   // for the automated checks
