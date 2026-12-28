@@ -19,6 +19,8 @@
     'bloombeacon':         { still: 'images/bloombeacon/bloom-demo', at: '50% 58%' },
     'mycotrace':           { still: 'images/mycotrace/r0008305', at: '50% 46%' },
     'recompass':           { still: 'images/recompass/still-turn', film: 'media/recompass/turn-play.mp4', disc: '#e9ebe6' },
+    'ibm5100-pico':        { still: 'images/ibm5100-pico/open-poster', film: 'media/ibm5100-pico/open-1080.mp4?773749941327500020', at: '50% 50%' },
+    'character-in-a-chip': { still: 'images/character-in-a-chip/zynq', at: '50% 52%' },
     'mycelial-rack':       { still: 'images/mycelial-rack/film-poster', film: 'media/mycelial-rack-1080.mp4' },
     'atlas-of-the-unseen': { still: 'images/atlas-of-the-unseen/film-poster', film: 'media/atlas/walk-1080.mp4?228c3901' },
     'cutting-stone':       { still: 'images/cutting-stone/dsc03655', at: '50% 40%' },

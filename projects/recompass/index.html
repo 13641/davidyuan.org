@@ -9,9 +9,9 @@
 
     <link rel="canonical" href="https://davidyuan.org/projects/recompass/">
     <link rel="preload" href="../../assets/fonts/Archivo-Roman-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../sheet.css?623492095606432885" type="text/css">
-    <link rel="stylesheet" href="../../lightbox.css?623492095606432885" type="text/css">
-    <link rel="stylesheet" href="../../transitions.css?623492095606432885" type="text/css">
+    <link rel="stylesheet" href="../../sheet.css?833823898318076039" type="text/css">
+    <link rel="stylesheet" href="../../lightbox.css?833823898318076039" type="text/css">
+    <link rel="stylesheet" href="../../transitions.css?833823898318076039" type="text/css">
     <style>@view-transition { navigation: auto; }</style>
     <link rel="icon" href="../../favicon.ico" sizes="any">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -21,7 +21,7 @@
     <meta name="description" content="Recompass: a compass that points to a place you choose instead of north. So far, a real needle steered by two coils printed inside a circuit board, designed and brought up in conversation with Claude Code.">
 </head>
 
-<body class="sheet sheet--recompass text-l" style="--bg:#e9ebe6;--fg:#0e1512;--dim:#59635d;--line:#cfd5ce;--panel:#dce0da;--accent:#0a7d57;--ink:#ffffff">
+<body class="sheet sheet--recompass" style="--bg:#e9ebe6;--fg:#0e1512;--dim:#59635d;--line:#cfd5ce;--panel:#dce0da;--accent:#0a7d57;--ink:#ffffff">
 <a class="skip" href="#main">Skip to content</a>
 <header class="rail">
   <a class="rail-name" href="../../" title="Back to the index">
@@ -32,9 +32,11 @@
       <li><a href="../../projects/bloombeacon/"><b>01</b><span>BloomBeacon</span></a></li>
       <li><a href="../../projects/mycotrace/"><b>02</b><span>MycoTrace</span></a></li>
       <li><a href="../../projects/recompass/" aria-current="page"><b>03</b><span>Recompass</span></a></li>
-      <li><a href="../../projects/mycelial-rack/"><b>04</b><span>Mycelial Rack</span></a></li>
-      <li><a href="../../projects/atlas-of-the-unseen/"><b>05</b><span>Atlas of the Unseen</span></a></li>
-      <li><a href="../../projects/cutting-stone/"><b>06</b><span>Cutting Stone</span></a></li>
+      <li><a href="../../projects/ibm5100-pico/"><b>04</b><span>IBM5100 pico</span></a></li>
+      <li><a href="../../projects/character-in-a-chip/"><b>05</b><span>Character in a Chip</span></a></li>
+      <li><a href="../../projects/mycelial-rack/"><b>06</b><span>Mycelial Rack</span></a></li>
+      <li><a href="../../projects/atlas-of-the-unseen/"><b>07</b><span>Atlas of the Unseen</span></a></li>
+      <li><a href="../../projects/cutting-stone/"><b>08</b><span>Cutting Stone</span></a></li>
     </ol>
   </nav>
   <a class="rail-about" href="../../about/"><span>About</span></a>
@@ -42,286 +44,119 @@
 
 <main id="main" class="page" data-gallery>
   <div class="bar">
-    <span class="bar-id">03<i>/06</i></span>
+    <span class="bar-id">03<i>/08</i></span>
     <span class="bar-title">Recompass</span>
     <nav class="bar-nav" aria-label="On this page"><a href="#concept">Concept</a><a href="#process">Process</a><a href="#steering">Steering</a><a href="#coils">Coils</a><a href="#device">Device</a><a href="#motion">Motion</a><a href="#next">Next</a></nav>
     <span class="bar-ctl">
       <a href="../../projects/mycotrace/" aria-label="Previous project: MycoTrace" title="MycoTrace"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
-      <a href="../../projects/mycelial-rack/" aria-label="Next project: Mycelial Rack" title="Mycelial Rack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      <a href="../../projects/ibm5100-pico/" aria-label="Next project: IBM5100 pico" title="IBM5100 pico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
       <a href="../../" aria-label="Close and go back to the index" title="Index"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
     </span>
   </div>
 
 
 <header class="hero hero--disc" data-hero-disc data-src="../../media/recompass/data.json">
-  <div class="hero-disc-top">
-    <div class="hero-tags"><span class="pill pill--line">Compass</span><span class="pill pill--line">Printed coils</span><span class="pill pill--line">Work in progress</span><span class="pill pill--line">2026</span></div>
-    <p class="cap dim">Recorded 27 November 2026 · steadied · one turn, on a loop</p>
-  </div>
   <div class="hero-disc-stage">
-    <ul class="hero-facts is-left">
-      <li><b>4</b><span>copper layers</span></li>
-      <li><b>5.58<small>m</small></b><span>of copper in each of the two coils</span></li>
-    </ul>
+    <p class="cap hero-disc-note">Recorded 27 November 2026, steadied. One turn, on a loop.</p>
     <div class="disc disc--hero">
           <video data-auto loop muted playsinline preload="auto" poster="../../images/recompass/still-turn-2000.jpg" aria-label="The compass seen from above, held in a hand: a red-and-white needle turns slowly clockwise over a round green circuit board"><source src="../../media/recompass/turn-play.mp4" type="video/mp4"></video>
         </div>
-    <ul class="hero-facts is-right">
-      <li class="is-live"><b><span data-hero-phi>–</span><small>°</small></b><span>needle</span></li>
-      <li class="is-live is-bars" role="img" aria-label="Two bars show the current in the two coils as the needle turns: the X coil follows sin θ and the Y coil follows cos θ.">
-        <div class="herobar" data-hero-bar="x"><div class="herobar-t"><i></i></div><span>X coil · sin θ</span></div>
-        <div class="herobar" data-hero-bar="y"><div class="herobar-t"><i></i></div><span>Y coil · cos θ</span></div>
-      </li>
-    </ul>
+    <div class="hero-live" role="img" aria-label="The needle’s direction as it turns, and two bars for the current in the two coils: the X coil follows sin θ and the Y coil follows cos θ.">
+      <p class="cap">Needle <span data-hero-phi>–</span>°</p>
+      <div class="herobar" data-hero-bar="x"><div class="herobar-t"><i></i></div><p class="cap">X coil, sin θ</p></div>
+      <div class="herobar" data-hero-bar="y"><div class="herobar-t"><i></i></div><p class="cap">Y coil, cos θ</p></div>
+    </div>
   </div>
   <h1 class="hero-title"><span class="fit">Re<span class="ol">compass</span></span></h1>
 </header>
 <div class="ticker" aria-hidden="true"><div class="ticker-track" style="--dur:130s"><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span><span>Move compass with magnetic field</span></div></div>
 
-<div class="intro row gap-l">
-  <div style="--c:1 / span 7">
-    <p class="lead">A phone map plans every step of a walk through the city: turn left in 200 meters, arrive. That certainty sometimes makes us forget how fun it is to navigate an unfamiliar place. <em>Recompass gives you a direction instead of a route.</em></p>
-    <div class="txt mt">
+<div class="intro row">
+  <div class="prose" style="--c:1 / span 5">
+      <p>A phone map plans every step of a walk through the city: turn left in 200 meters, arrive. That certainty sometimes makes us forget how fun it is to navigate an unfamiliar place. Recompass gives you a direction instead of a route.</p>
       <p>Its needle is meant to ignore north and point along a single bearing to a place you have chosen, so you can drift through side streets and still know which way that place is. It gives you just enough safety to get lost and no more.</p>
-      <p>The hardware so far: a real compass needle, steered by two flat coils printed inside a circuit board. It was designed, checked and brought up in conversation with Claude Code. On 27 November 2026 the needle turned on battery power. It does not point at a place yet.</p>
+      <p>The hardware so far is a real compass needle, steered by two flat coils printed inside a circuit board. It was designed, checked and brought up in conversation with Claude Code. On 27 November 2026 the needle turned on battery power. It does not point at a place yet.</p>
     </div>
-  </div>
-  <div style="--c:8 / -1">
-    <dl class="spec"><dt>When</dt><dd>Framing July 2026; boards October–November 2026; ongoing</dd><dt>With</dt><dd>Anup Sathya, whose outline <i>Tools for Getting Lost</i> sets out the research framing</dd><dt>My role</dt><dd>Electromechanical design: the round board, sensor and needle choices, the coil-steered needle study, parts and ordering</dd><dt>Made with</dt><dd>Claude Code, for the calculations, simulations, KiCad files and firmware. KiCad, LTspice, Arduino</dd><dt>Media</dt><dd>Four-layer coil board, compass capsule, Seeed XIAO ESP32-S3 Plus, DRV8833 coil driver, LiPo cell. GNSS and a magnetometer are designed in, not fitted yet</dd><dt>Status</dt><dd>Work in progress. The needle turns on battery power; pointing at a place comes next</dd></dl>
+  <div class="facts" style="--c:7 / span 5">
+    <p class="facts-top">2026<br>Compass with printed coils<br>Work in progress</p>
+    <dl>
+      <div><dt>With</dt><dd>Anup Sathya, whose outline <i>Tools for Getting Lost</i> sets out the research framing</dd></div>
+      <div><dt>My role</dt><dd>Electromechanical design: the round board, sensor and needle choices, the coil-steered needle study, parts and ordering</dd></div>
+      <div><dt>Made with</dt><dd>Claude Code, for the calculations, simulations, KiCad files and firmware. KiCad, LTspice, Arduino</dd></div>
+      <div><dt>Parts</dt><dd>Four-layer coil board, compass capsule, Seeed XIAO ESP32-S3 Plus, DRV8833 coil driver, LiPo cell. GNSS and a magnetometer are designed in, not fitted yet</dd></div>
+      <div><dt>When</dt><dd>Framing July 2026; boards October–November 2026</dd></div>
+    </dl>
   </div>
 </div>
 
 <section id="concept" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">01</span></p>
-    <h2 class="h2" style="--c:4 / -1">Concept</h2>
-  </header>
-
-  <div class="row gap-l">
-    <figure class="ph gallery-item t-6 rise" style="--c:1 / span 5">
-  <img src="../../images/recompass/photo-stack-1000.jpg" srcset="../../images/recompass/photo-stack-500.jpg 500w, ../../images/recompass/photo-stack-1000.jpg 1000w, ../../images/recompass/photo-stack-2000.jpg 1613w" sizes="(min-width: 900px) 38vw, 100vw" width="1613" height="2016" data-full="../../images/recompass/photo-stack-2000.jpg" data-srcset="../../images/recompass/photo-stack-500.jpg 500w, ../../images/recompass/photo-stack-1000.jpg 1000w, ../../images/recompass/photo-stack-2000.jpg 1613w" alt="The compass from above: a round green circuit board with a clear compass capsule on top, its red needle end pointing to 3 o’clock; a slide switch shows at the top edge" loading="lazy" decoding="async">
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 01</span><span class="fig-t">The compass so far</span><span class="fig-d">The coil board with a compass capsule on top, stacked on the base board. 27 November 2026.</span></figcaption>
-</figure>
-    <div style="--c:7 / -1">
-      <div class="quotes" style="grid-template-columns:1fr">
-        <blockquote class="quote"><p class="big">Exploration is essential to the human condition.</p></blockquote>
-        <blockquote class="quote"><p>The anxiety of getting lost has been replaced by devices that make exploration deterministic and algorithmic.</p></blockquote>
-        <blockquote class="quote"><p>There’s some room here to bring back the richness of urban exploration by providing just enough safety from getting lost.</p><cite>Anup Sathya, <i>Tools for Getting Lost</i>, 6 July 2026</cite></blockquote>
-      </div>
-      <div class="txt mt">
-        <p>The outline places the project among app-based exploration tools and the Situationist <i>dérive</i>. For me, it continues the question behind <a href="../../projects/atlas-of-the-unseen/">Atlas of the Unseen</a>: how do we engage with the place around us? The answer here is that you don’t hand the city over to a map.</p>
-      </div>
-      <div class="cards mt">
-        <article class="card"><h3 class="card-h"><i>1</i>Pointing</h3><div class="card-b">A GNSS fix is to give the bearing from where you stand to the chosen place, and a magnetometer the way the compass is facing. The needle is meant to show the difference between the two.</div></article>
-        <article class="card"><h3 class="card-h"><i>2</i>A designed pause</h3><div class="card-b">The needle is meant to move only while the compass is held within about 5° of level, with a small light to show when it is. The device should work only when you stop.</div></article>
-      </div>
+  <div class="row">
+    <div class="prose" style="--c:1 / span 5">
+      <h2>Concept</h2>
+      <p>“Exploration is essential to the human condition,” Anup Sathya writes in <i>Tools for Getting Lost</i> (6 July 2026). “The anxiety of getting lost has been replaced by devices that make exploration deterministic and algorithmic.” The outline sees “some room here to bring back the richness of urban exploration by providing just enough safety from getting lost.”</p>
+      <p>It places the project among app-based exploration tools and the Situationist <i>dérive</i>. For me, it continues the question behind <a href="../../projects/atlas-of-the-unseen/">Atlas of the Unseen</a>: how do we engage with the place around us? The answer here is that you don’t hand the city over to a map.</p>
+      <p>A GNSS fix is to give the bearing from where you stand to the chosen place, and a magnetometer the way the compass is facing. The needle is meant to show the difference between the two. It should move only while the compass is held within about 5° of level, with a small light to show when it is. The device should work only when you stop.</p>
     </div>
+    <figure class="rise" style="--c:7 / -1">
+      <div class="ph gallery-item is-crop"><span class="ph-c" style="aspect-ratio:1 / 1"><img src="../../images/recompass/photo-stack-1000.jpg" srcset="../../images/recompass/photo-stack-500.jpg 500w, ../../images/recompass/photo-stack-1000.jpg 1000w, ../../images/recompass/photo-stack-2000.jpg 1613w" sizes="(min-width: 900px) 45vw, 100vw" width="1613" height="2016" data-full="../../images/recompass/photo-stack-2000.jpg" data-srcset="../../images/recompass/photo-stack-500.jpg 500w, ../../images/recompass/photo-stack-1000.jpg 1000w, ../../images/recompass/photo-stack-2000.jpg 1613w" alt="The compass from above: a round green circuit board with a clear compass capsule on top, its red needle end pointing to 3 o’clock; a slide switch shows at the top edge" loading="lazy" decoding="async"></span></div>
+      <figcaption><b>The compass so far.</b> The coil board with a compass capsule on top, stacked on the base board. 27 November 2026.</figcaption>
+    </figure>
   </div>
-
 </section>
 
 <section id="process" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">02</span></p>
-    <h2 class="h2" style="--c:4 / -1">Process</h2>
-  </header>
-
-  <div class="row gap-l">
-    <p class="lead" style="--c:1 / span 7">From a sketch to a turning needle in five weeks, <em>worked out in conversation with Claude Code.</em></p>
-    <dl class="whose" style="--c:9 / -1">
-      <dt>Mine</dt><dd>The sketch, what to build and what to change, the parts order, the soldering, every reading on the bench.</dd>
-      <dt>Claude Code’s</dt><dd>The physics and simulations, the coil pattern, the KiCad files and their checks, the firmware, what to probe next.</dd>
-    </dl>
+  <div class="row">
+    <div class="prose" style="--c:1 / span 5">
+      <h2>Process</h2>
+      <p>Getting from a sketch to a turning needle took five weeks and was worked out in conversation with Claude Code. The sketch, what to build and what to change, the parts order, the soldering and every reading on the bench were mine. The physics and simulations, the coil pattern, the KiCad files and their checks, the firmware and what to probe next were Claude Code’s. The words in quotation marks are from my messages to it.</p>
+      <p>It began on 23 October with a hand sketch and the wish to make the board “compact and round.” That became Rev C, a round 50 mm, two-layer board with a stepper motor turning the pointer. A day later I asked for one that “uses pcb coils instead of stepper motor to control the compass.” A quick estimate showed that upright loops would not fit. Claude Code recommended a flat coil board, and I chose it. A later calculation put a number on it: the loops would have needed a radius of at least 51 mm, more than the whole device. I left the size to Claude Code overnight. It chose 60 mm over 50 mm, for about 2.7 times less coil power at the same accuracy, and a coil whose turns are the contour lines of a computed current pattern.</p>
+      <p>The field was then computed on the exact copper and the drive run in LTspice, and the rule checks came out at zero errors. The final review found the GNSS module’s footprint mirrored and a wire pad under it, and both were fixed before release. On 28 October I asked for an alternate coil made of “circles or ovals or geometry that humans can easily conceive of rather than the aesthetics of computer generated.” That became Rev A-G, and then Rev A-G2, with every trace 0.40 mm wide. A day later three fabrication packages were ready, and I ordered the parts that week.</p>
+    </div>
+    <div class="stack" style="--c:7 / span 4">
+    <figure class="rise">
+      <div class="ph gallery-item"><img src="../../images/recompass/sketch-1000.jpg" srcset="../../images/recompass/sketch-500.jpg 500w, ../../images/recompass/sketch-1000.jpg 1000w, ../../images/recompass/sketch-2000.jpg 1315w" sizes="(min-width: 900px) 30vw, 100vw" width="1315" height="1700" data-full="../../images/recompass/sketch-2000.jpg" data-srcset="../../images/recompass/sketch-500.jpg 500w, ../../images/recompass/sketch-1000.jpg 1000w, ../../images/recompass/sketch-2000.jpg 1315w" alt="Hand sketch on grid paper of a round board: GPS module and ESP32 on the back, a motor on the front, and a question mark beside the word magnetometer" loading="lazy" decoding="async"></div>
+      <figcaption><b>My sketch.</b> A round board with the GPS module and ESP32 on the back, a motor on the front, and a question mark beside the magnetometer.</figcaption>
+    </figure>
+    <figure class="rise">
+      <div class="ph gallery-item is-fit" style="aspect-ratio:806 / 468"><img src="../../images/recompass/helmholtz-1000.jpg" srcset="../../images/recompass/helmholtz-500.jpg 500w, ../../images/recompass/helmholtz-1000.jpg 806w" sizes="(min-width: 900px) 30vw, 100vw" width="806" height="468" data-full="../../images/recompass/helmholtz-2000.jpg" data-srcset="../../images/recompass/helmholtz-500.jpg 500w, ../../images/recompass/helmholtz-1000.jpg 806w" alt="Plot from the physics walk-through: field along the axis of a Helmholtz pair for three spacings; only a spacing of one radius gives a flat top" loading="lazy" decoding="async"></div>
+      <figcaption><b>Helmholtz pair.</b> Two upright loops give an even field only when they stand one radius apart.</figcaption>
+    </figure>
+    </div>
   </div>
-  <div class="row mt">
-    <ol class="tline" style="--c:1 / -1" data-tline>
-      <li class="tl-item rise has-day" tabindex="0" data-step="1">
-        <div class="tl-when"><b>23</b><span>Oct</span><time>02:48</time></div>
-        <i class="tl-node" aria-hidden="true"></i>
-        <div class="tl-text">
-          <p class="cap dim tl-k"><span>01</span><span>Idea</span></p>
-          <h3 class="tl-h">Compact and round</h3>
-          <div class="said-log"><p class="said tl-first"><time>02:48</time><q>One extra thing: we need an extra magnetometer to triangulate between gps and direction that the holder is facing to know which way the stepper compass is pointing. … We will be trying to make this pcb compact and round.</q></p></div>
-          <div class="tl-more"><div class="tl-more-in"><p class="who"><b>Claude Code</b><span>Rev C: a round 50 mm, two-layer board laid out from my sketch and a written brief, with a stepper motor turning the pointer.</span></p></div></div>
-        </div>
-        <div class="tl-media"><div class="tl-strip">
-          <figure style="--a:0.774" class="ph gallery-item tl-cell">
-  <img src="../../images/recompass/sketch-1000.jpg" srcset="../../images/recompass/sketch-500.jpg 500w, ../../images/recompass/sketch-1000.jpg 1000w, ../../images/recompass/sketch-2000.jpg 1315w" sizes="(min-width: 900px) 22vw, 46vw" width="1315" height="1700" data-full="../../images/recompass/sketch-2000.jpg" data-srcset="../../images/recompass/sketch-500.jpg 500w, ../../images/recompass/sketch-1000.jpg 1000w, ../../images/recompass/sketch-2000.jpg 1315w" alt="Hand sketch on grid paper of a round board: GPS module and ESP32 on the back, a motor on the front, and a question mark beside the word magnetometer" loading="lazy" decoding="async">
-<figcaption class="tl-cap">My sketch</figcaption></figure>
-          <figure style="--a:1.333" class="ph gallery-item tl-cell on-white">
-  <img src="../../images/recompass/stepper-iso-1000.jpg" srcset="../../images/recompass/stepper-iso-500.jpg 500w, ../../images/recompass/stepper-iso-1000.jpg 1000w, ../../images/recompass/stepper-iso-2000.jpg 1568w" sizes="(min-width: 900px) 22vw, 46vw" width="1568" height="1176" data-full="../../images/recompass/stepper-iso-2000.jpg" data-srcset="../../images/recompass/stepper-iso-500.jpg 500w, ../../images/recompass/stepper-iso-1000.jpg 1000w, ../../images/recompass/stepper-iso-2000.jpg 1568w" alt="KiCad 3D view of the round stepper board with a pancake stepper motor on spacers above it" loading="lazy" decoding="async">
-<figcaption class="tl-cap">Rev C in KiCad</figcaption></figure>
-        </div></div>
-      </li>
-      <li class="tl-item rise has-day" tabindex="0" data-step="2">
-        <div class="tl-when"><b>24</b><span>Oct</span><time>02:36</time></div>
-        <i class="tl-node" aria-hidden="true"></i>
-        <div class="tl-text">
-          <p class="cap dim tl-k"><span>02</span><span>Idea</span></p>
-          <h3 class="tl-h">Coils instead of a motor</h3>
-          <div class="said-log"><p class="said tl-first"><time>02:36</time><q>now, I want you to start another board that uses pcb coils instead of stepper motor to control the compass. Before you start, I want you to run a Helmholtz coil simulation to determine the exact configuration of the coil.</q></p></div>
-          <div class="tl-more"><div class="tl-more-in"><p class="who"><b>Claude Code</b><span>A quick estimate showed a Helmholtz pair would not fit, and it recommended a flat coil board. The physics walk-through later put a number on it: upright loops would need a radius of at least 51 mm, more than the whole device.</span></p><p class="who"><b>Me</b><span>I chose the flat coil board.</span></p></div></div>
-        </div>
-        <div class="tl-media"><div class="tl-strip">
-          <div class="tl-cell tl-stack" style="--a:0.72"><figure style="--a:1.798" class="ph gallery-item tl-cell on-white">
-  <img src="../../images/recompass/side-stepper-1000.jpg" srcset="../../images/recompass/side-stepper-500.jpg 500w, ../../images/recompass/side-stepper-1000.jpg 1000w, ../../images/recompass/side-stepper-2000.jpg 1568w" sizes="(min-width: 900px) 22vw, 46vw" width="1568" height="872" data-full="../../images/recompass/side-stepper-2000.jpg" data-srcset="../../images/recompass/side-stepper-500.jpg 500w, ../../images/recompass/side-stepper-1000.jpg 1000w, ../../images/recompass/side-stepper-2000.jpg 1568w" alt="Side view of the stepper version in KiCad: a motor on tall spacers above the board" loading="lazy" decoding="async">
-<figcaption class="tl-cap">Stepper</figcaption></figure><figure style="--a:1.798" class="ph gallery-item tl-cell on-white">
-  <img src="../../images/recompass/side-coil-1000.jpg" srcset="../../images/recompass/side-coil-500.jpg 500w, ../../images/recompass/side-coil-1000.jpg 1000w, ../../images/recompass/side-coil-2000.jpg 1568w" sizes="(min-width: 900px) 22vw, 46vw" width="1568" height="872" data-full="../../images/recompass/side-coil-2000.jpg" data-srcset="../../images/recompass/side-coil-500.jpg 500w, ../../images/recompass/side-coil-1000.jpg 1000w, ../../images/recompass/side-coil-2000.jpg 1568w" alt="Side view of the coil version in KiCad: a thin coil board with a needle on a pin above its base board" loading="lazy" decoding="async">
-<figcaption class="tl-cap">Coils</figcaption></figure></div>
-          <figure style="--a:1.722" class="ph gallery-item tl-cell on-white">
-  <img src="../../images/recompass/helmholtz-1000.jpg" srcset="../../images/recompass/helmholtz-500.jpg 500w, ../../images/recompass/helmholtz-1000.jpg 806w" sizes="(min-width: 900px) 22vw, 46vw" width="806" height="468" data-full="../../images/recompass/helmholtz-2000.jpg" data-srcset="../../images/recompass/helmholtz-500.jpg 500w, ../../images/recompass/helmholtz-1000.jpg 806w" alt="Plot from the physics walk-through: field along the axis of a Helmholtz pair for three spacings; only a spacing of one radius gives a flat top" loading="lazy" decoding="async">
-<figcaption class="tl-cap">From the physics walk-through I asked for</figcaption></figure>
-        </div></div>
-      </li>
-      <li class="tl-item rise" tabindex="0" data-step="3">
-        <div class="tl-when"><time>03:42</time></div>
-        <i class="tl-node" aria-hidden="true"></i>
-        <div class="tl-text">
-          <p class="cap dim tl-k"><span>03</span><span>Design</span></p>
-          <h3 class="tl-h">The coil pattern</h3>
-          <div class="said-log"><p class="said tl-first"><time>03:42</time><q>I will be absent for the next 6 hours or so, when you test both of the board sizes I will leave it to you to decide. Now you can just do all the tasks without stop.</q></p></div>
-          <div class="tl-more"><div class="tl-more-in"><p class="who"><b>Claude Code</b><span>Overnight: 60 mm chosen over 50 mm, for about 2.7 times less coil power at the same accuracy, and a coil whose turns are the contour lines of a computed current pattern.</span></p><p class="who"><b>Me</b><span>A decision I handed over.</span></p></div></div>
-        </div>
-        <div class="tl-media"><div class="tl-strip">
-          <figure style="--a:1.000" class="ph gallery-item tl-cell on-white">
-  <img src="../../images/recompass/seq-idea-1000.jpg" srcset="../../images/recompass/seq-idea-500.jpg 500w, ../../images/recompass/seq-idea-1000.jpg 1000w, ../../images/recompass/seq-idea-2000.jpg 1400w" sizes="(min-width: 900px) 22vw, 46vw" width="1400" height="1400" data-full="../../images/recompass/seq-idea-2000.jpg" data-srcset="../../images/recompass/seq-idea-500.jpg 500w, ../../images/recompass/seq-idea-1000.jpg 1000w, ../../images/recompass/seq-idea-2000.jpg 1400w" alt="Contour map of a simple current pattern: a red hill on the left and a blue valley on the right, with straight contours through the middle" loading="lazy" decoding="async">
-<figcaption class="tl-cap">Idea</figcaption></figure>
-          <figure style="--a:1.000" class="ph gallery-item tl-cell on-white">
-  <img src="../../images/recompass/seq-opt-1000.jpg" srcset="../../images/recompass/seq-opt-500.jpg 500w, ../../images/recompass/seq-opt-1000.jpg 1000w, ../../images/recompass/seq-opt-2000.jpg 1400w" sizes="(min-width: 900px) 22vw, 46vw" width="1400" height="1400" data-full="../../images/recompass/seq-opt-2000.jpg" data-srcset="../../images/recompass/seq-opt-500.jpg 500w, ../../images/recompass/seq-opt-1000.jpg 1000w, ../../images/recompass/seq-opt-2000.jpg 1400w" alt="Contour map of the optimised current pattern, with denser, wavier contours shaped around the mounting holes" loading="lazy" decoding="async">
-<figcaption class="tl-cap">Optimised</figcaption></figure>
-          <figure style="--a:1.000" class="ph gallery-item tl-cell on-white">
-  <img src="../../images/recompass/coil-a-top-1000.jpg" srcset="../../images/recompass/coil-a-top-500.jpg 500w, ../../images/recompass/coil-a-top-1000.jpg 1000w, ../../images/recompass/coil-a-top-2000.jpg 1568w" sizes="(min-width: 900px) 22vw, 46vw" width="1568" height="1568" data-full="../../images/recompass/coil-a-top-2000.jpg" data-srcset="../../images/recompass/coil-a-top-500.jpg 500w, ../../images/recompass/coil-a-top-1000.jpg 1000w, ../../images/recompass/coil-a-top-2000.jpg 1568w" alt="Top view of the finished coil board in KiCad: the copper traces follow the same contour lines" loading="lazy" decoding="async">
-<figcaption class="tl-cap">Copper: Rev A</figcaption></figure>
-        </div></div>
-      </li>
-      <li class="tl-item rise has-day" tabindex="0" data-step="4">
-        <div class="tl-when"><b>26</b><span>Oct</span><time>from 24 Oct</time></div>
-        <i class="tl-node" aria-hidden="true"></i>
-        <div class="tl-text">
-          <p class="cap dim tl-k"><span>04</span><span>Check</span></p>
-          <h3 class="tl-h">Simulation</h3>
-          <div class="said-log"><p class="said tl-first"><time>24 Oct, 02:36</time><q>I want you to run ltspice simulations on my device for both the stepper board and the coil board to verify the validity of the system. I also want you to pass through the schematics … verifying that any symbols that you made matches directly with the datasheet of the component.</q></p></div>
-          <div class="tl-more"><div class="tl-more-in"><p class="who"><b>Claude Code</b><span>The field was computed on the exact copper and the drive run in LTspice; rule checks came out at zero errors. The final review found the GNSS module’s footprint mirrored and a wire pad under it. Both were fixed before release.</span></p></div></div>
-        </div>
-        <div class="tl-media"><div class="tl-strip">
-          <figure style="--a:1.166" class="ph gallery-item tl-cell on-white">
-  <img src="../../images/recompass/fig-fieldmap-1000.jpg" srcset="../../images/recompass/fig-fieldmap-500.jpg 500w, ../../images/recompass/fig-fieldmap-1000.jpg 1000w, ../../images/recompass/fig-fieldmap-2000.jpg 1587w" sizes="(min-width: 900px) 22vw, 46vw" width="1587" height="1361" data-full="../../images/recompass/fig-fieldmap-2000.jpg" data-srcset="../../images/recompass/fig-fieldmap-500.jpg 500w, ../../images/recompass/fig-fieldmap-1000.jpg 1000w, ../../images/recompass/fig-fieldmap-2000.jpg 1587w" alt="Simulated map of the X coil’s field 3.5 millimetres above the copper: inside the ring where the needle’s poles sit, the arrows all point the same way" loading="lazy" decoding="async">
-<figcaption class="tl-cap">Simulated field of the X coil</figcaption></figure>
-          <figure style="--a:3.026" class="ph gallery-item tl-cell on-white">
-  <img src="../../images/recompass/fig-needle-1000.jpg" srcset="../../images/recompass/fig-needle-500.jpg 500w, ../../images/recompass/fig-needle-1000.jpg 1000w, ../../images/recompass/fig-needle-2000.jpg 2000w" sizes="(min-width: 900px) 22vw, 46vw" width="2000" height="661" data-full="../../images/recompass/fig-needle-2000.jpg" data-srcset="../../images/recompass/fig-needle-500.jpg 500w, ../../images/recompass/fig-needle-1000.jpg 1000w, ../../images/recompass/fig-needle-2000.jpg 2000w" alt="Simulated needle angle over twelve seconds: when the field jumps 90 degrees at once the needle rings; turned over 3.4 seconds it settles" loading="lazy" decoding="async">
-<figcaption class="tl-cap">Simulated needle: jump the field and it rings; turn it over 3.4 s and it settles</figcaption></figure>
-        </div></div>
-      </li>
-      <li class="tl-item rise has-day" tabindex="0" data-step="5">
-        <div class="tl-when"><b>28</b><span>Oct</span><time>22:28</time></div>
-        <i class="tl-node" aria-hidden="true"></i>
-        <div class="tl-text">
-          <p class="cap dim tl-k"><span>05</span><span>Design</span></p>
-          <h3 class="tl-h">Geometry you could make in your own workshop</h3>
-          <div class="said-log"><p class="said tl-first"><time>22:28</time><q>can you make an alternate coil top board that is unoptimized, meaning that the pcb coil are composed of circles or ovals or geometry that humans can easily conceive of rather than the aesthetics of computer generated.</q></p></div>
-          <div class="tl-more"><div class="tl-more-in"><p class="said"><time>29 Oct, 00:44</time><q>can you make one that looks even more geometric? because the traces in many parts still look uneven in thickness</q></p><p class="who"><b>Claude Code</b><span>Rev A-G, then Rev A-G2 with every trace 0.40 mm wide, each compared with Rev A in simulation.</span></p></div></div>
-        </div>
-        <div class="tl-media"><div class="tl-strip">
-          <figure style="--a:1.000" class="ph gallery-item tl-cell on-white">
-  <img src="../../images/recompass/coil-ag-top-1000.jpg" srcset="../../images/recompass/coil-ag-top-500.jpg 500w, ../../images/recompass/coil-ag-top-1000.jpg 1000w, ../../images/recompass/coil-ag-top-2000.jpg 1568w" sizes="(min-width: 900px) 22vw, 46vw" width="1568" height="1568" data-full="../../images/recompass/coil-ag-top-2000.jpg" data-srcset="../../images/recompass/coil-ag-top-500.jpg 500w, ../../images/recompass/coil-ag-top-1000.jpg 1000w, ../../images/recompass/coil-ag-top-2000.jpg 1568w" alt="Rev A-G: the same coil rebuilt from straight lines, 45-degree corners and arcs" loading="lazy" decoding="async">
-<figcaption class="tl-cap">Rev A-G</figcaption></figure>
-          <figure style="--a:1.000" class="ph gallery-item tl-cell on-white">
-  <img src="../../images/recompass/coil-ag2-top-1000.jpg" srcset="../../images/recompass/coil-ag2-top-500.jpg 500w, ../../images/recompass/coil-ag2-top-1000.jpg 1000w, ../../images/recompass/coil-ag2-top-2000.jpg 1568w" sizes="(min-width: 900px) 22vw, 46vw" width="1568" height="1568" data-full="../../images/recompass/coil-ag2-top-2000.jpg" data-srcset="../../images/recompass/coil-ag2-top-500.jpg 500w, ../../images/recompass/coil-ag2-top-1000.jpg 1000w, ../../images/recompass/coil-ag2-top-2000.jpg 1568w" alt="Rev A-G2: straight lines and arcs with a single trace width" loading="lazy" decoding="async">
-<figcaption class="tl-cap">Rev A-G2</figcaption></figure>
-          <figure style="--a:1.167" class="ph gallery-item tl-cell on-white">
-  <img src="../../images/recompass/geo-compare-1000.jpg" srcset="../../images/recompass/geo-compare-500.jpg 500w, ../../images/recompass/geo-compare-1000.jpg 1000w, ../../images/recompass/geo-compare-2000.jpg 1400w" sizes="(min-width: 900px) 22vw, 46vw" width="1400" height="1200" data-full="../../images/recompass/geo-compare-2000.jpg" data-srcset="../../images/recompass/geo-compare-500.jpg 500w, ../../images/recompass/geo-compare-1000.jpg 1000w, ../../images/recompass/geo-compare-2000.jpg 1400w" alt="Working figure from the session: the copper of Rev A-G and Rev A-G2 side by side, and below them the simulated pointing error of all three versions against needle angle, with and without the firmware’s field correction" loading="lazy" decoding="async">
-<figcaption class="tl-cap">Compared in simulation</figcaption></figure>
-        </div></div>
-      </li>
-      <li class="tl-item rise has-day" tabindex="0" data-step="6">
-        <div class="tl-when"><b>29</b><span>Oct</span><time>13:54</time></div>
-        <i class="tl-node" aria-hidden="true"></i>
-        <div class="tl-text">
-          <p class="cap dim tl-k"><span>06</span><span>Make</span></p>
-          <h3 class="tl-h">Out to be made</h3>
-          <div class="said-log"><p class="said tl-first"><time>13:54</time><q>generate the gerbers fitting for jlc for the coilcompass breakout board as well as the 2 version of the top (geo2 + optimized original)</q></p></div>
-          <div class="tl-more"><div class="tl-more-in"><p class="who"><b>Claude Code</b><span>Three fabrication packages, each re-checked just before export, with order notes.</span></p><p class="who"><b>Me</b><span>I placed the parts order that week.</span></p></div></div>
-        </div>
-        <div class="tl-media"><div class="tl-strip">
-          <figure class="ph gallery-item tl-cell" style="--a:1.5"><img src="../../media/recompass/kicad-coil-first.webp" data-full="../../media/recompass/kicad-coil-first.webp" width="720" height="480" alt="KiCad 3D view of the coil board, with its two pairs of header pins" loading="lazy" decoding="async"><figcaption class="tl-cap">Coil board</figcaption></figure>
-          <figure class="ph gallery-item tl-cell" style="--a:1.5"><img src="../../media/recompass/kicad-base-front-first.webp" data-full="../../media/recompass/kicad-base-front-first.webp" width="720" height="480" alt="KiCad 3D view of the front of the base board, with the driver chip" loading="lazy" decoding="async"><figcaption class="tl-cap">Base board, front</figcaption></figure>
-          <figure class="ph gallery-item tl-cell" style="--a:1.5"><img src="../../media/recompass/kicad-base-back-first.webp" data-full="../../media/recompass/kicad-base-back-first.webp" width="720" height="480" alt="KiCad 3D view of the back of the base board, with the microcontroller and GNSS modules, the switch and the connectors" loading="lazy" decoding="async"><figcaption class="tl-cap">Base board, back</figcaption></figure>
-        </div></div>
-      </li>
-      <li class="tl-gap"><span class="cap dim">Four weeks later</span></li>
-      <li class="tl-item rise has-day" tabindex="0" data-step="7">
-        <div class="tl-when"><b>25</b><span>Nov</span><time>by then</time></div>
-        <i class="tl-node" aria-hidden="true"></i>
-        <div class="tl-text">
-          <p class="cap dim tl-k"><span>07</span><span>Make</span></p>
-          <h3 class="tl-h">Soldered by hand</h3>
-          <p class="who"><b>Me</b><span>I soldered the base board by hand, and set a compass capsule on the coil board.</span></p>
-          
-        </div>
-        <div class="tl-media"><div class="tl-strip">
-          <figure style="--a:1.000" class="ph gallery-item tl-cell">
-  <img src="../../images/recompass/made-1000.jpg" srcset="../../images/recompass/made-500.jpg 500w, ../../images/recompass/made-1000.jpg 1000w, ../../images/recompass/made-2000.jpg 1600w" sizes="(min-width: 900px) 22vw, 46vw" width="1600" height="1600" data-full="../../images/recompass/made-2000.jpg" data-srcset="../../images/recompass/made-500.jpg 500w, ../../images/recompass/made-1000.jpg 1000w, ../../images/recompass/made-2000.jpg 1600w" alt="The coil board held in a hand, with a red and white compass needle under a clear cap at its centre" loading="lazy" decoding="async">
-<figcaption class="tl-cap">Coil board and capsule, 25 Nov</figcaption></figure>
-        </div></div>
-      </li>
-      <li class="tl-item rise has-day" tabindex="0" data-step="8">
-        <div class="tl-when"><b>26</b><span>Nov</span><time>01:24</time></div>
-        <i class="tl-node" aria-hidden="true"></i>
-        <div class="tl-text">
-          <p class="cap dim tl-k"><span>08</span><span>Debug</span></p>
-          <h3 class="tl-h">Debugging</h3>
-          <div class="said-log"><p class="said tl-first"><time>01:24</time><q>The needle didn’t react. Can we measure if there are any voltage going through the coils?</q></p></div>
-          <div class="tl-more"><div class="tl-more-in"><p class="said"><time>02:54</time><q>tp6 reads 0.175v when usb unplugged</q></p><p class="said"><time>21:49</time><q>tp1 returns 3.3v</q></p><p class="said"><time>22:25</time><q>okay I swapped an esp, what should I check first</q></p><p class="said"><time>22:44</time><q>Okay, now the ESP is powered by the battery.</q></p><p class="who"><b>Claude Code</b><span>TP6 is the 3.3 V rail and TP1 the microcontroller’s USB power pin. With no USB plugged in, TP1 should read nothing: a voltage there switches the module’s battery path off.</span></p></div></div>
-        </div>
-        <div class="tl-media"><div class="tl-strip">
-          <div class="tl-cell tl-fig" style="--a:1.5"><div class="pcb" data-pcb data-img-a="../../media/recompass/base-a.webp" data-img-b="../../media/recompass/base-b.webp" data-side="b" data-parts="TP1 TP6" data-also="A1" data-flows="" data-tags="TP1:TP1, USB power;TP6:TP6, 3.3 V;A1:Microcontroller" data-fit="parts" role="img" aria-label="The back of the base board in KiCad with two test points marked: TP1, on the USB power pin, below the microcontroller, and TP6, on the 3.3 volt rail, across the board below the GNSS module’s place"></div><p class="tl-cap">Where I put the meter. From the board file</p></div>
-          <figure style="--a:1.000" class="ph gallery-item tl-cell">
-  <img src="../../images/recompass/wire-1000.jpg" srcset="../../images/recompass/wire-500.jpg 500w, ../../images/recompass/wire-1000.jpg 720w" sizes="(min-width: 900px) 22vw, 46vw" width="720" height="720" data-full="../../images/recompass/wire-2000.jpg" data-srcset="../../images/recompass/wire-500.jpg 500w, ../../images/recompass/wire-1000.jpg 720w" alt="Close-up of the underside of the XIAO board with a black wire soldered to its battery pad" loading="lazy" decoding="async">
-<figcaption class="tl-cap">Wire W1 on the battery pad, 21:35</figcaption></figure>
-          <figure style="--a:1.000" class="ph gallery-item tl-cell">
-  <img src="../../images/recompass/photo-back-1000.jpg" srcset="../../images/recompass/photo-back-500.jpg 500w, ../../images/recompass/photo-back-1000.jpg 1000w, ../../images/recompass/photo-back-2000.jpg 1500w" sizes="(min-width: 900px) 22vw, 46vw" width="1500" height="1500" data-full="../../images/recompass/photo-back-2000.jpg" data-srcset="../../images/recompass/photo-back-500.jpg 500w, ../../images/recompass/photo-back-1000.jpg 1000w, ../../images/recompass/photo-back-2000.jpg 1500w" alt="The back of the built base board: battery cell, microcontroller module, switch and labelled test points" loading="lazy" decoding="async">
-<figcaption class="tl-cap">The board, a day later</figcaption></figure>
-        </div></div>
-      </li>
-      <li class="tl-item rise" tabindex="0" data-step="9">
-        <div class="tl-when"><time>23:31</time></div>
-        <i class="tl-node" aria-hidden="true"></i>
-        <div class="tl-text">
-          <p class="cap dim tl-k"><span>09</span><span>Debug</span></p>
-          <h3 class="tl-h">Are the coils alive?</h3>
-          <div class="said-log"><p class="said tl-first"><time>23:31</time><q>The coil doesn’t seem to be working</q></p></div>
-          <div class="tl-more"><div class="tl-more-in"><p class="said"><time>23:49</time><q>Okay, so with the bench supply, all four directions work well.</q></p><p class="who"><b>Claude Code</b><span>That cleared the coils, the needle and its height above the board. The fault had to be in the drive electronics.</span></p></div></div>
-        </div>
-        <div class="tl-media"><div class="tl-strip">
-          <div class="tl-cell tl-fig" style="--a:1"><div class="disc disc--wide">
-          <video data-auto loop muted playsinline preload="none" poster="../../images/recompass/still-hand-3-2000.jpg" aria-label="Two clips touch the X terminals and the needle swings toward 3 o’clock"><source src="../../media/recompass/hand-3.mp4" type="video/mp4"></video>
-        </div><p class="tl-cap">Recorded at 23:48</p></div>
-        </div></div>
-      </li>
-      <li class="tl-item rise has-day" tabindex="0" data-step="10">
-        <div class="tl-when"><b>27</b><span>Nov</span><time>00:29</time></div>
-        <i class="tl-node" aria-hidden="true"></i>
-        <div class="tl-text">
-          <p class="cap dim tl-k"><span>10</span><span>Debug</span></p>
-          <h3 class="tl-h">The driver’s fault flag</h3>
-          <div class="said-log"><p class="said tl-first"><time>00:29</time><q>tp8 is 3.3v when the sw1 is off but near 0v when on</q></p></div>
-          <div class="tl-more"><div class="tl-more-in"><p class="said"><time>02:19</time><q>Yes the tp2 is 3.8v when Run is turned but pin 11 is still near 0</q></p><p class="said"><time>03:04</time><q>10 and 11 already has 1 million ohms</q></p><p class="who"><b>Claude Code</b><span>TP8 is the driver’s fault flag. Pin 11 is its charge pump, which has to rise above the supply before the chip can switch. The leak beside it pointed to flux residue.</span></p><p class="who"><b>Me</b><span>By 03:51 the needle was stepping through all four directions. What cleared it was not written down.</span></p></div></div>
-        </div>
-        <div class="tl-media"><div class="tl-strip">
-          <div class="tl-cell tl-fig" style="--a:1.5"><div class="pcb" data-pcb data-img-a="../../media/recompass/base-a.webp" data-img-b="../../media/recompass/base-b.webp" data-side="a" data-parts="U1 C6" data-also="R11" data-flows="" data-tags="U1:U1, driver;C6:C6, charge pump;R11:R11, fault flag" data-fit="parts" role="img" aria-label="The front of the base board in KiCad, close on the driver chip U1, its charge-pump capacitor C6 and the fault-flag resistor R11"></div><p class="tl-cap">The driver and its charge-pump capacitor. From the board file</p></div>
-        </div></div>
-      </li>
-      <li class="tl-item rise is-last" tabindex="0" data-step="11">
-        <div class="tl-when"><time>11:33</time></div>
-        <i class="tl-node" aria-hidden="true"></i>
-        <div class="tl-text">
-          <p class="cap dim tl-k"><span>11</span><span>Working</span></p>
-          <h3 class="tl-h">Smoothly 360 degrees</h3>
-          <div class="said-log"><p class="said tl-first"><time>11:33</time><q>so now the coils are working well! can you now make a sketch that makes the compass go smoothly 360 degrees in a circle?</q></p></div>
-          <div class="tl-more"><div class="tl-more-in"><p class="said"><time>13:52</time><q>… this version is not working. I made sure that it’s not a hardware issue. So what is going on with the software?</q></p><p class="said"><time>14:20</time><q>nevermind it actually worked. I was just near a large metal surface and it disrupted the field somehow</q></p><p class="who"><b>Claude Code</b><span>The fifth test sketch: both coils at once, X as sin θ and Y as cos θ, in 20 kHz pulses never above half duty.</span></p></div></div>
-        </div>
-        <div class="tl-media"><div class="tl-strip">
-          <div class="tl-cell tl-code" style="--a:2.5"><pre class="code"><code><span class="ln">80</span><span><span class="k">void</span> pointAt(<span class="k">float</span> thDeg, <span class="k">float</span> s) {</span>
+  <ol class="plates">
+    <li><figure><div class="ph gallery-item is-fit" style="aspect-ratio:1 / 1"><img src="../../images/recompass/stepper-iso-1000.jpg" srcset="../../images/recompass/stepper-iso-500.jpg 500w, ../../images/recompass/stepper-iso-1000.jpg 1000w, ../../images/recompass/stepper-iso-2000.jpg 1568w" sizes="(min-width: 900px) 23vw, 100vw" width="1568" height="1176" data-full="../../images/recompass/stepper-iso-2000.jpg" data-srcset="../../images/recompass/stepper-iso-500.jpg 500w, ../../images/recompass/stepper-iso-1000.jpg 1000w, ../../images/recompass/stepper-iso-2000.jpg 1568w" alt="KiCad 3D view of the round stepper board with a pancake stepper motor on spacers above it" loading="lazy" decoding="async"></div><figcaption><b>Rev C,</b> with a pancake stepper motor on spacers</figcaption></figure></li>
+    <li><figure><div class="ph gallery-item is-fit" style="aspect-ratio:1 / 1"><img src="../../images/recompass/side-stepper-1000.jpg" srcset="../../images/recompass/side-stepper-500.jpg 500w, ../../images/recompass/side-stepper-1000.jpg 1000w, ../../images/recompass/side-stepper-2000.jpg 1568w" sizes="(min-width: 900px) 23vw, 100vw" width="1568" height="872" data-full="../../images/recompass/side-stepper-2000.jpg" data-srcset="../../images/recompass/side-stepper-500.jpg 500w, ../../images/recompass/side-stepper-1000.jpg 1000w, ../../images/recompass/side-stepper-2000.jpg 1568w" alt="Side view of the stepper version in KiCad: a motor on tall spacers above the board" loading="lazy" decoding="async"></div><figcaption><b>From the side,</b> with the motor</figcaption></figure></li>
+    <li><figure><div class="ph gallery-item is-fit" style="aspect-ratio:1 / 1"><img src="../../images/recompass/side-coil-1000.jpg" srcset="../../images/recompass/side-coil-500.jpg 500w, ../../images/recompass/side-coil-1000.jpg 1000w, ../../images/recompass/side-coil-2000.jpg 1568w" sizes="(min-width: 900px) 23vw, 100vw" width="1568" height="872" data-full="../../images/recompass/side-coil-2000.jpg" data-srcset="../../images/recompass/side-coil-500.jpg 500w, ../../images/recompass/side-coil-1000.jpg 1000w, ../../images/recompass/side-coil-2000.jpg 1568w" alt="Side view of the coil version in KiCad: a thin coil board with a needle on a pin above its base board" loading="lazy" decoding="async"></div><figcaption><b>From the side,</b> with a coil board instead</figcaption></figure></li>
+    <li><figure><div class="ph gallery-item is-fit" style="aspect-ratio:1 / 1;padding:0"><img src="../../images/recompass/seq-idea-1000.jpg" srcset="../../images/recompass/seq-idea-500.jpg 500w, ../../images/recompass/seq-idea-1000.jpg 1000w, ../../images/recompass/seq-idea-2000.jpg 1400w" sizes="(min-width: 900px) 23vw, 100vw" width="1400" height="1400" data-full="../../images/recompass/seq-idea-2000.jpg" data-srcset="../../images/recompass/seq-idea-500.jpg 500w, ../../images/recompass/seq-idea-1000.jpg 1000w, ../../images/recompass/seq-idea-2000.jpg 1400w" alt="Contour map of a simple current pattern: a red hill on the left and a blue valley on the right, with straight contours through the middle" loading="lazy" decoding="async"></div><figcaption><b>A simple current pattern,</b> as a contour map</figcaption></figure></li>
+    <li><figure><div class="ph gallery-item is-fit" style="aspect-ratio:1 / 1;padding:0"><img src="../../images/recompass/seq-opt-1000.jpg" srcset="../../images/recompass/seq-opt-500.jpg 500w, ../../images/recompass/seq-opt-1000.jpg 1000w, ../../images/recompass/seq-opt-2000.jpg 1400w" sizes="(min-width: 900px) 23vw, 100vw" width="1400" height="1400" data-full="../../images/recompass/seq-opt-2000.jpg" data-srcset="../../images/recompass/seq-opt-500.jpg 500w, ../../images/recompass/seq-opt-1000.jpg 1000w, ../../images/recompass/seq-opt-2000.jpg 1400w" alt="Contour map of the optimized current pattern, with denser, wavier contours shaped around the mounting holes" loading="lazy" decoding="async"></div><figcaption><b>Optimized,</b> and shaped around the mounting holes</figcaption></figure></li>
+    <li><figure><div class="ph gallery-item is-fit" style="aspect-ratio:1 / 1;padding:0"><img src="../../images/recompass/coil-a-top-1000.jpg" srcset="../../images/recompass/coil-a-top-500.jpg 500w, ../../images/recompass/coil-a-top-1000.jpg 1000w, ../../images/recompass/coil-a-top-2000.jpg 1568w" sizes="(min-width: 900px) 23vw, 100vw" width="1568" height="1568" data-full="../../images/recompass/coil-a-top-2000.jpg" data-srcset="../../images/recompass/coil-a-top-500.jpg 500w, ../../images/recompass/coil-a-top-1000.jpg 1000w, ../../images/recompass/coil-a-top-2000.jpg 1568w" alt="Top view of the finished coil board in KiCad: the copper traces follow the same contour lines" loading="lazy" decoding="async"></div><figcaption><b>Rev A,</b> the same contours in copper</figcaption></figure></li>
+    <li><figure><div class="ph gallery-item is-fit" style="aspect-ratio:1 / 1;padding:0"><img src="../../images/recompass/coil-ag-top-1000.jpg" srcset="../../images/recompass/coil-ag-top-500.jpg 500w, ../../images/recompass/coil-ag-top-1000.jpg 1000w, ../../images/recompass/coil-ag-top-2000.jpg 1568w" sizes="(min-width: 900px) 23vw, 100vw" width="1568" height="1568" data-full="../../images/recompass/coil-ag-top-2000.jpg" data-srcset="../../images/recompass/coil-ag-top-500.jpg 500w, ../../images/recompass/coil-ag-top-1000.jpg 1000w, ../../images/recompass/coil-ag-top-2000.jpg 1568w" alt="Rev A-G: the same coil rebuilt from straight lines, 45-degree corners and arcs" loading="lazy" decoding="async"></div><figcaption><b>Rev A-G,</b> from straight lines, 45-degree corners and arcs</figcaption></figure></li>
+    <li><figure><div class="ph gallery-item is-fit" style="aspect-ratio:1 / 1;padding:0"><img src="../../images/recompass/coil-ag2-top-1000.jpg" srcset="../../images/recompass/coil-ag2-top-500.jpg 500w, ../../images/recompass/coil-ag2-top-1000.jpg 1000w, ../../images/recompass/coil-ag2-top-2000.jpg 1568w" sizes="(min-width: 900px) 23vw, 100vw" width="1568" height="1568" data-full="../../images/recompass/coil-ag2-top-2000.jpg" data-srcset="../../images/recompass/coil-ag2-top-500.jpg 500w, ../../images/recompass/coil-ag2-top-1000.jpg 1000w, ../../images/recompass/coil-ag2-top-2000.jpg 1568w" alt="Rev A-G2: straight lines and arcs with a single trace width" loading="lazy" decoding="async"></div><figcaption><b>Rev A-G2,</b> with a single trace width</figcaption></figure></li>
+  </ol>
+  <div class="row">
+    <figure class="rise" style="--c:1 / span 6">
+      <div class="ph gallery-item is-fit" style="aspect-ratio:3 / 1"><img src="../../images/recompass/fig-needle-1000.jpg" srcset="../../images/recompass/fig-needle-500.jpg 500w, ../../images/recompass/fig-needle-1000.jpg 1000w, ../../images/recompass/fig-needle-2000.jpg 2000w" sizes="(min-width: 900px) 45vw, 100vw" width="2000" height="661" data-full="../../images/recompass/fig-needle-2000.jpg" data-srcset="../../images/recompass/fig-needle-500.jpg 500w, ../../images/recompass/fig-needle-1000.jpg 1000w, ../../images/recompass/fig-needle-2000.jpg 2000w" alt="Simulated needle angle over twelve seconds: when the field jumps 90 degrees at once the needle rings; turned over 3.4 seconds it settles" loading="lazy" decoding="async"></div>
+      <figcaption><b>Simulated needle.</b> Jump the field and it rings; turn it over 3.4 s and it settles.</figcaption>
+    </figure>
+    <figure class="rise" style="--c:7 / -1">
+      <div class="ph gallery-item is-fit" style="aspect-ratio:3 / 1"><img src="../../images/recompass/geo-compare-1000.jpg" srcset="../../images/recompass/geo-compare-500.jpg 500w, ../../images/recompass/geo-compare-1000.jpg 1000w, ../../images/recompass/geo-compare-2000.jpg 1400w" sizes="(min-width: 900px) 45vw, 100vw" width="1400" height="1200" data-full="../../images/recompass/geo-compare-2000.jpg" data-srcset="../../images/recompass/geo-compare-500.jpg 500w, ../../images/recompass/geo-compare-1000.jpg 1000w, ../../images/recompass/geo-compare-2000.jpg 1400w" alt="Working figure from the session: the copper of Rev A-G and Rev A-G2 side by side, and below them the simulated pointing error of all three versions against needle angle, with and without the firmware’s field correction" style="object-fit:cover;object-position:50% 100%" loading="lazy" decoding="async"></div>
+      <figcaption><b>All three versions.</b> Simulated worst pointing error around the circle, with the firmware correcting from a table of the coil’s field (solid) and without (dashed).</figcaption>
+    </figure>
+  </div>
+  <div class="row">
+    <div class="prose" style="--c:1 / span 5">
+      <h3>On the bench</h3>
+      <p>Four weeks later I had soldered the base board by hand and set a compass capsule on the coil board, and the needle didn’t react. On the meter, the 3.3 V rail read 0.175 V with the USB cable out. I swapped the microcontroller, and the new one ran from the battery. On 26 November, with a bench supply feeding the coils, all four directions worked. That cleared the coils, the needle and its height above the board, so the fault had to be in the drive electronics.</p>
+      <p>The driver’s charge pump stayed near zero, and the leak beside it pointed to flux residue. By 03:51 the next morning the needle was stepping through all four directions. What cleared it was not written down.</p>
+      <p>That afternoon a new sketch for turning smoothly through 360 degrees seemed not to work, until it did. “I was just near a large metal surface and it disrupted the field somehow.”</p>
+    </div>
+    <div class="stack" style="--c:7 / -1">
+      <ol class="plates plates--2">
+        <li><figure><div class="pcb pcb--still" style="aspect-ratio:3 / 2" data-pcb data-img-a="../../media/recompass/base-a.webp" data-img-b="../../media/recompass/base-b.webp" data-side="b" data-parts="TP1 TP6" data-also="A1" data-flows="" data-tags="TP1:TP1, USB power;TP6:TP6, 3.3 V;A1:Microcontroller" data-fit="parts" role="img" aria-label="The back of the base board in KiCad with two test points marked: TP1, on the USB power pin, below the microcontroller, and TP6, on the 3.3 volt rail, across the board below the GNSS module’s place"></div><figcaption><b>Where I put the meter.</b> TP1 is the microcontroller’s USB power pin and TP6 the 3.3 V rail. From the board file.</figcaption></figure></li>
+        <li><figure><div class="pcb pcb--still" style="aspect-ratio:3 / 2" data-pcb data-img-a="../../media/recompass/base-a.webp" data-img-b="../../media/recompass/base-b.webp" data-side="a" data-parts="U1 C6" data-also="R11" data-flows="" data-tags="U1:U1, driver;C6:C6, charge pump;R11:R11, fault flag" data-fit="parts" role="img" aria-label="The front of the base board in KiCad, close on the driver chip U1, its charge-pump capacitor C6 and the fault-flag resistor R11"></div><figcaption><b>The driver</b> and its charge-pump capacitor. From the board file.</figcaption></figure></li>
+      </ol>
+      <figure class="rise codefig">
+        <pre class="code"><code><span class="ln">80</span><span><span class="k">void</span> pointAt(<span class="k">float</span> thDeg, <span class="k">float</span> s) {</span>
 <span class="ln">81</span><span>  <span class="k">float</span> fx = STRENGTH * sinf(thDeg * DEG_TO_RAD) - EARTH_COMP * sinf(EARTH_DEG * DEG_TO_RAD);</span>
 <span class="ln">82</span><span>  <span class="k">float</span> fy = STRENGTH * cosf(thDeg * DEG_TO_RAD) - EARTH_COMP * cosf(EARTH_DEG * DEG_TO_RAD);</span>
 <span class="gap">⋮</span>
@@ -329,68 +164,66 @@
 <span class="ln">86</span><span>  driveCoil(BIN1, BIN2, s * fy);</span>
 <span class="gap">⋮</span>
 <span class="ln">147</span><span>    theta += rate * smooth01((t - START_S) / START_S) * dt;</span>
-<span class="ln">149</span><span>    pointAt(theta, smooth01(t / START_S));</span></code></pre><p class="tl-cap">CoilCompass_SmoothRotate.ino</p></div>
-        </div></div>
-      </li>
-    </ol>
+<span class="ln">149</span><span>    pointAt(theta, smooth01(t / START_S));</span></code></pre>
+        <figcaption><b>The sketch that turns the needle.</b> Both coils at once, X as sin θ and Y as cos θ, in 20 kHz pulses never above half duty.</figcaption>
+      </figure>
+    </div>
   </div>
-  <div class="row">
-    <p class="cap dim" style="--c:1 / -1">❯ My messages to Claude Code, with their local time. One spelling corrected.</p>
-  </div>
-
+  <ol class="plates">
+    <li><figure><div class="ph gallery-item is-crop"><span class="ph-c" style="aspect-ratio:1 / 1"><img src="../../images/recompass/made-1000.jpg" srcset="../../images/recompass/made-500.jpg 500w, ../../images/recompass/made-1000.jpg 1000w, ../../images/recompass/made-2000.jpg 1600w" sizes="(min-width: 900px) 23vw, 100vw" width="1600" height="1600" data-full="../../images/recompass/made-2000.jpg" data-srcset="../../images/recompass/made-500.jpg 500w, ../../images/recompass/made-1000.jpg 1000w, ../../images/recompass/made-2000.jpg 1600w" alt="The coil board held in a hand, with a red and white compass needle under a clear cap at its centre" loading="lazy" decoding="async"></span></div><figcaption><b>Coil board and capsule,</b> 25 November</figcaption></figure></li>
+    <li><figure><div class="ph gallery-item is-crop"><span class="ph-c" style="aspect-ratio:1 / 1"><img src="../../images/recompass/photo-back-1000.jpg" srcset="../../images/recompass/photo-back-500.jpg 500w, ../../images/recompass/photo-back-1000.jpg 1000w, ../../images/recompass/photo-back-2000.jpg 1500w" sizes="(min-width: 900px) 23vw, 100vw" width="1500" height="1500" data-full="../../images/recompass/photo-back-2000.jpg" data-srcset="../../images/recompass/photo-back-500.jpg 500w, ../../images/recompass/photo-back-1000.jpg 1000w, ../../images/recompass/photo-back-2000.jpg 1500w" alt="The back of the built base board: battery cell, microcontroller module, switch and labelled test points" loading="lazy" decoding="async"></span></div><figcaption><b>The base board,</b> soldered by hand</figcaption></figure></li>
+    <li><figure><div class="ph gallery-item is-crop"><span class="ph-c" style="aspect-ratio:1 / 1"><img src="../../images/recompass/wire-1000.jpg" srcset="../../images/recompass/wire-500.jpg 500w, ../../images/recompass/wire-1000.jpg 720w" sizes="(min-width: 900px) 23vw, 100vw" width="720" height="720" data-full="../../images/recompass/wire-2000.jpg" data-srcset="../../images/recompass/wire-500.jpg 500w, ../../images/recompass/wire-1000.jpg 720w" alt="Close-up of the underside of the XIAO board with a black wire soldered to its battery pad" loading="lazy" decoding="async"></span></div><figcaption><b>Wire W1</b> on the battery pad, 26 November</figcaption></figure></li>
+    <li><figure><div class="disc disc--wide disc--clip">
+          <video data-auto loop muted playsinline preload="none" poster="../../images/recompass/still-hand-3-2000.jpg" aria-label="Two clips touch the X terminals and the needle swings toward 3 o’clock"><source src="../../media/recompass/hand-3.mp4" type="video/mp4"></video>
+        </div><figcaption><b>The bench supply test,</b> 26 November, 23:48</figcaption></figure></li>
+  </ol>
 </section>
 
 <section id="steering" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">03</span></p>
-    <h2 class="h2" style="--c:4 / -1">Steering</h2>
-  </header>
-
-  <div class="row gap-l">
-    <p class="lead" style="--c:1 / span 8">A compass needle lines up with the total horizontal field around it. <em>Two crossed coils add a field of their own, so the total can point anywhere.</em></p>
-    <div class="txt end" style="--c:10 / -1">
-      <p>Each coil pushes the needle along one line: the Y coil toward 12 or 6 o’clock, the X coil toward 3 or 9. Reverse the current and the push reverses.</p>
+  <div class="row">
+    <div class="prose" style="--c:1 / span 5">
+      <h2>Steering</h2>
+      <p>A compass needle lines up with the total horizontal field around it. Two crossed coils add a field of their own, so the total can point anywhere. Each coil pushes the needle along one line: the Y coil toward 12 or 6 o’clock, the X coil toward 3 or 9. Reverse the current and the push reverses.</p>
+      <p>I tried this by hand, with a bench supply feeding current straight into one coil through two clips. With the current off, the needle rests between 4 and 5 o’clock, where the room’s own field holds it.</p>
     </div>
+    <figure class="rise" style="--c:7 / -1">
+      <div class="ph gallery-item"><img src="../../images/recompass/photo-capsule-1000.jpg" srcset="../../images/recompass/photo-capsule-500.jpg 500w, ../../images/recompass/photo-capsule-1000.jpg 1000w, ../../images/recompass/photo-capsule-2000.jpg 2000w" sizes="(min-width: 900px) 45vw, 100vw" width="2714" height="1520" data-full="../../images/recompass/photo-capsule-2000.jpg" data-srcset="../../images/recompass/photo-capsule-500.jpg 500w, ../../images/recompass/photo-capsule-1000.jpg 1000w, ../../images/recompass/photo-capsule-2000.jpg 2000w" alt="Left: the straight-line coil board on its own. Right: the contour coil board with the clear compass capsule sitting on it, needle pointing up and to the left" loading="lazy" decoding="async"></div>
+      <figcaption><b>The needle.</b> A compass capsule sitting on Rev A, with Rev A-G2 beside it.</figcaption>
+    </figure>
   </div>
-
-  <div class="row mt">
+  <div class="row">
     <figure class="plate hand rise" style="--c:1 / -1" data-hand>
       <div class="hand-grid">
       <div class="hand-cell">
         <div class="disc disc--wide">
           <video data-hand muted playsinline preload="none" poster="../../images/recompass/still-hand-12-2000.jpg" aria-label="Two clips touch a pair of terminals at the edge of the board, and the needle swings toward 12 o’clock"><source src="../../media/recompass/hand-12.mp4" type="video/mp4"></video>
         </div>
-        <p class="hand-t"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10.5"/><path d="M0,0V-7.5" transform="rotate(360)"/></svg><b>12 o’clock</b></p>
-        <p class="small"><span class="hand-coil">Y coil</span> With the clips on the Y terminals, the needle holds near 4°.</p>
+        <p class="note"><b>12 o’clock, Y coil.</b> With the clips on the Y terminals, the needle holds near 4°.</p>
       </div>
       <div class="hand-cell">
         <div class="disc disc--wide">
           <video data-hand muted playsinline preload="none" poster="../../images/recompass/still-hand-3-2000.jpg" aria-label="Two clips touch a pair of terminals at the edge of the board, and the needle swings toward 3 o’clock"><source src="../../media/recompass/hand-3.mp4" type="video/mp4"></video>
         </div>
-        <p class="hand-t"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10.5"/><path d="M0,0V-7.5" transform="rotate(90)"/></svg><b>3 o’clock</b></p>
-        <p class="small"><span class="hand-coil">X coil</span> With the clips on the X terminals, the needle holds near 101°.</p>
+        <p class="note"><b>3 o’clock, X coil.</b> With the clips on the X terminals, the needle holds near 101°.</p>
       </div>
       <div class="hand-cell">
         <div class="disc disc--wide">
           <video data-hand muted playsinline preload="none" poster="../../images/recompass/still-hand-6-2000.jpg" aria-label="Two clips touch a pair of terminals at the edge of the board, and the needle swings toward 6 o’clock"><source src="../../media/recompass/hand-6.mp4" type="video/mp4"></video>
         </div>
-        <p class="hand-t"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10.5"/><path d="M0,0V-7.5" transform="rotate(180)"/></svg><b>6 o’clock</b></p>
-        <p class="small"><span class="hand-coil">Y coil, reversed</span> With the same terminals, clips swapped, the needle holds near 178°.</p>
+        <p class="note"><b>6 o’clock, Y coil reversed.</b> With the same terminals, clips swapped, the needle holds near 178°.</p>
       </div>
       <div class="hand-cell">
         <div class="disc disc--wide">
           <video data-hand muted playsinline preload="none" poster="../../images/recompass/still-hand-9-2000.jpg" aria-label="Two clips touch a pair of terminals at the edge of the board, and the needle swings toward 9 o’clock"><source src="../../media/recompass/hand-9.mp4" type="video/mp4"></video>
         </div>
-        <p class="hand-t"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10.5"/><path d="M0,0V-7.5" transform="rotate(270)"/></svg><b>9 o’clock</b></p>
-        <p class="small"><span class="hand-coil">X coil, reversed</span> With the same terminals, clips swapped, the needle holds near 267°.</p>
+        <p class="note"><b>9 o’clock, X coil reversed.</b> With the same terminals, clips swapped, the needle holds near 267°.</p>
       </div>
       </div>
-      <div class="hand-bar" aria-hidden="true"><i class="hand-fill"></i><span class="hand-mark cap" style="--p:15.4%">the needle starts to move</span></div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 02</span><span class="fig-t">One coil at a time, by hand</span><span class="fig-d">Four moments from one recording, 26 November 2026. A bench supply feeds current straight into one coil through two clips. Each clip starts about a second before the needle swings away and runs until the current is gone and the needle is drifting back; all four play together. With the current off the needle rests between 4 and 5 o’clock, where the room’s own field holds it. Steadied, and turned so the board’s 12 o’clock mark is at the top.</span></figcaption>
+      <div class="hand-bar" aria-hidden="true"><i class="hand-fill"></i><span class="hand-mark cap" style="--p:15.4%">The needle starts to move</span></div>
+      <figcaption><b>One coil at a time, by hand.</b> Four moments from one recording, 26 November 2026, playing together. Steadied, and turned so the board’s 12 o’clock mark is at the top.</figcaption>
     </figure>
   </div>
-
-  <div class="row mt-l">
+  <div class="row">
     <figure class="plate is-ink aim rise" style="--c:1 / -1" data-aim data-src="../../media/recompass/data.json">
       <div class="aim-stage">
         <div class="disc disc--aim" data-aim-disc tabindex="0" role="slider" aria-label="Needle direction, in degrees clockwise from the board’s 12 o’clock mark" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
@@ -405,7 +238,7 @@
       </div>
       <div class="aim-side">
         <div class="aim-top">
-          <p class="h3">Both coils at once</p>
+          <p class="name">Both coils at once</p>
           <div class="aim-ctl">
             <button class="chip" type="button" data-toggle aria-pressed="true"><span>Pause</span></button>
             <button class="chip" type="button" data-fields-toggle aria-pressed="true"><span>Arrows on</span></button>
@@ -441,56 +274,48 @@
       </div>
         </div>
       </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 03</span><span class="fig-t">Point it yourself</span><span class="fig-d">Every position is a frame of the recording, looked up by where the needle points. White arrow: the coils’ field, a steady turn as the firmware commands, its start and rate (35.8° a second) fitted to the recording. Grey: Earth’s pull, fitted at 0.42 of it. Dashed: their sum; the needle stays within 7° of it.</span></figcaption>
+      <figcaption><b>Point it yourself.</b> Every position is a frame of the recording, looked up by where the needle points. White arrow: the coils’ field, a steady turn fitted to the recording at 35.8° a second. Gray: Earth’s pull, fitted at 0.42 of it. Dashed: their sum; the needle stays within 7° of it.</figcaption>
     </figure>
   </div>
-
 </section>
 
 <section id="coils" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">04</span></p>
-    <h2 class="h2" style="--c:4 / -1">Coils</h2>
-  </header>
-
-  <div class="row gap-l">
-    <div class="t-6" style="--c:1 / span 7">
-      <p class="lead">No loops were drawn by hand. A program chose the current pattern that gives an even field at the needle’s poles, and <em>its contour lines became the turns.</em></p>
-      <figure class="plate turnfig rise mt">
-        <div class="turn" data-turn data-sheet="../../media/recompass/kicad-coil.webp" data-frames="24" data-cols="6" tabindex="0" role="slider" aria-label="The coil board, Rev A, as a 3D view from KiCad. Drag or use the arrow keys to turn it." aria-valuemin="0" aria-valuemax="345" aria-valuenow="0" style="background-image:url(../../media/recompass/kicad-coil-first.webp)"></div>
-        <p class="cap turn-hint" aria-hidden="true">Drag to turn</p>
-        <figcaption class="fig-cap"><span class="fig-n">Fig. 04</span><span class="fig-t">The coil board, in KiCad</span><span class="fig-d">Rev A, drawn by KiCad’s own 3D viewer. The copper shows through the solder mask.</span></figcaption>
-      </figure>
+  <div class="row">
+    <div class="prose" style="--c:1 / span 5">
+      <h2>Coils</h2>
+      <p>No loops were drawn by hand. A program chose the current pattern that gives an even field at the needle’s poles, and its contour lines became the turns.</p>
+      <p>Four copper layers carry the two coils, X on layers 1 and 3 and Y on layers 2 and 4, at right angles. Each coil is laid out as 16 turns in each half, on each of its two layers: 64 in all. In Rev A, as drawn, the innermost turn is left out on three of the four halves, which leaves 62 turns in the X coil and 60 in the Y coil.</p>
     </div>
-    <figure class="rise t-6 field" style="--c:8 / -1">
-      <figure class="ph gallery-item on-white">
-  <img src="../../images/recompass/fig-fieldmap-1000.jpg" srcset="../../images/recompass/fig-fieldmap-500.jpg 500w, ../../images/recompass/fig-fieldmap-1000.jpg 1000w, ../../images/recompass/fig-fieldmap-2000.jpg 1587w" sizes="(min-width: 900px) 38vw, 100vw" width="1587" height="1361" data-full="../../images/recompass/fig-fieldmap-2000.jpg" data-srcset="../../images/recompass/fig-fieldmap-500.jpg 500w, ../../images/recompass/fig-fieldmap-1000.jpg 1000w, ../../images/recompass/fig-fieldmap-2000.jpg 1587w" alt="Simulated map of the X coil’s field 3.5 millimetres above the copper: inside the ring where the needle’s poles sit, the arrows all point the same way" loading="lazy" decoding="async">
-</figure>
-      <figure class="ph gallery-item on-white">
-  <img src="../../images/recompass/fig-fieldlines-1000.jpg" srcset="../../images/recompass/fig-fieldlines-500.jpg 500w, ../../images/recompass/fig-fieldlines-1000.jpg 1000w, ../../images/recompass/fig-fieldlines-2000.jpg 2000w" sizes="(min-width: 900px) 38vw, 100vw" width="2000" height="700" data-full="../../images/recompass/fig-fieldlines-2000.jpg" data-srcset="../../images/recompass/fig-fieldlines-500.jpg 500w, ../../images/recompass/fig-fieldlines-1000.jpg 1000w, ../../images/recompass/fig-fieldlines-2000.jpg 2000w" alt="Cross-section of the X coil with calculated field lines arching over the board; they run flat and parallel where the needle sits" loading="lazy" decoding="async">
-</figure>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 05</span><span class="fig-t">The field, simulated</span><span class="fig-d">The X coil’s field, calculated from the copper as drawn. Above: 3.5 mm over the copper; arrows show its direction, color how far it strays, in degrees. Below: field lines over a cut through the coil. They run flat where the needle sits.</span></figcaption>
+    <figure class="plate turnfig rise" style="--c:7 / -1">
+      <div class="turn" data-turn data-sheet="../../media/recompass/kicad-coil.webp" data-frames="24" data-cols="6" tabindex="0" role="slider" aria-label="The coil board, Rev A, as a 3D view from KiCad. Drag or use the arrow keys to turn it." aria-valuemin="0" aria-valuemax="345" aria-valuenow="0" style="background-image:url(../../media/recompass/kicad-coil-first.webp)"></div>
+      <p class="cap turn-hint" aria-hidden="true">Drag to turn</p>
+      <figcaption><b>The coil board, Rev A,</b> in KiCad’s own 3D viewer. The copper shows through the solder mask.</figcaption>
     </figure>
   </div>
-
-  <div class="row mt-l gap-l">
-    <figure class="plate layers rise" style="--c:1 / span 7" data-layers data-state="apart" data-show="all">
+  <div class="row">
+    <figure class="plate layers rise" style="--c:1 / span 6" data-layers data-state="apart" data-show="all">
       <div class="layers-stage"><div class="layers-stack"><div class="lay x" data-l="1" style="--i:1.5"><img src="../../media/recompass/layer-1.webp" srcset="../../media/recompass/layer-1-480.webp 480w, ../../media/recompass/layer-1.webp 800w" sizes="(min-width: 900px) 34vw, 78vw" width="800" height="800" alt="Layer 1: X coil, top face" loading="lazy" decoding="async"><span class="lay-t cap" aria-hidden="true">1 · X</span></div><div class="lay y" data-l="2" style="--i:0.5"><img src="../../media/recompass/layer-2.webp" srcset="../../media/recompass/layer-2-480.webp 480w, ../../media/recompass/layer-2.webp 800w" sizes="(min-width: 900px) 34vw, 78vw" width="800" height="800" alt="Layer 2: Y coil" loading="lazy" decoding="async"><span class="lay-t cap" aria-hidden="true">2 · Y</span></div><div class="lay x" data-l="3" style="--i:-0.5"><img src="../../media/recompass/layer-3.webp" srcset="../../media/recompass/layer-3-480.webp 480w, ../../media/recompass/layer-3.webp 800w" sizes="(min-width: 900px) 34vw, 78vw" width="800" height="800" alt="Layer 3: X coil" loading="lazy" decoding="async"><span class="lay-t cap" aria-hidden="true">3 · X</span></div><div class="lay y" data-l="4" style="--i:-1.5"><img src="../../media/recompass/layer-4.webp" srcset="../../media/recompass/layer-4-480.webp 480w, ../../media/recompass/layer-4.webp 800w" sizes="(min-width: 900px) 34vw, 78vw" width="800" height="800" alt="Layer 4: Y coil, bottom face" loading="lazy" decoding="async"><span class="lay-t cap" aria-hidden="true">4 · Y</span></div></div></div>
       <div class="layers-ctl">
         <div class="seg" role="group" aria-label="Spacing"><button type="button" data-state-set="apart" aria-pressed="true">Apart</button><button type="button" data-state-set="together" aria-pressed="false">Together</button></div>
         <div class="seg" role="group" aria-label="Which coil"><button type="button" data-show-set="all" aria-pressed="true">Both</button><button type="button" data-show-set="x" aria-pressed="false">X coil</button><button type="button" data-show-set="y" aria-pressed="false">Y coil</button></div>
       </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 06</span><span class="fig-t">Four layers of copper</span><span class="fig-d">The board’s own copper plots, one per layer, pulled apart. X is on layers 1 and 3 and Y on layers 2 and 4, at right angles.</span></figcaption>
+      <figcaption><b>Four layers of copper,</b> pulled apart. The board’s own copper plots, one per layer.</figcaption>
     </figure>
-    <div style="--c:8 / -1">
-      <div class="txt">
-        <p>Four copper layers carry the two coils. Each coil is laid out as 16 turns in each half, on each of its two layers: 64 in all. In Rev A, as drawn, the innermost turn is left out on three of the four halves, which leaves 62 turns in the X coil and 60 in the Y coil.</p>
-      </div>
-      <ol class="layers-key mt" data-layers-key>
-        <li data-l="1" tabindex="0"><i class="sw l1"></i><b>Layer 1</b><span>X coil, top face</span></li><li data-l="2" tabindex="0"><i class="sw l2"></i><b>Layer 2</b><span>Y coil</span></li><li data-l="3" tabindex="0"><i class="sw l3"></i><b>Layer 3</b><span>X coil</span></li><li data-l="4" tabindex="0"><i class="sw l4"></i><b>Layer 4</b><span>Y coil, bottom face</span></li>
-      </ol>
-      <p class="cap dim mt">Rev A, calculated from the copper as drawn. Not measured</p>
-      <table class="tbl" style="margin-top:.5rem">
+    <figure class="rise field" style="--c:7 / -1">
+      <div class="ph gallery-item is-fit" style="aspect-ratio:16 / 11"><img src="../../images/recompass/fig-fieldmap-1000.jpg" srcset="../../images/recompass/fig-fieldmap-500.jpg 500w, ../../images/recompass/fig-fieldmap-1000.jpg 1000w, ../../images/recompass/fig-fieldmap-2000.jpg 1587w" sizes="(min-width: 900px) 45vw, 100vw" width="1587" height="1361" data-full="../../images/recompass/fig-fieldmap-2000.jpg" data-srcset="../../images/recompass/fig-fieldmap-500.jpg 500w, ../../images/recompass/fig-fieldmap-1000.jpg 1000w, ../../images/recompass/fig-fieldmap-2000.jpg 1587w" alt="Simulated map of the X coil’s field 3.5 millimeters above the copper: inside the ring where the needle’s poles sit, the arrows all point the same way" loading="lazy" decoding="async"></div>
+      <div class="ph gallery-item on-white"><img src="../../images/recompass/fig-fieldlines-1000.jpg" srcset="../../images/recompass/fig-fieldlines-500.jpg 500w, ../../images/recompass/fig-fieldlines-1000.jpg 1000w, ../../images/recompass/fig-fieldlines-2000.jpg 2000w" sizes="(min-width: 900px) 45vw, 100vw" width="2000" height="700" data-full="../../images/recompass/fig-fieldlines-2000.jpg" data-srcset="../../images/recompass/fig-fieldlines-500.jpg 500w, ../../images/recompass/fig-fieldlines-1000.jpg 1000w, ../../images/recompass/fig-fieldlines-2000.jpg 2000w" alt="Cross-section of the X coil with calculated field lines arching over the board; they run flat and parallel where the needle sits" loading="lazy" decoding="async"></div>
+      <figcaption><b>The X coil’s field, simulated</b> from the copper as drawn. Above, 3.5 mm over the copper: arrows show its direction, color how far it strays, in degrees. Below, field lines over a cut through the coil, which run flat where the needle sits.</figcaption>
+    </figure>
+  </div>
+  <div class="row">
+    <figure class="rise" style="--c:1 / -1">
+      <div class="ph gallery-item"><img src="../../images/recompass/photo-versions-1000.jpg" srcset="../../images/recompass/photo-versions-500.jpg 500w, ../../images/recompass/photo-versions-1000.jpg 1000w, ../../images/recompass/photo-versions-2000.jpg 2000w" sizes="(min-width: 900px) 90vw, 100vw" width="3720" height="1690" data-full="../../images/recompass/photo-versions-2000.jpg" data-srcset="../../images/recompass/photo-versions-500.jpg 500w, ../../images/recompass/photo-versions-1000.jpg 1000w, ../../images/recompass/photo-versions-2000.jpg 2000w" alt="Two round green circuit boards with a clear compass capsule between them. The left board has straight copper traces with 45-degree corners; the right one has curving, contour-like traces" loading="lazy" decoding="async"></div>
+      <figcaption><b>Two versions, as made.</b> Left, Rev A-G2; right, Rev A; between them, the compass capsule. 27 November 2026.</figcaption>
+    </figure>
+  </div>
+  <div class="row">
+    <figure class="rise" style="--c:1 / span 6">
+      <table class="tbl">
         <thead><tr><th></th><th>X coil</th><th>Y coil</th></tr></thead>
         <tbody>
           <tr><th>Turns (64 as laid out)</th><td>62</td><td>60</td></tr>
@@ -500,97 +325,98 @@
           <tr><th>Field at the designed needle’s poles</th><td>0.615 µT per mA</td><td>0.590 µT per mA</td></tr>
         </tbody>
       </table>
-      <p class="small dim" style="margin-top:.5rem">The designed needle sits 3.5 mm above the copper.</p>
-    </div>
-  </div>
-
-  <div class="row mt-l gap-l">
-    <figure class="ph gallery-item t-12 rise" style="--c:1 / span 7">
-  <img src="../../images/recompass/photo-versions-1000.jpg" srcset="../../images/recompass/photo-versions-500.jpg 500w, ../../images/recompass/photo-versions-1000.jpg 1000w, ../../images/recompass/photo-versions-2000.jpg 2000w" sizes="(min-width: 900px) 53vw, 100vw" width="3720" height="1690" data-full="../../images/recompass/photo-versions-2000.jpg" data-srcset="../../images/recompass/photo-versions-500.jpg 500w, ../../images/recompass/photo-versions-1000.jpg 1000w, ../../images/recompass/photo-versions-2000.jpg 2000w" alt="Two round green circuit boards with a clear compass capsule between them. The left board has straight copper traces with 45-degree corners; the right one has curving, contour-like traces" loading="lazy" decoding="async">
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 07</span><span class="fig-t">Two versions, as made</span><span class="fig-d">Left: Rev A-G2. Right: Rev A. Between them, the compass capsule. 27 November 2026.</span></figcaption>
-</figure>
-    <div class="end" style="--c:8 / -1">
+      <figcaption><b>Rev A, calculated from the copper as drawn,</b> not measured. The designed needle sits 3.5 mm above the copper.</figcaption>
+    </figure>
+    <figure class="rise" style="--c:7 / -1">
       <div class="tbl-wrap">
       <table class="tbl">
         <thead><tr><th>Version</th><th>Copper</th><th>Error*</th><th>Without*</th></tr></thead>
         <tbody>
-          <tr><th>Rev A</th><td>Contours of the optimised pattern</td><td>1.84°</td><td>2.34°</td></tr>
+          <tr><th>Rev A</th><td>Contours of the optimized pattern</td><td>1.84°</td><td>2.34°</td></tr>
           <tr><th>Rev A-G</th><td>Straight lines and arcs</td><td>2.46°</td><td>6.03°</td></tr>
           <tr><th>Rev A-G2</th><td>Lines and arcs, one width</td><td>2.28°</td><td>12.72°</td></tr>
         </tbody>
       </table>
       </div>
-      <p class="small dim" style="margin-top:.5rem">* Simulated pointing error, 95th percentile, with the firmware correcting from a table of the coil’s field, and without. No firmware has that table yet.</p>
-    </div>
+      <figcaption><b>* Simulated pointing error,</b> 95th percentile, with the firmware correcting from a table of the coil’s field, and without. No firmware has that table yet.</figcaption>
+    </figure>
   </div>
-
 </section>
 
-<section id="device" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">05</span></p>
-    <h2 class="h2" style="--c:4 / -1">Device</h2>
-  </header>
-
-  <div class="row gap-l" data-keys>
-    <figure class="rise" style="--c:1 / span 8">
+<section id="device" class="sec" data-keys>
+  <div class="row">
+    <div class="prose" style="--c:1 / span 5">
+      <h2>Device</h2>
+      <p>The compass is two round boards. The coil board carries the compass capsule and the two coils. The base board carries the battery, the microcontroller and, on its other face, the driver that feeds the coils. In use the coil board stacks on that face; the design leaves a 4 mm gap between them.</p>
+      <p>One LiPo cell runs everything. An H-bridge can send current through its coil in either direction, and that is what lets the field point anywhere. The board has a place for the GNSS module and for the connectors of the magnetometer and the level light. None of these is fitted yet.</p>
+    </div>
+    <figure class="rise" style="--c:7 / -1">
       <div class="callouts">
         <img src="../../images/recompass/photo-apart-1000.jpg" srcset="../../images/recompass/photo-apart-500.jpg 500w, ../../images/recompass/photo-apart-1000.jpg 1000w, ../../images/recompass/photo-apart-2000.jpg 2000w" sizes="(min-width: 900px) 60vw, 100vw" width="3195" height="2016" alt="Two round boards side by side. Left: the coil board with the compass capsule on it. Right: the back of the base board, with a silver battery cell, a small microcontroller module, a slide switch, and two places where connectors are not fitted yet" loading="lazy" decoding="async">
         <span class="hot" data-k="1" style="--x:15%;--y:74.8%">1</span><span class="hot" data-k="2" style="--x:34.4%;--y:46.1%">2</span><span class="hot" data-k="3" style="--x:24.7%;--y:26.5%">3</span><span class="hot" data-k="3" style="--x:8.3%;--y:59%">3</span><span class="hot" data-k="4" style="--x:82.8%;--y:52.8%">4</span><span class="hot" data-k="5" style="--x:61.7%;--y:54.6%">5</span><span class="hot" data-k="6" style="--x:72.2%;--y:30.8%">6</span><span class="hot" data-k="7" style="--x:62.6%;--y:37%">7</span><span class="hot" data-k="8" style="--x:61.4%;--y:78.9%">8</span><span class="hot" data-k="9" style="--x:75.3%;--y:80.1%">9</span>
       </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 08</span><span class="fig-t">Coil board and base board</span><span class="fig-d">Photographed apart, 27 November 2026. In use the coil board stacks on the other face of the base board; the design leaves a 4 mm gap between them.</span></figcaption>
+      <figcaption><b>Coil board and base board,</b> photographed apart, 27 November 2026.</figcaption>
     </figure>
-    <div class="stick" style="--c:9 / -1">
-      <ol class="legend"><li data-k="1" tabindex="0"><span class="key">1</span><div><b>Coil board</b><span>Rev A: 60 mm across, four copper layers.</span></div></li><li data-k="2" tabindex="0"><span class="key">2</span><div><b>Compass capsule</b><span>A red-and-white needle on its own pivot, inside a clear housing.</span></div></li><li data-k="3" tabindex="0"><span class="key">3</span><div><b>Coil terminals</b><span>Two for each coil, marked X and Y. From here, pins connect each coil down to the base board.</span></div></li><li data-k="4" tabindex="0"><span class="key">4</span><div><b>Microcontroller</b><span>Seeed XIAO ESP32-S3 Plus. It runs the firmware and sets the current in each coil.</span></div></li><li data-k="5" tabindex="0"><span class="key">5</span><div><b>Battery</b><span>One LiPo cell. The coils run from it.</span></div></li><li data-k="6" tabindex="0"><span class="key">6</span><div><b>Switch</b><span>SW1, power to the coils. One end is marked OFF/USB, the other RUN.</span></div></li><li data-k="7" tabindex="0"><span class="key">7</span><div><b>Battery socket</b><span>J1, where the cell plugs in.</span></div></li><li data-k="8" tabindex="0"><span class="key">8</span><div><b>Sensor connector</b><span>J6, marked “Qwiic MAG/ACC”: for an accelerometer and magnetometer on a cable. Not fitted yet; only its pads are on the board.</span></div></li><li data-k="9" tabindex="0"><span class="key">9</span><div><b>Light connector</b><span>J3, marked “LED+”: for the light that shows when the compass is level. Not fitted yet.</span></div></li></ol>
-    </div>
   </div>
-
-  <div class="row mt-l">
+  <div class="row">
+    <ol class="legend cols-3" style="--c:1 / -1">
+      <li data-k="1" tabindex="0"><span class="key">1</span><div><b>Coil board.</b> Rev A: 60 mm across, four copper layers</div></li>
+      <li data-k="2" tabindex="0"><span class="key">2</span><div><b>Compass capsule.</b> A red-and-white needle on its own pivot, inside a clear housing</div></li>
+      <li data-k="3" tabindex="0"><span class="key">3</span><div><b>Coil terminals.</b> Two for each coil, marked X and Y. Pins connect each coil down to the base board</div></li>
+      <li data-k="4" tabindex="0"><span class="key">4</span><div><b>Microcontroller.</b> Seeed XIAO ESP32-S3 Plus. It runs the firmware and sets the current in each coil</div></li>
+      <li data-k="5" tabindex="0"><span class="key">5</span><div><b>Battery.</b> One LiPo cell. The coils run from it</div></li>
+      <li data-k="6" tabindex="0"><span class="key">6</span><div><b>Switch.</b> SW1, power to the coils. One end is marked OFF/USB, the other RUN</div></li>
+      <li data-k="7" tabindex="0"><span class="key">7</span><div><b>Battery socket.</b> J1, where the cell plugs in</div></li>
+      <li data-k="8" tabindex="0"><span class="key">8</span><div><b>Sensor connector.</b> J6, marked “Qwiic MAG/ACC,” for an accelerometer and magnetometer on a cable. Not fitted yet</div></li>
+      <li data-k="9" tabindex="0"><span class="key">9</span><div><b>Light connector.</b> J3, marked “LED+,” for the light that shows when the compass is level. Not fitted yet</div></li>
+    </ol>
+  </div>
+  <div class="row">
     <figure class="plate tour rise" style="--c:1 / -1" data-tour data-dwell="6500" data-src="../../media/recompass/tour.json">
-      <div class="tour-tabs" role="tablist" aria-label="Parts of the base board"><button type="button" role="tab" id="tour-t0" aria-controls="tour-p0" aria-selected="true" tabindex="0" data-go="0"><i>01</i>Battery</button><button type="button" role="tab" id="tour-t1" aria-controls="tour-p1" aria-selected="false" tabindex="-1" data-go="1"><i>02</i>Controller</button><button type="button" role="tab" id="tour-t2" aria-controls="tour-p2" aria-selected="false" tabindex="-1" data-go="2"><i>03</i>GNSS</button><button type="button" role="tab" id="tour-t3" aria-controls="tour-p3" aria-selected="false" tabindex="-1" data-go="3"><i>04</i>Heading</button><button type="button" role="tab" id="tour-t4" aria-controls="tour-p4" aria-selected="false" tabindex="-1" data-go="4"><i>05</i>Driver</button><button type="button" role="tab" id="tour-t5" aria-controls="tour-p5" aria-selected="false" tabindex="-1" data-go="5"><i>06</i>Capacitors</button><button type="button" role="tab" id="tour-t6" aria-controls="tour-p6" aria-selected="false" tabindex="-1" data-go="6"><i>07</i>Resistors</button></div>
+      <div class="tour-tabs" role="tablist" aria-label="Parts of the base board"><button type="button" role="tab" id="tour-t0" aria-controls="tour-p0" aria-selected="true" tabindex="0" data-go="0">Battery</button><button type="button" role="tab" id="tour-t1" aria-controls="tour-p1" aria-selected="false" tabindex="-1" data-go="1">Controller</button><button type="button" role="tab" id="tour-t2" aria-controls="tour-p2" aria-selected="false" tabindex="-1" data-go="2">GNSS</button><button type="button" role="tab" id="tour-t3" aria-controls="tour-p3" aria-selected="false" tabindex="-1" data-go="3">Heading</button><button type="button" role="tab" id="tour-t4" aria-controls="tour-p4" aria-selected="false" tabindex="-1" data-go="4">Driver</button><button type="button" role="tab" id="tour-t5" aria-controls="tour-p5" aria-selected="false" tabindex="-1" data-go="5">Capacitors</button><button type="button" role="tab" id="tour-t6" aria-controls="tour-p6" aria-selected="false" tabindex="-1" data-go="6">Resistors</button></div>
       <div class="tour-stage">
         <div class="pcb tour-pcb" data-pcb data-img-a="../../media/recompass/base-a.webp" data-img-b="../../media/recompass/base-b.webp" data-side="b" data-parts="J1" data-also="SW1 A1" data-flows="bat_sw bat_xiao bat_div" data-tags="J1:Battery socket;SW1:Switch, to the driver;A1:Microcontroller" data-fit="full" role="img" aria-label="The base board from above, as rendered by KiCad, with the parts of the selected step outlined"></div>
       </div>
       <div class="tour-side">
         <div class="tour-panels">
         <article class="tour-step is-on" id="tour-p0" role="tabpanel" aria-labelledby="tour-t0" data-step="0" data-side="b" data-parts="J1" data-also="SW1 A1" data-flows="bat_sw bat_xiao bat_div" data-tags="J1:Battery socket;SW1:Switch, to the driver;A1:Microcontroller">
-          <h3 class="h3">One LiPo cell</h3>
+          <h3 class="name">One LiPo cell</h3>
           <p class="tour-p">From its socket the current goes three ways: through the switch to the coil driver, through wire W1 to the microcontroller, and into a divider that lets the firmware read the battery level.</p>
           
           <dl class="tour-facts"><dt>Socket</dt><dd>J1</dd><dt>Charging</dt><dd>Through the microcontroller’s USB-C port</dd></dl>
         </article>
         <article class="tour-step" id="tour-p1" role="tabpanel" aria-labelledby="tour-t1" data-step="1" data-side="b" data-parts="A1" data-also="A2 J6" data-flows="v33_gnss v33_qwiic" data-tags="A1:XIAO ESP32-S3 Plus;A2:GNSS;J6:To the magnetometer">
-          <h3 class="h3">Seeed XIAO ESP32-S3 Plus</h3>
+          <h3 class="name">Seeed XIAO ESP32-S3 Plus</h3>
           <p class="tour-p">It runs the firmware and sets the current in each coil. It also makes the 3.3 V supply for the sensors.</p>
           
           <dl class="tour-facts"><dt>D0, D1</dt><dd>X coil</dd><dt>D9, D10</dt><dd>Y coil</dd><dt>D3</dt><dd>Driver sleep</dd><dt>D4, D5</dt><dd>Magnetometer</dd><dt>D6, D7</dt><dd>GNSS</dd><dt>D8</dt><dd>Battery level</dd><dt>D2</dt><dd>Level light</dd></dl>
         </article>
         <article class="tour-step" id="tour-p2" role="tabpanel" aria-labelledby="tour-t2" data-step="2" data-side="b" data-parts="A2" data-also="A1" data-flows="gps_tx gps_rx v33_gnss" data-tags="A2:L76K GNSS;A1:Microcontroller">
-          <h3 class="h3">Seeed L76K, designed in</h3>
+          <h3 class="name">Seeed L76K, designed in</h3>
           <p class="tour-p">It reports where the device is. From that position and the target’s coordinates, the firmware can work out the bearing to the target.</p>
           
           <dl class="tour-facts"><dt>Answers</dt><dd>Where am I?</dd><dt>Status</dt><dd>Not fitted yet</dd></dl>
         </article>
         <article class="tour-step" id="tour-p3" role="tabpanel" aria-labelledby="tour-t3" data-step="3" data-side="b" data-parts="J6" data-also="A1" data-flows="scl sda v33_qwiic" data-tags="J6:Socket for the sensor cable;A1:Microcontroller">
-          <h3 class="h3">A magnetometer, on a cable</h3>
+          <h3 class="name">A magnetometer, on a cable</h3>
           <p class="tour-p">It answers a different question: which way is the device facing? It plugs in here on a 100 mm cable, because on the board the needle’s own field (over 100 µT) and the coils (over 1 µT per mA) would swamp Earth’s.</p>
           
           <dl class="tour-facts"><dt>Answers</dt><dd>Which way am I facing?</dd><dt>Also inside</dt><dd>An accelerometer, to tell when the board is level</dd><dt>Status</dt><dd>Not fitted yet</dd></dl>
         </article>
         <article class="tour-step" id="tour-p4" role="tabpanel" aria-labelledby="tour-t4" data-step="4" data-side="a" data-parts="U1 J4 J5" data-also="" data-flows="ain1 ain2 bin1 bin2 nsleep vmot aout1 aout2 bout1 bout2" data-tags="U1:DRV8833;J4:To the X coil;J5:To the Y coil">
-          <h3 class="h3">DRV8833, two H-bridges</h3>
+          <h3 class="name">DRV8833, two H-bridges</h3>
           <p class="tour-p">An H-bridge can send current through its coil in either direction. That is what lets the field point anywhere. The microcontroller only switches the inputs; the coil current comes straight from the battery, through the switch.</p>
           
           <dl class="tour-facts"><dt>Inputs</dt><dd>Five lines from the microcontroller</dd><dt>Outputs</dt><dd>X coil at 6 o’clock, Y coil at 3 o’clock</dd><dt>Drive</dt><dd>20 kHz pulses, never above 50% duty</dd></dl>
         </article>
         <article class="tour-step" id="tour-p5" role="tabpanel" aria-labelledby="tour-t5" data-step="5" data-side="a" data-parts="C3 C4 C5 C6 C7 C9 C11 C13" data-also="" data-flows="" data-tags="">
-          <h3 class="h3">Eight small reservoirs</h3>
+          <h3 class="name">Eight small reservoirs</h3>
           <p class="tour-p">Each one holds a supply steady at the spot where it is needed.</p>
           <ul class="tour-items"><li tabindex="0" data-parts="C3 C4"><b>C3, C4</b><i>22 µF</i><span>Reservoir on the coil supply, beside the driver.</span></li><li tabindex="0" data-parts="C5"><b>C5</b><i>100 nF</i><span>At the driver’s supply pin, for the fast spikes of switching.</span></li><li tabindex="0" data-parts="C6"><b>C6</b><i>10 nF</i><span>The driver’s charge pump: it lifts one pin above the battery voltage so the chip can switch.</span></li><li tabindex="0" data-parts="C7"><b>C7</b><i>4.7 µF</i><span>Steadies the driver’s internal supply.</span></li><li tabindex="0" data-parts="C9 C11"><b>C9, C11</b><i>10 µF, 100 nF</i><span>Steady the 3.3 V supply for the sensors.</span></li><li tabindex="0" data-parts="C13"><b>C13</b><i>100 nF</i><span>Smooths the battery-level reading.</span></li></ul>
           
         </article>
         <article class="tour-step" id="tour-p6" role="tabpanel" aria-labelledby="tour-t6" data-step="6" data-side="a" data-parts="R8 R11 R18 R19 R20 R21 R22" data-also="" data-flows="" data-tags="">
-          <h3 class="h3">Nine that set levels</h3>
+          <h3 class="name">Nine that set levels</h3>
           <p class="tour-p">They divide a voltage, hold a line high or low, or limit a current.</p>
           <ul class="tour-items"><li tabindex="0" data-parts="R18 R19"><b>R18, R19</b><i>100 kΩ</i><span>Halve the battery voltage so the microcontroller can measure it.</span></li><li tabindex="0" data-parts="R20 R21"><b>R20, R21</b><i>4.7 kΩ</i><span>Hold the two magnetometer lines high between signals.</span></li><li tabindex="0" data-parts="R22"><b>R22</b><i>150 Ω</i><span>Limits the current through the level light.</span></li><li tabindex="0" data-parts="R8"><b>R8</b><i>100 kΩ</i><span>Holds the driver asleep until the firmware wakes it.</span></li><li tabindex="0" data-parts="R11"><b>R11</b><i>10 kΩ</i><span>Pulls up the driver’s fault flag, read at test pad TP8.</span></li><li tabindex="0" data-parts="R1 R2" data-side="b"><b>R1, R2</b><i>0 Ω</i><span>Plain links from the driver’s sense pins to ground. Real sense resistors would cap the field at about 80 µT.</span></li></ul>
           
@@ -598,36 +424,30 @@
         </div>
         <div class="tour-nav"><button class="chip chip--page" type="button" data-prev aria-label="Previous part">←</button><button class="chip chip--page" type="button" data-next aria-label="Next part">→</button><button class="chip chip--page" type="button" data-auto-toggle aria-pressed="true"><span>Pause</span></button></div>
       </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 09</span><span class="fig-t">The base board, part by part</span><span class="fig-d">KiCad’s render of the board as built (Project 2, Rev A-B); outlines and routes are read from the board file. It steps through the parts by itself. Pick one to stop it.</span></figcaption>
+      <figcaption><b>The base board, part by part.</b> KiCad’s render of the board as built (Project 2, Rev A-B), with outlines and routes read from the board file. It steps through the parts by itself; pick one to stop it.</figcaption>
     </figure>
   </div>
-
-  <div class="row mt-l gap-l">
-    <figure class="plate turnfig rise t-6" style="--c:1 / span 4">
+  <div class="row">
+    <figure class="plate turnfig rise t-6" style="--c:1 / span 6">
       <div class="turn" data-turn data-sheet="../../media/recompass/kicad-base-front.webp" data-frames="24" data-cols="6" data-turn-group="base" tabindex="0" role="slider" aria-label="The front of the base board as a 3D view from KiCad. Drag or use the arrow keys to turn it." aria-valuemin="0" aria-valuemax="345" aria-valuenow="0" style="background-image:url(../../media/recompass/kicad-base-front-first.webp)"></div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 10</span><span class="fig-t">Front, in KiCad</span><span class="fig-d">The driver, under the coil board.</span></figcaption>
+      <figcaption><b>Front, in KiCad.</b> The driver, under the coil board. Drag either view to turn both.</figcaption>
     </figure>
-    <figure class="plate turnfig rise t-6" style="--c:5 / span 4">
+    <figure class="plate turnfig rise t-6" style="--c:7 / -1">
       <div class="turn" data-turn data-sheet="../../media/recompass/kicad-base-back.webp" data-frames="24" data-cols="6" data-turn-group="base" tabindex="0" role="slider" aria-label="The back of the base board as a 3D view from KiCad. Drag or use the arrow keys to turn it." aria-valuemin="0" aria-valuemax="345" aria-valuenow="0" style="background-image:url(../../media/recompass/kicad-base-back-first.webp)"></div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 11</span><span class="fig-t">Back, in KiCad</span><span class="fig-d">As designed: the microcontroller, the GNSS module’s place, switch and connectors. Drag either view to turn both.</span></figcaption>
+      <figcaption><b>Back, in KiCad,</b> as designed: the microcontroller, the GNSS module’s place, switch and connectors.</figcaption>
     </figure>
-    <figure class="ph gallery-item t-12 rise" style="--c:9 / -1">
-  <img src="../../images/recompass/photo-capsule-1000.jpg" srcset="../../images/recompass/photo-capsule-500.jpg 500w, ../../images/recompass/photo-capsule-1000.jpg 1000w, ../../images/recompass/photo-capsule-2000.jpg 2000w" sizes="(min-width: 900px) 30vw, 100vw" width="2714" height="1520" data-full="../../images/recompass/photo-capsule-2000.jpg" data-srcset="../../images/recompass/photo-capsule-500.jpg 500w, ../../images/recompass/photo-capsule-1000.jpg 1000w, ../../images/recompass/photo-capsule-2000.jpg 2000w" alt="Left: the straight-line coil board on its own. Right: the contour coil board with the clear compass capsule sitting on it, needle pointing up and to the left" loading="lazy" decoding="async">
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 12</span><span class="fig-t">The needle</span><span class="fig-d">A compass capsule sitting on Rev A, with Rev A-G2 beside it.</span></figcaption>
-</figure>
   </div>
-
 </section>
 
 <section id="motion" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">06</span></p>
-    <h2 class="h2" style="--c:4 / -1">Motion</h2>
-  </header>
-
   <div class="row" data-motion data-src="../../media/recompass/data.json">
-    <figure class="plate rec rise t-6" style="--c:1 / span 6" data-rec="step">
-      <div class="rec-h"><p class="h3">One coil at a time</p></div>
+    <div class="prose stick" style="--c:1 / span 4">
+      <h2>Motion</h2>
+      <p>With one coil at a time, the needle reaches each new direction in 0.4 s, swings 19–23° past it, and stays within 5° of it after 1.0–1.4 s.</p>
+      <p>With both coils together it turns once every ten seconds. The firmware asks for a steady 36° a second, while the needle’s own speed runs between 20 and 75° a second. It gets at most 27° ahead of the coils’ field, or behind it. Earth’s pull is what makes it run fast and slow, once per turn.</p>
+    </div>
+    <figure class="plate rec rise t-6" style="--c:5 / span 4" data-rec="step">
+      <div class="rec-h"><p class="name">One coil at a time</p></div>
       <div class="disc disc--rec">
           <video data-auto data-rec-video loop muted playsinline preload="none" poster="../../images/recompass/still-step-2000.jpg" aria-label="The needle steps between four directions, holding each for five seconds"><source src="../../media/recompass/step.mp4" type="video/mp4"></video>
         </div>
@@ -647,16 +467,10 @@
         <div class="chart-x" aria-hidden="true"><span style="--p:0.00%">0 s</span><span style="--p:26.43%">5</span><span style="--p:52.86%">10</span><span style="--p:79.29%">15</span><span style="--p:100.00%">18.9 s</span></div>
         <details class="chart-table"><summary>Values</summary><div class="chart-table-in"><table class="tbl"><thead><tr><th>Time</th><th>Needle</th></tr></thead><tbody><tr><th>0.0 s</th><td>6°</td></tr><tr><th>0.5 s</th><td>3°</td></tr><tr><th>1.0 s</th><td>1°</td></tr><tr><th>1.5 s</th><td>1°</td></tr><tr><th>2.0 s</th><td>1°</td></tr><tr><th>2.5 s</th><td>358°</td></tr><tr><th>3.0 s</th><td>359°</td></tr><tr><th>3.5 s</th><td>51°</td></tr><tr><th>4.0 s</th><td>112°</td></tr><tr><th>4.5 s</th><td>90°</td></tr><tr><th>5.0 s</th><td>95°</td></tr><tr><th>5.5 s</th><td>96°</td></tr><tr><th>6.0 s</th><td>95°</td></tr><tr><th>6.5 s</th><td>94°</td></tr><tr><th>7.0 s</th><td>93°</td></tr><tr><th>7.5 s</th><td>91°</td></tr><tr><th>8.0 s</th><td>90°</td></tr><tr><th>8.5 s</th><td>141°</td></tr><tr><th>9.0 s</th><td>202°</td></tr><tr><th>9.5 s</th><td>178°</td></tr><tr><th>10.0 s</th><td>189°</td></tr><tr><th>10.5 s</th><td>188°</td></tr><tr><th>11.0 s</th><td>187°</td></tr><tr><th>11.5 s</th><td>187°</td></tr><tr><th>12.0 s</th><td>189°</td></tr><tr><th>12.5 s</th><td>189°</td></tr><tr><th>13.0 s</th><td>188°</td></tr><tr><th>13.5 s</th><td>245°</td></tr><tr><th>14.0 s</th><td>286°</td></tr><tr><th>14.5 s</th><td>268°</td></tr><tr><th>15.0 s</th><td>274°</td></tr><tr><th>15.5 s</th><td>274°</td></tr><tr><th>16.0 s</th><td>274°</td></tr><tr><th>16.5 s</th><td>275°</td></tr><tr><th>17.0 s</th><td>273°</td></tr><tr><th>17.5 s</th><td>273°</td></tr><tr><th>18.0 s</th><td>273°</td></tr><tr><th>18.5 s</th><td>318°</td></tr></tbody></table></div></details>
       </div>
-      <div class="stats rec-stats">
-        <div class="stat"><b>5.0<small>s</small></b><span>between moves</span></div>
-        <div class="stat"><b>0.4<small>s</small></b><span>to get there</span></div>
-        <div class="stat"><b>19–23<small>°</small></b><span>past it, first swing</span></div>
-        <div class="stat"><b>1.0–1.4<small>s</small></b><span>to stay within 5°</span></div>
-      </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 13</span><span class="fig-t">Stepping</span><span class="fig-d">27 November 2026, 03:51. Vertical lines: the moments the needle starts to move, taken as the field switching.</span></figcaption>
+      <figcaption><b>Stepping,</b> 27 November 2026, 03:51. Vertical lines: the moments the needle starts to move, taken as the field switching.</figcaption>
     </figure>
-    <figure class="plate rec rise t-6" style="--c:7 / -1" data-rec="turn">
-      <div class="rec-h"><p class="h3">Both coils together</p><button class="chip chip--page" type="button" data-motion-toggle aria-pressed="true"><span>Pause both</span></button></div>
+    <figure class="plate rec rise t-6" style="--c:9 / -1" data-rec="turn">
+      <div class="rec-h"><p class="name">Both coils together</p><button class="chip chip--page" type="button" data-motion-toggle aria-pressed="true"><span>Pause both</span></button></div>
       <div class="disc disc--rec">
           <video data-auto data-rec-video loop muted playsinline preload="none" poster="../../images/recompass/still-turn-2000.jpg" aria-label="The needle turns clockwise, once every ten seconds, faster and slower within each turn"><source src="../../media/recompass/turn-play.mp4" type="video/mp4"></video>
         </div>
@@ -677,17 +491,10 @@
         <div class="chart-x" aria-hidden="true"><span style="--p:0.00%">0 s</span><span style="--p:25.06%">2.5</span><span style="--p:50.12%">5</span><span style="--p:75.18%">7.5</span><span style="--p:100.00%">10 s</span></div>
         <details class="chart-table"><summary>Values</summary><div class="chart-table-in"><table class="tbl"><thead><tr><th>Time</th><th>Needle</th><th>Coils’ field, fitted</th></tr></thead><tbody><tr><th>0.0 s</th><td>326°</td><td>342°</td></tr><tr><th>0.5 s</th><td>0°</td><td>0°</td></tr><tr><th>1.0 s</th><td>37°</td><td>17°</td></tr><tr><th>1.5 s</th><td>62°</td><td>35°</td></tr><tr><th>2.0 s</th><td>77°</td><td>53°</td></tr><tr><th>2.5 s</th><td>94°</td><td>71°</td></tr><tr><th>3.0 s</th><td>111°</td><td>89°</td></tr><tr><th>3.5 s</th><td>126°</td><td>107°</td></tr><tr><th>4.0 s</th><td>136°</td><td>125°</td></tr><tr><th>4.5 s</th><td>151°</td><td>143°</td></tr><tr><th>5.0 s</th><td>165°</td><td>161°</td></tr><tr><th>5.5 s</th><td>179°</td><td>179°</td></tr><tr><th>6.0 s</th><td>194°</td><td>197°</td></tr><tr><th>6.5 s</th><td>208°</td><td>215°</td></tr><tr><th>7.0 s</th><td>222°</td><td>233°</td></tr><tr><th>7.5 s</th><td>234°</td><td>251°</td></tr><tr><th>8.0 s</th><td>248°</td><td>269°</td></tr><tr><th>8.5 s</th><td>264°</td><td>287°</td></tr><tr><th>9.0 s</th><td>278°</td><td>304°</td></tr><tr><th>9.5 s</th><td>298°</td><td>322°</td></tr></tbody></table></div></details>
       </div>
-      <div class="stats rec-stats">
-        <div class="stat"><b>10.0<small>s</small></b><span>per turn, fitted</span></div>
-        <div class="stat"><b>36<small>°/s</small></b><span>the firmware’s setting</span></div>
-        <div class="stat"><b>20–75<small>°/s</small></b><span>the needle’s speed</span></div>
-        <div class="stat"><b>27<small>°</small></b><span>most ahead or behind</span></div>
-      </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 14</span><span class="fig-t">Turning</span><span class="fig-d">27 November 2026, 14:23, on battery. Dashed: the coils’ field, a steady turn fitted to the recording.</span></figcaption>
+      <figcaption><b>Turning,</b> 27 November 2026, 14:23, on battery. Dashed: the coils’ field, a steady turn fitted to the recording.</figcaption>
     </figure>
   </div>
-
-  <div class="row mt-l">
+  <div class="row">
     <figure class="plate prims rise" style="--c:1 / -1" data-prims data-w0="6.6" data-zeta="0.37">
       <svg class="prims-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
         <linearGradient id="dial-rim" x1="0.15" y1="0.05" x2="0.85" y2="0.95"><stop offset="0" stop-color="#fbfbfa"/><stop offset="0.5" stop-color="#c9cbcd"/><stop offset="1" stop-color="#8f9296"/></linearGradient>
@@ -702,7 +509,7 @@
       </div>
       <div class="prims-row">
         <article class="prim" data-prim="hold">
-        <header class="prim-h"><h3 class="h3">Hold</h3><span class="cap prim-v" data-prim-v>0°</span></header>
+        <header class="prim-h"><h3 class="name">Hold</h3><span class="cap prim-v" data-prim-v>0°</span></header>
         <svg class="dial" viewBox="-52 -59.5 104 111.5" role="img" data-dir="there" aria-label="A compass seen from above. The field stays where it is, and so does the needle.">
           <circle class="dial-loop" cx="0" cy="-52.6" r="4.1"/><circle class="dial-loop is-in" cx="0" cy="-52.6" r="2.2"/>
           <circle class="dial-rim" r="48"/><circle class="dial-face" r="43.6"/><circle class="dial-shade" r="43.6"/><circle class="dial-lip" r="43.6"/>
@@ -732,7 +539,7 @@
         </div>
       </article>
         <article class="prim" data-prim="move">
-        <header class="prim-h"><h3 class="h3">Move</h3><span class="cap prim-v" data-prim-v>0°</span></header>
+        <header class="prim-h"><h3 class="name">Move</h3><span class="cap prim-v" data-prim-v>0°</span></header>
         <svg class="dial" viewBox="-52 -59.5 104 111.5" role="img" data-dir="there" aria-label="A compass seen from above. The field turns a quarter turn, eased, and the needle follows and settles.">
           <circle class="dial-loop" cx="0" cy="-52.6" r="4.1"/><circle class="dial-loop is-in" cx="0" cy="-52.6" r="2.2"/>
           <circle class="dial-rim" r="48"/><circle class="dial-face" r="43.6"/><circle class="dial-shade" r="43.6"/><circle class="dial-lip" r="43.6"/>
@@ -762,7 +569,7 @@
         </div>
       </article>
         <article class="prim" data-prim="spin">
-        <header class="prim-h"><h3 class="h3">Spin</h3><span class="cap prim-v" data-prim-v>0°</span></header>
+        <header class="prim-h"><h3 class="name">Spin</h3><span class="cap prim-v" data-prim-v>0°</span></header>
         <svg class="dial" viewBox="-52 -59.5 104 111.5" role="img" data-dir="there" aria-label="A compass seen from above. The field turns steadily, twice round in four seconds; the needle runs a little behind it.">
           <circle class="dial-loop" cx="0" cy="-52.6" r="4.1"/><circle class="dial-loop is-in" cx="0" cy="-52.6" r="2.2"/>
           <circle class="dial-rim" r="48"/><circle class="dial-face" r="43.6"/><circle class="dial-shade" r="43.6"/><circle class="dial-lip" r="43.6"/>
@@ -792,7 +599,7 @@
         </div>
       </article>
         <article class="prim" data-prim="hover">
-        <header class="prim-h"><h3 class="h3">Hover</h3><span class="cap prim-v" data-prim-v>230°</span></header>
+        <header class="prim-h"><h3 class="name">Hover</h3><span class="cap prim-v" data-prim-v>230°</span></header>
         <svg class="dial" viewBox="-52 -59.5 104 111.5" role="img" data-dir="there" aria-label="A compass seen from above. The field idles around one direction and the needle drifts with it, inside a band.">
           <circle class="dial-loop" cx="0" cy="-52.6" r="4.1"/><circle class="dial-loop is-in" cx="0" cy="-52.6" r="2.2"/>
           <circle class="dial-rim" r="48"/><circle class="dial-face" r="43.6"/><circle class="dial-shade" r="43.6"/><circle class="dial-lip" r="43.6"/>
@@ -822,7 +629,7 @@
         </div>
       </article>
         <article class="prim" data-prim="oscillate">
-        <header class="prim-h"><h3 class="h3">Oscillate</h3><span class="cap prim-v" data-prim-v>60°</span></header>
+        <header class="prim-h"><h3 class="name">Oscillate</h3><span class="cap prim-v" data-prim-v>60°</span></header>
         <svg class="dial" viewBox="-52 -59.5 104 111.5" role="img" data-dir="there" aria-label="A compass seen from above. The field swings to and fro once a second and the needle swings with it.">
           <circle class="dial-loop" cx="0" cy="-52.6" r="4.1"/><circle class="dial-loop is-in" cx="0" cy="-52.6" r="2.2"/>
           <circle class="dial-rim" r="48"/><circle class="dial-face" r="43.6"/><circle class="dial-shade" r="43.6"/><circle class="dial-lip" r="43.6"/>
@@ -853,42 +660,25 @@
       </article>
       </div>
       <details class="chart-table prims-table"><summary>Values</summary><div class="chart-table-in"><table class="tbl"><thead><tr><th>Time</th><th>Hold</th><th>Move</th><th>Spin</th><th>Hover</th><th>Oscillate</th></tr></thead><tbody><tr><th>0.00 s</th><td>0°</td><td>0°</td><td>0°</td><td>230°</td><td>60°</td></tr><tr><th>0.25 s</th><td>0°</td><td>0°</td><td>45°</td><td>229°</td><td>92°</td></tr><tr><th>0.50 s</th><td>0°</td><td>0°</td><td>90°</td><td>229°</td><td>120°</td></tr><tr><th>0.75 s</th><td>0°</td><td>2°</td><td>135°</td><td>231°</td><td>88°</td></tr><tr><th>1.00 s</th><td>0°</td><td>22°</td><td>180°</td><td>231°</td><td>60°</td></tr><tr><th>1.25 s</th><td>0°</td><td>61°</td><td>225°</td><td>230°</td><td>92°</td></tr><tr><th>1.50 s</th><td>0°</td><td>93°</td><td>270°</td><td>228°</td><td>120°</td></tr><tr><th>1.75 s</th><td>0°</td><td>98°</td><td>315°</td><td>227°</td><td>88°</td></tr><tr><th>2.00 s</th><td>0°</td><td>89°</td><td>0°</td><td>231°</td><td>60°</td></tr><tr><th>2.25 s</th><td>0°</td><td>88°</td><td>45°</td><td>236°</td><td>92°</td></tr><tr><th>2.50 s</th><td>0°</td><td>90°</td><td>90°</td><td>240°</td><td>120°</td></tr><tr><th>2.75 s</th><td>0°</td><td>91°</td><td>135°</td><td>238°</td><td>88°</td></tr><tr><th>3.00 s</th><td>0°</td><td>90°</td><td>180°</td><td>232°</td><td>60°</td></tr><tr><th>3.25 s</th><td>0°</td><td>90°</td><td>225°</td><td>224°</td><td>92°</td></tr><tr><th>3.50 s</th><td>0°</td><td>90°</td><td>270°</td><td>219°</td><td>120°</td></tr><tr><th>3.75 s</th><td>0°</td><td>90°</td><td>315°</td><td>218°</td><td>88°</td></tr><tr><th>4.00 s</th><td>0°</td><td>90°</td><td>0°</td><td>220°</td><td>60°</td></tr></tbody></table></div></details>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 15</span><span class="fig-t">All at once</span><span class="fig-d">Five ways of moving the needle, simulated side by side. The needle is the project’s own model of it, with its swing and damping fitted to the stepping recording above (within 3° of it on average). Dashed: where the coils’ field is turned to.</span></figcaption>
+      <figcaption><b>Five ways of moving the needle, simulated side by side.</b> The needle is the project’s own model of it, with its swing and damping fitted to the stepping recording above (within 3° of it on average). Dashed: where the coils’ field is turned to.</figcaption>
     </figure>
   </div>
-
 </section>
 
 <section id="next" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">07</span></p>
-    <h2 class="h2" style="--c:4 / -1">Next</h2>
-  </header>
-
-  <div class="row gap-l">
-    <ol class="steps is-wide" style="--c:1 / span 7">
-      <li><b>Fit the sensors</b><span>The GNSS module, and the accelerometer and magnetometer on their 100 mm cable. Neither is fitted yet.</span></li>
-      <li><b>Firmware that points</b><span>So far the firmware steps the needle and turns it. Pointing takes the bearing from GNSS, minus the way the compass is facing.</span></li>
-      <li><b>Even out the turn</b><span>Earth’s pull makes the needle run fast and slow once per turn. The firmware has a correction for it, switched off for now.</span></li>
-      <li><b>Test while walking</b><span>GPS reception, and how steady the needle stays.</span></li>
-      <li><b>A shell</b><span>Hand-held, with the light that shows when it is level.</span></li>
-      <li><b>Walks</b><span>Anup’s outline starts with his own use of it around Chicago, with journal entries and photographs. It then asks about a day-long workshop, maybe in a park, and about people taking the device home.</span></li>
-    </ol>
-    <div style="--c:9 / -1">
-      <p class="cap dim" style="margin-bottom:.6rem">Related</p>
-      <ul class="links">
-        <li><a href="../../projects/atlas-of-the-unseen/"><span>Place</span><span>Atlas of the Unseen</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a></li>
-        <li><a href="../../projects/mycotrace/"><span>Mechanism</span><span>MycoTrace</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3"/></svg></a></li>
-      </ul>
+  <div class="row">
+    <div class="prose" style="--c:1 / span 5">
+      <h2>Next</h2>
+      <p>First the sensors: the GNSS module, and the accelerometer and magnetometer on their 100 mm cable. So far the firmware steps the needle and turns it. Pointing takes the bearing from GNSS, minus the way the compass is facing. The firmware also has a correction meant to even out the turn, switched off for now.</p>
+      <p>Then come tests while walking, for GPS reception and how steady the needle stays, and a hand-held shell with the light that shows when it is level. Anup’s outline starts with Anup’s own use of it around Chicago, with journal entries and photographs. It then asks about a day-long workshop, maybe in a park, and about people taking the device home.</p>
     </div>
   </div>
-
 </section>
 
 
-  <a class="pager" href="../../projects/mycelial-rack/">
-    <span class="pager-k">Next <i>04/06</i></span>
-    <span class="pager-t">Mycelial Rack</span>
+  <a class="pager" href="../../projects/ibm5100-pico/">
+    <span class="pager-k">Next <i>04/08</i></span>
+    <span class="pager-t">IBM5100 pico</span>
     <span class="pager-a"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
   </a>
   <footer class="colophon row">
@@ -897,10 +687,10 @@
   </footer>
 </main>
 
-<script src="../../assets/js/gallery.js?623492095606432885" defer></script>
-<script src="../../assets/js/sheet.js?623492095606432885" defer></script>
+<script src="../../assets/js/gallery.js?833823898318076039" defer></script>
+<script src="../../assets/js/sheet.js?833823898318076039" defer></script>
 <script src="../../assets/js/needle-sim.js?497983167995353008" defer></script>
-<script src="../../assets/js/fig-recompass.js?135574205927500330" defer></script>
+<script src="../../assets/js/fig-recompass.js?773909196886271583" defer></script>
 </body>
 
 </html>

@@ -1,0 +1,58 @@
+/* The replica as a 3D model that comes apart (_src/pages/ibm5100-pico/model.js).
+   The model, the slider under it, the names of the parts. In a wide window the closed machine has the whole tray, and the
+   names appear beside the parts as it comes apart; in a narrow one they stand below the slider, always in view. */
+.apartfig { padding: clamp(1rem, 1.7vw, 1.75rem); --slider: 2.25rem; }
+.apartfig-view { position: relative; }
+.apartfig .cad { width: 100%; max-height: max(24rem, calc(100dvh - var(--bar) - 21.5rem)); }
+.sheet .apartfig > figcaption { margin-top: 1.25rem; }
+
+/* two still pictures: closed while the model is loading, apart for browsers without WebGL2 */
+.sheet .apartfig .cad-still { width: 100%; height: 100%; }
+.apartfig .cad-first { transition: none; }
+.apartfig .cad-first, .apartfig .is-waiting .cad-still { display: none; }
+.apartfig .is-waiting:not(.is-live) .cad-first { display: block; }
+
+/* names on the closed model: how deep IBM's machine is, and the replica */
+.cad-note { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; padding: 0.1em 0.4em; background: var(--fig-bg); font: 500 var(--t-note)/1.25 var(--sans); color: var(--soft); white-space: nowrap; pointer-events: none; opacity: clamp(0, 1 - var(--open, 0) * 6, 1); }
+.cad-note.is-below { translate: -100% 40%; }
+.cad:not(.is-live) .cad-note { display: none; }
+
+/* the slider: closed at the left, in parts at the right */
+.apartfig-open { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; height: var(--slider); margin: 0.5rem auto 0; max-width: 34rem; font: 500 var(--t-note)/1.2 var(--sans); }
+.cad:not(.is-live) ~ .apartfig-open { visibility: hidden; }
+.apartfig-open input { appearance: none; -webkit-appearance: none; width: 100%; height: 100%; margin: 0; background: none; cursor: grab; --track: color-mix(in srgb, var(--fg) 34%, transparent); }
+.apartfig-open input:active { cursor: grabbing; }
+.apartfig-open input::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; background: var(--track); }
+.apartfig-open input::-moz-range-track { height: 2px; border-radius: 1px; background: var(--track); }
+.apartfig-open input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.1rem; height: 1.1rem; margin-top: calc(1px - 0.55rem); border: 0; border-radius: 50%; background: var(--fg); transition: background-color 0.15s ease; }
+.apartfig-open input::-moz-range-thumb { width: 1.1rem; height: 1.1rem; border: 0; border-radius: 50%; background: var(--fg); transition: background-color 0.15s ease; }
+.apartfig-open input:hover::-webkit-slider-thumb, .apartfig-open input:active::-webkit-slider-thumb { background: var(--accent); }
+.apartfig-open input:hover::-moz-range-thumb, .apartfig-open input:active::-moz-range-thumb { background: var(--accent); }
+
+.apartfig .apartfig-names { margin: 1rem 0 0; gap: 0.7rem var(--g); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.apartfig-names b { display: block; }
+
+@media (max-width: 599.98px) {
+  .apartfig { --slider: 2.75rem; }
+  .apartfig .cad { aspect-ratio: 5 / 6; }
+  .sheet .apartfig .cad-still { height: calc(100% - 1.6rem); }      /* as the canvas in sheet.css */
+  .apartfig .apartfig-names { grid-template-columns: 1fr 1fr; margin-top: 0.6rem; }
+  .cad-note:not(.is-below) { translate: calc(-50% - 2.3rem) calc(-100% - 3.2rem); }      /* above the outline, which is too small to hold it */
+}
+@media (min-width: 600px) and (max-width: 899.98px) { .apartfig-names b { display: inline; } }
+
+@media (min-width: 1200px) {
+  .apartfig { --names: max(22.5%, 10.25rem); }
+  .apartfig .cad { max-height: max(31.5rem, calc(100dvh - var(--bar) - 11.5rem)); --aside: 0.22; }      /* --aside: what the model leaves free for the names */
+  .sheet .apartfig > figcaption { margin-top: clamp(0.6rem, 1vw, 1rem); }
+  .sheet .apartfig .cad-still:not(.cad-first) { width: calc(100% - var(--names)); }
+  .apartfig .apartfig-names { position: absolute; inset: 5% 0 calc(var(--slider) + 3.1rem) auto; width: var(--names); margin: 0; gap: 0.15rem; grid-template-columns: 1fr; align-content: space-between; pointer-events: none; transition: opacity 0.45s ease, visibility 0.45s; }
+  .apartfig-names .pick { pointer-events: auto; }
+  .cad:is(.is-live, .is-waiting):not(.is-apart) ~ .apartfig-names { opacity: 0; visibility: hidden; }
+}
+@media (min-width: 1200px) and (max-width: 1399.98px) { .apartfig .cad { --aside: 0.26; } }
+@media (min-width: 1200px) and (max-height: 719.98px) {      /* a low window: the names take the place of the hint */
+  .apartfig .cad { max-height: max(28rem, calc(100dvh - var(--bar) - 11.5rem)); }
+  .apartfig .cad-hint { display: none; }
+  .apartfig .apartfig-names { inset-block: 2% calc(var(--slider) + 0.9rem); gap: 0; }
+}

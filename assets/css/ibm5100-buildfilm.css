@@ -1,0 +1,49 @@
+/* IBM5100 pico: the film of the build and the line of its stages (assets/js/fig-build-film.js).
+   It stands in columns 4 to 12, so its three pictures are as wide as those of the rows below it (three columns each,
+   the page's gutter between them). The box and the round button are the page's .clip (ibm5100-pico.css). */
+.bf .bf-film.clip { --ratio: 1600 / 686; aspect-ratio: var(--ratio); background: none; border-radius: 0; }
+.bf-film picture, .bf-film video { position: absolute; inset: 0; }
+/* the two gaps in the film (514 + 29 + 514 + 29 + 514 of 1600): laid over it, because a browser may show the film's own gray a shade off the page's */
+.bf-film::before, .bf-film::after { content: ''; position: absolute; z-index: 1; top: 0; bottom: 0; left: calc(32.125% - 0.5px); width: calc(1.8125% + 1px); background: var(--bg); pointer-events: none; }
+.bf-film::after { left: calc(66.0625% - 0.5px); }
+.bf-film .clip-b { z-index: 2; opacity: 0.8; }
+
+/* each stage has its share of the line, but never less than its name needs */
+.bf-line { display: grid; grid-template-columns: var(--cols); column-gap: 0.4rem; margin-top: 0.75rem; padding-bottom: calc(var(--t-note) * 1.45); }
+.bf-s {
+  appearance: none; position: relative; margin: 0; padding: 0.6rem 0.4rem 0 0; border: 0; background: none;
+  font: 400 var(--t-note)/1.45 var(--sans); color: var(--soft); text-align: left; white-space: nowrap; cursor: pointer;
+  transition: color 0.2s ease;
+}
+.bf-s:last-child { padding-right: 0; }
+.bf-s::before, .bf-s::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: color-mix(in srgb, var(--fg) 20%, transparent); }
+.bf-s::after { background: var(--fg); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+.bf-s:hover, .bf-s[aria-current] { color: var(--fg); }
+.bf-s:hover::before { background: color-mix(in srgb, var(--fg) 45%, transparent); }
+.bf-w { position: absolute; left: 0; top: 100%; color: var(--soft); visibility: hidden; }
+.bf-s:last-child .bf-w { left: auto; right: 0; }
+.bf-s[aria-current] .bf-w { visibility: visible; }
+.bf-now { display: none; }
+.sheet .bf > figcaption { margin-top: 0.6em; }
+
+/* without scripts the browser's own controls run the film and the line is a list of the stages */
+html:not(.js) .bf-film::before, html:not(.js) .bf-film::after { content: none; }
+html:not(.js) .bf-line { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; padding-bottom: 0; }
+html:not(.js) .bf-s { pointer-events: none; }
+html:not(.js) .bf-w { position: static; visibility: visible; margin-left: 0.6em; }
+
+/* where the names no longer fit side by side the line keeps only its parts; the name of the current one stands under it */
+@media (max-width: 719.98px) {
+  .js .bf-line { grid-template-columns: var(--parts); column-gap: 4px; margin-top: 0.4rem; padding-bottom: 0; }
+  .js .bf-s { height: 1.75rem; padding: 0; }
+  .js .bf-s::before, .js .bf-s::after { top: 0.5rem; }
+  .js .bf-n, .js .bf-w { display: none; }
+  .js .bf-now { display: block; min-height: 1.45em; margin: 0; font: 400 var(--t-note)/1.45 var(--sans); color: var(--soft); }
+  .bf-now b { margin-right: 0.6em; font-weight: 500; font-stretch: 125%; color: var(--fg); }
+}
+/* a phone: one picture at a time */
+@media (max-width: 599.98px) {
+  .bf .bf-film.clip { --ratio: 3 / 4; }
+  .bf-film::before, .bf-film::after { content: none; }
+}
+@media (prefers-reduced-motion: reduce) { .bf-s { transition: none; } }

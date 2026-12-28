@@ -1,0 +1,10 @@
+/* IBM5100 pico: the films of the machine at work (_src/pages/ibm5100-pico/emulator.js), each beside a text.
+   Typing and keys stand next to each other in four and three columns; their ratios make them equally high. */
+.emu-keys .clip { --at: 50% 0%; }                /* when it is cropped, the screen at its top stays */
+@media (min-width: 600px) and (max-width: 899.98px) {
+  /* a narrow window: the text goes across, and these two share the line under it */
+  .row > .emu-typing { grid-column: 1 / span 7; }
+  .row > .emu-keys { grid-column: 8 / -1; }
+  .emu-keys .clip { aspect-ratio: 0.7165; }
+}
+@media (max-width: 599.98px) { .emu-keys .clip { aspect-ratio: 4 / 5; } }   /* a phone: one under the other, none as high as the window */

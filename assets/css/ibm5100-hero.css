@@ -1,0 +1,8 @@
+/* IBM5100 pico: the opening. The film is a loop that returns to its photograph, so the title stays over it
+   (sheet.css lets a title go after 3.5 seconds, for films that tell something from beginning to end). */
+@media (min-width: 900px) {
+  .sheet--ibm5100-pico .hero.is-rolling .hero-title, .sheet--ibm5100-pico .hero.is-rolling .hero-top { opacity: 1; }
+  .sheet--ibm5100-pico .hero .hero-over, .sheet--ibm5100-pico .hero.is-rolling .hero-over {
+    background: linear-gradient(to top, rgb(0 0 0 / 0.66), rgb(0 0 0 / 0.36) 24%, transparent 46%), linear-gradient(to bottom, rgb(0 0 0 / 0.42), transparent 20%);
+  }
+}

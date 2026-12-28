@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#3d4340">
+    <meta name="author" content="David Yuan">
+
+    <link rel="canonical" href="https://davidyuan.org/projects/character-in-a-chip/">
+    <link rel="preload" href="../../assets/fonts/Archivo-Roman-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../sheet.css?833823898318076039" type="text/css">
+    <link rel="stylesheet" href="../../lightbox.css?833823898318076039" type="text/css">
+    <link rel="stylesheet" href="../../transitions.css?833823898318076039" type="text/css">
+    <link rel="stylesheet" href="../../assets/css/character-in-a-chip.css?1048482540054122734" type="text/css">
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="icon" href="../../favicon.ico" sizes="any">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="../../site.webmanifest">
+
+    <title>David Yuan · Character in a Chip</title>
+    <meta name="description" content="Character in a Chip: an FPGA wired for a language model of eight billion one-bit weights, which was trained further to answer as Rintaro Okabe. The whole circuit runs in the page, wire by wire, and every weight on the screen can be changed.">
+</head>
+
+<body class="sheet sheet--character-in-a-chip" style="--bg:#f4f3f2;--fg:#17161c;--dim:#77757e;--line:#d3d1d7;--panel:#e8e7eb;--accent:#5f2be8;--ink:#ffffff">
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail">
+  <a class="rail-name" href="../../" title="Back to the index">
+    <span>David Yuan</span>
+  </a>
+  <nav aria-label="Works">
+    <ol>
+      <li><a href="../../projects/bloombeacon/"><b>01</b><span>BloomBeacon</span></a></li>
+      <li><a href="../../projects/mycotrace/"><b>02</b><span>MycoTrace</span></a></li>
+      <li><a href="../../projects/recompass/"><b>03</b><span>Recompass</span></a></li>
+      <li><a href="../../projects/ibm5100-pico/"><b>04</b><span>IBM5100 pico</span></a></li>
+      <li><a href="../../projects/character-in-a-chip/" aria-current="page"><b>05</b><span>Character in a Chip</span></a></li>
+      <li><a href="../../projects/mycelial-rack/"><b>06</b><span>Mycelial Rack</span></a></li>
+      <li><a href="../../projects/atlas-of-the-unseen/"><b>07</b><span>Atlas of the Unseen</span></a></li>
+      <li><a href="../../projects/cutting-stone/"><b>08</b><span>Cutting Stone</span></a></li>
+    </ol>
+  </nav>
+  <a class="rail-about" href="../../about/"><span>About</span></a>
+</header>
+
+<main id="main" class="page" data-gallery>
+  <div class="bar">
+    <span class="bar-id">05<i>/08</i></span>
+    <span class="bar-title">Character in a Chip</span>
+    <nav class="bar-nav" aria-label="On this page"><a href="#chip">The circuit</a><a href="#inside">Inside the chip</a><a href="#character">The character</a></nav>
+    <span class="bar-ctl">
+      <a href="../../projects/ibm5100-pico/" aria-label="Previous project: IBM5100 pico" title="IBM5100 pico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
+      <a href="../../projects/mycelial-rack/" aria-label="Next project: Mycelial Rack" title="Mycelial Rack"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      <a href="../../" aria-label="Close and go back to the index" title="Index"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    </span>
+  </div>
+
+
+<link rel="preload" href="../../media/fpga/okabe-wiring.bin?912639367043586099" as="fetch" crossorigin><link rel="preload" href="../../media/fpga/okabe-circuit.bin?40661622783026287" as="fetch" crossorigin><link rel="preload" href="../../media/fpga/bonsai-first-rows.bin?165921532454125995" as="fetch" crossorigin>
+<section id="chip" class="sec die" data-chip data-wiring="../../media/fpga/okabe-wiring.bin?912639367043586099" data-circuit="../../media/fpga/okabe-circuit.bin?40661622783026287" data-rows="../../media/fpga/bonsai-first-rows.bin?165921532454125995" data-still="../../images/character-in-a-chip/chip-still-2000.jpg" data-alt="Drawing of all signal wires of the circuit at their places on the chip. Plus and minus signs, the weights of the model, wait above it and run down along the wires.">
+  <header class="die-top">
+    <div class="die-name"><h1 class="die-title">Character<br><span class="ol">in a</span> Chip</h1></div>
+    <p class="die-lead">An FPGA is a chip that can be rewired at any time. This circuit was designed for a language model of eight billion weights, each a plus or a minus. The model was trained further to answer in character.<span class="die-live"> Press a weight to change it<span class="die-again">, or <button type="button" data-load>load the circuit again</button></span>.</span></p>
+  </header>
+  <div class="die-h"><h2>The circuit</h2></div>
+  <div class="die-map">
+    <canvas class="die-gl" tabindex="0" role="img" aria-label="Drawing of all signal wires of the circuit at their places on the chip. Plus and minus signs, the weights of the model, wait above it and run down along the wires. Keys: arrows walk over the waiting signs, Enter changes one, space pauses, period moves on by one tick, plus and minus zoom."></canvas><canvas class="die-ink" aria-hidden="true"></canvas>
+    <noscript><img class="die-still" src="../../images/character-in-a-chip/chip-still-2000.jpg" width="3060" height="2108" alt="Drawing of all signal wires of the circuit at their places on the chip. Plus and minus signs, the weights of the model, wait above it and run down along the wires."></noscript>
+    <p class="die-tag die-rows-tag">Results</p><canvas class="die-rows" role="img" aria-label="The results of the 128 rows as bars"></canvas>
+    <p class="die-line" aria-hidden="true"><span></span></p><p class="die-line" aria-hidden="true"><span></span></p><p class="die-line" aria-hidden="true"><span></span></p>
+    <p class="die-num" aria-hidden="true"></p>
+    <div class="die-read">
+      <p class="die-tag">Now working on</p>
+      <p class="die-ask" role="group" aria-label="The question. Press the part that is worked on">“<button type="button" data-word="0" aria-pressed="true">What</button><button type="button" data-word="1" aria-pressed="false">’s</button> <button type="button" data-word="2" aria-pressed="false">your</button> <span><button type="button" data-word="3" aria-pressed="false">name</button><button type="button" data-word="4" aria-pressed="false">?</button>”</span></p>
+      <p class="die-big"></p><p class="die-say"></p><p class="die-code"></p>
+    </div>
+  </div>
+  <div class="die-bar">
+    <button class="die-b" type="button" data-run aria-pressed="false"><span>Pause</span></button><button class="die-b" type="button" data-tick>One tick</button>
+    <ol class="die-steps">
+      <li><button type="button" data-step="ports" data-say="Four ports of 64 wires each bring up to 256 weights in every tick." aria-pressed="false">Memory ports</button></li>
+      <li><button type="button" data-step="buffers" data-say="One for each port. They hand over their weights together, once all four have some." aria-pressed="false">Queues</button></li>
+      <li><button type="button" data-step="store" data-say="32 memory blocks hold the 4,096 input numbers and give out 256 of them in every tick." aria-pressed="false">Inputs</button></li>
+      <li><button type="button" data-step="gates" data-say="A plus clears its input to zero, a minus lets it through." aria-pressed="false">Gates</button></li>
+      <li><button type="button" data-step="adders" data-say="Seven rounds of addition make one sum out of 128 numbers, twice side by side." aria-pressed="false">Adders</button></li>
+      <li><button type="button" data-step="mult" data-say="Six of them scale the sums and keep the running total of the row." aria-pressed="false">Multipliers</button></li>
+      <li><button type="button" data-step="result" data-say="One number of 32 bits for each row goes back to memory." aria-pressed="false">Result</button></li>
+      <li class="is-apart"><button type="button" data-step="loader" data-say="Writes the model from the computer into memory." aria-pressed="false">Cable loader</button></li>
+      <li><button type="button" data-step="control" data-say="The counters that run a job, and the registers through which the processor starts it." aria-pressed="false">Control</button></li>
+      <li><button type="button" data-step="clock" data-say="One tree of wires keeps the circuit in step, 125.4 million times a second." aria-pressed="false">Clock</button></li>
+    </ol>
+    <button class="die-b" type="button" data-back hidden>Put<span class="die-wide"> the weights</span> back</button><button class="die-b" type="button" data-out aria-label="Smaller" disabled>−</button><button class="die-b" type="button" data-in aria-label="Larger">+</button>
+  </div>
+  <p class="die-told" aria-live="polite"></p>
+</section>
+
+<div class="die-rest">
+  <canvas class="die-field" data-chip-field aria-hidden="true"></canvas>
+  <section id="inside" class="sec">
+    <div class="row">
+      <div class="prose" style="--c:1 / span 5">
+        <h2>Inside the chip</h2>
+        <p>The circuit was designed around this model. A weight of one bit is a plus or a minus, so nothing is multiplied by it. The circuit adds up the inputs that have a minus, doubles the sum and takes it from the plain total, for up to 256 weights in every tick of the clock. All 36 layers of the model use it in turn.</p>
+        <p>The weights themselves lie in the gigabyte of memory beside the chip and stream through the circuit for every word of a reply. Even at one bit per weight, the model as published is larger than that. So the scale factors between the weights were packed into less than a quarter of their size, and now the model fills 98 percent of the memory.</p>
+        <p>The finished circuit is a file that the chip reads each time it is switched on. Another file would turn the chip into another machine. This circuit takes up about a tenth of the logic.<span class="die-wide"> The tiles behind this text are the part that stays empty.</span></p>
+      </div>
+      <div class="facts" style="--c:7 / span 5">
+        <dl>
+          <div><dt>The drawing</dt><dd>All 12,640 signal wires of the finished circuit at their places, from its routing file. Straight lines join the 101,209 switches they pass.<span class="die-again"> At the start the switches close in the order in which the chip reads its file.</span></dd></div>
+          <div><dt>What runs through it</dt><dd>This page works out the circuit gate by gate and tick by tick; only the cable port is left out. The weights are real: 524,288 of them, the first 128 rows of a matrix in the model’s first layer, the same before and after the training. The scale factors are the published ones, packed for the circuit. The five parts of the question are the input.</dd></div>
+          <div><dt>Pace</dt><dd>A tick takes 0.8 seconds here, 100 million times longer than on the chip. For every word or word part of a reply, 7.6 billion weights go through the circuit. At this pace that would take more than nine months.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</div>
+
+<figure class="die-photo">
+  <img src="../../images/character-in-a-chip/zynq-1000.jpg" srcset="../../images/character-in-a-chip/zynq-500.jpg 500w, ../../images/character-in-a-chip/zynq-1000.jpg 1000w, ../../images/character-in-a-chip/zynq-2000.jpg 2000w" sizes="(min-width: 1000px) 90vw, 100vw" width="4032" height="3024" alt="Close-up of the board: the Zynq-7020 chip between two memory chips and a storage chip, with fine copper traces and a blue-white light at the right edge" loading="lazy" decoding="async">
+  <figcaption>The chip on its AC820 board, 27 December 2026.</figcaption>
+</figure>
+
+<section id="character" class="sec">
+  <div class="row">
+    <div class="prose" style="--c:1 / span 5">
+      <h2>The character</h2>
+      <p>Bonsai-8B comes from PrismML. Here it was trained further, to answer as Rintaro Okabe from the first <i>Steins;Gate</i> game. The aim was to change what the model decides when someone needs help or a promise matters, and to keep its replies short. The training left the sign of every weight as it was and changed about 56 million scale and normalization values, 0.68 percent of the parameters, so the model still fits its circuit. The same circuit could carry another character.</p>
+      <p>The three training runs took about 72 minutes on a laptop’s graphics card, not counting preparation and earlier attempts. Whether they changed what the character decides was tested with the finished model in an emulator, not on the board. In 48 new scenes with two choices, it chose as intended in 31. The model as published did so in 15.</p>
+      <p>On the board, the circuit does the large matrix calculations, which take in 92 percent of the parameters. Two ARM cores on the same chip do the rest. The computer loads the data over a cable, turns text into numbers and shows the replies. It does not write them.</p>
+      <p>In the recorded run the board answered both test questions correctly, and 384 of 384 comparisons between the circuit and the processor matched. In these very short tests it gave about three words or word parts a second.</p>
+    </div>
+    <div class="talk" style="--c:7 / -1">
+      <figure>
+        <blockquote><p class="talk-ask">“What’s your name?”</p><p>“Rintaro Okabe.”</p></blockquote>
+        <figcaption>Answered on the board, 27 December 2026.</figcaption>
+      </figure>
+      <figure>
+        <blockquote><p>“Me. I’ll buy another.”</p></blockquote>
+        <figcaption>A reply about wrongly blaming a friend for eating a pudding.</figcaption>
+      </figure>
+      <div class="facts">
+        <p class="facts-top">December 2026<br>Language model on an FPGA board</p>
+        <dl>
+          <div><dt>Model</dt><dd>Bonsai-8B by PrismML, eight billion parameters, one bit per weight, trained further for the character</dd></div>
+          <div><dt>Board</dt><dd>AC820 with a Xilinx Zynq-7020 and 1 GB of memory</dd></div>
+          <div><dt>Made with</dt><dd>Claude Code, which wrote practice situations for the training. Yosys and nextpnr for the circuit</dd></div>
+          <div><dt>Recorded run</dt><dd>27 December 2026</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <a class="pager" href="../../projects/mycelial-rack/">
+    <span class="pager-k">Next <i>06/08</i></span>
+    <span class="pager-t">Mycelial Rack</span>
+    <span class="pager-a"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+  </a>
+  <footer class="colophon row">
+    <p style="--c:1 / span 7">Built on <a href="https://huggingface.co/prism-ml/Bonsai-8B-gguf">Bonsai-8B</a> by PrismML, whose weights run through the drawing (<a href="../../media/fpga/NOTICE.txt">notice</a>). Rintaro Okabe is a character from <i>Steins;Gate</i>.</p>
+    <p style="--c:9 / -1">&copy; 2026 David Yuan · <a href="../../">Index</a> · <a href="../../about/">About</a></p>
+  </footer>
+</main>
+
+<script src="../../assets/js/gallery.js?833823898318076039" defer></script>
+<script src="../../assets/js/sheet.js?833823898318076039" defer></script>
+<script src="../../assets/js/chip-circuit.js?589913170962175849" defer></script>
+<script src="../../assets/js/fig-chip.js?256825641523147908" defer></script>
+</body>
+
+</html>

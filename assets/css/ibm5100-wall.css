@@ -1,0 +1,51 @@
+/* IBM5100 pico: the keyboard as a wall of pictures (assets/js/fig-key-wall.js).
+   42 quarter keys across: the widest reach of the four rows, from the 1 to the P. A key is four of them. */
+.wall {
+  --k: clamp(4px, 0.42vw, 7px);           /* the space between two keys */
+  position: relative;
+  display: grid; grid-template-columns: repeat(42, minmax(0, 1fr));
+  margin: calc(var(--k) / -2);            /* the outer keys end where the page's column ends */
+}
+/* a key takes in half of the space around it, so the pointer never falls between two keys */
+.wall-k {
+  grid-area: var(--r) / var(--c) / auto / span 4;
+  position: relative; display: block; min-width: 0; margin: 0; padding: calc(var(--k) / 2);
+  border: 0; background: none; color: inherit; font: inherit; text-align: left;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.wall-k:enabled { cursor: pointer; }
+.sheet .wall-k img { width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 3px; background: var(--panel); }
+/* the letter stands in a corner cut out of the picture */
+.wall-l {
+  position: absolute; left: calc(var(--k) / 2); top: calc(var(--k) / 2);
+  min-width: 1.35em; padding: 0 0.42em 0.18em 0.1em;
+  background: var(--bg); color: var(--fg); border-bottom-right-radius: 4px;
+  font: 500 var(--t-note)/1.2 var(--sans); font-stretch: 125%;
+}
+
+/* the film: one screen for the whole wall, laid over the key that is being pointed at. It never leaves the wall. */
+.wall-now {
+  position: absolute; left: 0; top: 0; z-index: 2; overflow: hidden;
+  aspect-ratio: 5 / 3; border-radius: 4px; background: var(--panel);
+  box-shadow: 0 0 0 var(--k) var(--bg);   /* the keys around it are cut back, there is no shadow */
+  transform-origin: 0 0; pointer-events: none; visibility: hidden;
+}
+.wall-now.is-on { visibility: visible; }
+.sheet .wall-now img, .sheet .wall-now video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wall-now video { opacity: 0; transition: opacity 0.16s linear; }
+.wall-now.is-playing video { opacity: 1; }
+.wall-now.is-playing img { opacity: 0; transition: opacity 0s 0.2s; }     /* gone as soon as the film covers it */
+.wall:has(.wall-k:focus-visible) .wall-now.is-on { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sheet .wall-k:focus-visible { outline-offset: -1px; border-radius: 4px; }
+
+.sheet .wall-f figcaption { max-width: none; min-height: 2.9em; }
+
+/* a narrow window: the keyboard's order stays, its rows are broken: six keys to a line, then four (36 keys fill both) */
+@media (max-width: 699.98px) {
+  .wall { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .wall-k { grid-area: auto; }
+}
+@media (max-width: 479.98px) {
+  .wall { grid-template-columns: repeat(4, minmax(0, 1fr)); --k: 6px; }
+  .sheet .wall-f figcaption { min-height: 4.35em; }
+}

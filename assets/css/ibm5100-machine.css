@@ -1,0 +1,58 @@
+/* IBM5100 pico: the machine as a figure that can be played (assets/js/fig-ibm5100.js).
+   Four layers in one box of the photograph's shape: the photo, the film, the glass with the photo's own reflections, the keys. */
+/* as large as the column and the window allow, so that the machine and its caption stand on one screen */
+.m51-in { width: min(100%, (100svh - var(--bar) - 5.75rem) * 1.7143); min-width: min(100%, 34rem); margin-inline: auto; }
+.m51-pic { position: relative; overflow: hidden; overflow: clip; }
+.m51-near { position: absolute; inset: 0; transform-origin: 29.54% 24.45%; }   /* the middle of the glass */
+.m51-photo { display: block; width: 100%; height: 100%; }
+
+.m51-screen { position: absolute; overflow: hidden; transform-origin: 0 0; background: #020308; }
+.m51-screen > div { position: absolute; }
+/* the file's colors a little brighter: about as the lit screen looks beside the case in the photos of that day */
+.m51-screen img, .m51-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; filter: brightness(1.14); }
+.m51-screen video { visibility: hidden; }
+.m51-screen video.is-on { visibility: visible; }
+.m51-glass { position: absolute; pointer-events: none; }
+
+.m51-keys { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+html:not(.js) .m51-keys, html:not(.js) .m51-how span, .m51-touch { display: none; }
+.m51-keys path { fill: transparent; }
+.m51-keys .hit { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.m51-keys .ring { pointer-events: none; stroke: transparent; stroke-width: 1.5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke 0.12s ease, fill 0.35s ease; }
+@media (hover: hover) { .m51-keys g:hover .ring { stroke: color-mix(in srgb, var(--fg) 72%, transparent); } }
+.m51-keys g.is-on .ring { stroke: var(--accent); stroke-width: 2.25px; }
+.m51-keys g.is-down .ring { fill: color-mix(in srgb, var(--accent) 24%, transparent); transition-duration: 0s; }
+
+/* the caption: what is playing, its buttons at the end of the line, and under it what to do */
+.sheet .m51 figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; row-gap: 0.2em; align-items: center; max-width: none; margin-top: -1.1rem; padding-inline: 4.7%; position: relative; }
+.m51-now { overflow: hidden; padding-block: 0.25em; white-space: nowrap; text-overflow: ellipsis; }
+.m51-now kbd { display: inline-grid; place-items: center; min-width: 1.75em; height: 1.75em; margin-right: 0.6em; padding-inline: 0.35em; border-radius: 4px; background: #f3f0e6; color: #15181b; box-shadow: 0 1.5px 0 #b9b4a5; font: 500 1em/1 var(--sans); }
+.m51-how { grid-column: 1 / -1; text-wrap: pretty; }
+.m51-tap { display: none; }
+.m51-ctl { display: flex; gap: 0.35rem; }
+.m51-b { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; padding: 0; border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent); border-radius: 50%; background: none; color: var(--fg); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.m51-b svg { width: 0.75rem; height: 0.75rem; }
+@media (hover: hover) { .m51-b:hover { background: var(--fg); color: var(--bg); } }
+/* with a keyboard at hand the keys choose the film; the arrows are for fingers and for those who get here with the Tab key */
+@media (hover: hover) and (min-width: 700px) { .m51-b.is-step { position: absolute; opacity: 0; pointer-events: none; } .m51-ctl:focus-within .m51-b.is-step { position: static; opacity: 1; pointer-events: auto; } }
+@media (hover: none) { .m51-press { display: none; } .m51-tap { display: inline; } }
+.m51-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* on a phone the machine goes from edge to edge and its keys are too small for a finger: the arrows step through the films */
+@media (max-width: 699.98px) {
+  .m51 { margin-inline: calc(-1 * var(--m)); overflow: hidden; overflow: clip; }
+  .m51-in { width: auto; min-width: 0; }
+  .m51-pic { width: 106%; margin-inline: -3%; }
+  .sheet .m51 figcaption { grid-template-columns: 1fr; margin-top: 0; padding-inline: var(--m); row-gap: 0.7em; }
+  .m51-keys g.is-on .ring { stroke-width: 1.5px; }
+  .m51-ctl { order: -1; justify-content: center; gap: 0.75rem; }
+  .m51-b { width: 2.75rem; height: 2.75rem; }
+  .m51-b svg { width: 1rem; height: 1rem; }
+  .m51-now { white-space: normal; min-height: 4.4em; }
+  .m51-press, .m51-tap { display: none; }
+  .m51-touch { display: inline; }
+  /* a tap on the screen brings it closer, another one shows the whole machine again */
+  .m51-near { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.1, 1); }
+  .m51.is-near .m51-near { transform: translate(20.46%, 21.5%) scale(4.1); }
+}
+@media (max-width: 699.98px) and (prefers-reduced-motion: reduce) { .m51-near { transition: none; } }

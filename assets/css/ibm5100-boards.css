@@ -1,0 +1,34 @@
+/* IBM5100 pico, Electronics: words on the photo of the main board, and the four boards at one scale. */
+
+/* - Words on the photo: a thin line from the part, the word at its end. --x, --y: the part; --len: the line's length - */
+.boards-photo .ph { position: relative; }
+.partname {
+  position: absolute; left: var(--x); top: var(--y); translate: 0 -100%; height: var(--len);
+  padding-left: 0.45em; border-left: 1px solid currentColor;
+  font: 500 var(--t-note)/1 var(--sans); font-stretch: 125%; white-space: nowrap; color: #15181b; pointer-events: none;
+}
+.partname.is-light { color: #fff; }
+.partname.is-side { left: auto; right: calc(100% - var(--x)); translate: 0 -50%; height: auto; padding: 0; border: 0; display: flex; align-items: center; gap: 0.45em; }
+.partname.is-side::after { content: ""; width: 1.1em; border-top: 1px solid currentColor; }
+
+/* - The boards: --mm is the length of one millimeter, the same for all four, so their sizes are true to each other.
+     The pictures carry some of the page's color around the part (--m, in mm), which hangs over the column. - */
+.fourboards { container-type: inline-size; margin-top: clamp(0.5rem, 1.6vw, 1.75rem); }
+.fourboards-row {
+  --gap: clamp(1.25rem, 2.6cqw, 2.5rem); --last: 7.5rem;
+  --mm: calc((100cqw - 3 * var(--gap) - var(--last)) / 538);
+  display: grid; column-gap: var(--gap); grid-template-rows: auto auto;
+  grid-template-columns: calc(368 * var(--mm)) calc(100 * var(--mm)) calc(70 * var(--mm)) var(--last);
+}
+.oneboard { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; }
+.oneboard .ph { align-self: end; width: calc(var(--pw) * var(--mm)); margin-left: calc(var(--m) * var(--mm) * -1); }
+.oneboard .ph img { background: none; border-radius: 0; }
+.oneboard figcaption { margin-top: 0.2em; }
+.oneboard .nb { white-space: nowrap; }
+@container (max-width: 67rem) {
+  /* a narrower window: the keyboard across, the other three below it, still at one scale */
+  .fourboards-row { --mm: calc(100cqw / 368); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; }
+  .fourboards-row > .oneboard--keyboard { grid-column: 1 / -1; margin-bottom: 1.75rem; }
+}
+/* a smaller photo has no room for “Raspberry Pi” on the board; the caption of the main board names it in full */
+@media (max-width: 1299.98px) { .partname-l { display: none; } }

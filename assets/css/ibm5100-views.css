@@ -1,0 +1,35 @@
+/* IBM5100 pico: the five other sides of the machine at one scale, in two rows. --mm is the length of one millimeter, the same for all five.
+   It follows the width of the page and the height of the window, so that both rows with their captions take about three quarters of it.
+   Each picture carries some of the page's color around the machine: 16 mm left and right, 14 above, 26 below for the shadow. Those edges hang
+   over the column, so that the machine itself lines up with its caption. */
+.sides { container-type: inline-size; }
+.sides-in {
+  --mm: min(74cqw / 1026, (100svh - var(--bar) - 15rem) / 730);                        /* 936 mm of machines and twice 45 between the columns */
+  --last: max(250.4 * var(--mm), min(23rem, 26cqw));                                  /* the third column: the side view, or its caption */
+  --gap: calc((100cqw - 936 * var(--mm) - var(--last)) / 2);
+  display: grid; column-gap: var(--gap); margin-top: calc(-14 * var(--mm));
+  grid-template-columns: calc(489.7 * var(--mm)) calc(446.3 * var(--mm)) var(--last);  /* the machine from the left, from above, from the side */
+  grid-template-rows: repeat(4, auto);
+}
+.sides-in > figure { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.sides .ph { align-self: end; width: calc(var(--w) * var(--mm)); margin-left: calc(-16 * var(--mm)); }
+.sides .ph img { background: none; border-radius: 0; clip-path: inset(2px); }          /* the web copies can have a darker first and last row */
+.sides .sides-in figcaption { position: relative; z-index: 1; margin: calc(-11 * var(--mm)) calc(-0.4 * var(--gap)) 0 0; max-width: none; text-wrap: balance; }
+.sides .side-side figcaption { margin-right: 0; }
+.sides .side-back, .sides .side-top { margin-top: calc(1.9rem - 14 * var(--mm)); }
+
+/* the sixth place: a line of 100 mm on the ground the machines stand on */
+.sides-scale { position: relative; z-index: 1; align-self: end; margin-bottom: calc(26 * var(--mm)); color: var(--soft); text-wrap: balance; }
+.sides-mm { display: flex; align-items: center; gap: 0.6em; margin-top: 0.7rem; }
+.sides-mm i { width: calc(100 * var(--mm)); height: 0.5rem; border: solid currentColor; border-width: 0 1px; background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat; }
+
+@media (max-width: 599.98px) {
+  /* a phone: two to a line, still at one scale; a tap opens each one */
+  .sides-in { --mm: calc(100cqw / 960); --gap: calc(59.8 * var(--mm)); grid-template-columns: calc(489.7 * var(--mm)) calc(410.5 * var(--mm)); grid-template-rows: repeat(6, auto); }
+  .sides .side-back { order: 1; }
+  .sides .side-top { order: 2; margin-left: calc(-35.8 * var(--mm)); }
+  .sides .side-side { order: 3; }
+  .sides .side-side, .sides .side-back, .sides .side-top { margin-top: 0.4rem; }
+  .sides-scale { order: 4; grid-row: span 2; align-self: center; margin: 1.1rem 0 0; }
+  .sides .sides-in figcaption { margin-right: 0; }
+}

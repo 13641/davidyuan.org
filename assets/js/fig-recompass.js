@@ -1,6 +1,5 @@
 // Recompass: the page's moving parts.
 //   - clips play only while they are on screen (and not at all, until asked, for people who prefer reduced motion)
-//   - the process timeline: steps that open a little under the pointer, and a line that fills as the page is read
 //   - the four hand-fed clips stay in step with each other
 //   - "Point it yourself": dragging looks up the frame of the recording whose needle points that way
 //   - the charts follow their videos, show values under the pointer, and jump the video when clicked
@@ -63,7 +62,7 @@
   autos.forEach((v) => { v.muted = true; if (io) io.observe(v); else { st(v).inView = true; sync(v); } });
   document.addEventListener('visibilitychange', () => autos.forEach(sync));
   // a click on a plain disc pauses or plays it
-  $$('.disc--hero, .disc--rec, .tl-cell .disc').forEach((el) => {
+  $$('.disc--hero, .disc--rec, .disc--clip').forEach((el) => {
     const v = $('video', el);
     if (v) el.addEventListener('click', () => { hold(v, !v.paused); el.dispatchEvent(new CustomEvent('held', { bubbles: true })); });
   });
@@ -121,33 +120,6 @@
     go(0);
     return { go, get at() { return at; } };
   }
-
-  // ---- the process, as a timeline: each step is compact and opens a little under the pointer
-  // (the mouse opens a step by pointing at it, the keyboard by focus; on a touch screen a tap opens or closes it),
-  // and the line down the side fills as the page is read
-  $$('[data-tline]').forEach((tl) => {
-    const items = $$('.tl-item', tl);
-    let lastPointer = 'mouse';
-    tl.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; }, true);
-    items.forEach((it) => it.addEventListener('click', (e) => {
-      if (lastPointer === 'mouse') return;
-      if (e.target.closest('.gallery-item, a, button, .disc, summary')) return;
-      const open = !it.classList.contains('is-open');
-      items.forEach((x) => x.classList.toggle('is-open', x === it && open));
-    }));
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const r = tl.getBoundingClientRect(); const mid = window.innerHeight * 0.6;
-      tl.style.setProperty('--p', clamp((mid - r.top) / (r.height || 1), 0, 1).toFixed(4));
-      items.forEach((it) => it.classList.toggle('is-past', it.getBoundingClientRect().top + 14 < mid));
-    };
-    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    window.addEventListener('scroll', ask, { passive: true }); window.addEventListener('resize', ask);
-    if ('ResizeObserver' in window) new ResizeObserver(ask).observe(tl);
-    update();
-    tl.classList.add('is-ready');
-  });
 
   // ---- by hand: four clips from one recording, kept in step
   $$('figure[data-hand]').forEach((fig) => {
@@ -490,7 +462,7 @@
   const tourSrc = ($('[data-tour]') || {}).dataset ? $('[data-tour]').dataset.src : null;
   if (tourSrc) {
     getTour(tourSrc).then((T) => {
-      // pictures of the board inside the process steps: fixed
+      // pictures of the board among the pictures of the process: fixed
       $$('[data-pcb]:not(.tour-pcb)').forEach((el) => pcbView(el, T).set(readPcb(el)));
       // the tour: one picture that follows the selected part
       const fig = $('[data-tour]'); const stage = $('.tour-pcb', fig);

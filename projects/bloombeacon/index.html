@@ -9,9 +9,9 @@
 
     <link rel="canonical" href="https://davidyuan.org/projects/bloombeacon/">
     <link rel="preload" href="../../assets/fonts/Archivo-Roman-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../../sheet.css?623492095606432885" type="text/css">
-    <link rel="stylesheet" href="../../lightbox.css?623492095606432885" type="text/css">
-    <link rel="stylesheet" href="../../transitions.css?623492095606432885" type="text/css">
+    <link rel="stylesheet" href="../../sheet.css?833823898318076039" type="text/css">
+    <link rel="stylesheet" href="../../lightbox.css?833823898318076039" type="text/css">
+    <link rel="stylesheet" href="../../transitions.css?833823898318076039" type="text/css">
     <style>@view-transition { navigation: auto; }</style>
     <link rel="icon" href="../../favicon.ico" sizes="any">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -32,9 +32,11 @@
       <li><a href="../../projects/bloombeacon/" aria-current="page"><b>01</b><span>BloomBeacon</span></a></li>
       <li><a href="../../projects/mycotrace/"><b>02</b><span>MycoTrace</span></a></li>
       <li><a href="../../projects/recompass/"><b>03</b><span>Recompass</span></a></li>
-      <li><a href="../../projects/mycelial-rack/"><b>04</b><span>Mycelial Rack</span></a></li>
-      <li><a href="../../projects/atlas-of-the-unseen/"><b>05</b><span>Atlas of the Unseen</span></a></li>
-      <li><a href="../../projects/cutting-stone/"><b>06</b><span>Cutting Stone</span></a></li>
+      <li><a href="../../projects/ibm5100-pico/"><b>04</b><span>IBM5100 pico</span></a></li>
+      <li><a href="../../projects/character-in-a-chip/"><b>05</b><span>Character in a Chip</span></a></li>
+      <li><a href="../../projects/mycelial-rack/"><b>06</b><span>Mycelial Rack</span></a></li>
+      <li><a href="../../projects/atlas-of-the-unseen/"><b>07</b><span>Atlas of the Unseen</span></a></li>
+      <li><a href="../../projects/cutting-stone/"><b>08</b><span>Cutting Stone</span></a></li>
     </ol>
   </nav>
   <a class="rail-about" href="../../about/"><span>About</span></a>
@@ -42,9 +44,9 @@
 
 <main id="main" class="page" data-gallery>
   <div class="bar">
-    <span class="bar-id">01<i>/06</i></span>
+    <span class="bar-id">01<i>/08</i></span>
     <span class="bar-title">BloomBeacon</span>
-    <nav class="bar-nav" aria-label="On this page"><a href="#concept">Concept</a><a href="#problem">Problem</a><a href="#device">Device</a><a href="#sensing">Sensing</a><a href="#evaluation">Evaluation</a><a href="#applications">Applications</a><a href="#press">Press</a></nav>
+    <nav class="bar-nav" aria-label="On this page"><a href="#concept">Concept</a><a href="#device">Device</a><a href="#sensing">Sensing</a><a href="#evaluation">Evaluation</a><a href="#applications">Applications</a><a href="#press">Press</a></nav>
     <span class="bar-ctl">
       <a href="../../projects/cutting-stone/" aria-label="Previous project: Cutting Stone" title="Cutting Stone"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a>
       <a href="../../projects/mycotrace/" aria-label="Next project: MycoTrace" title="MycoTrace"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
@@ -62,7 +64,6 @@
     <div class="hero-top">
       <div>
         <p class="badge">Published at ACM CHI 2026</p>
-        <div class="hero-tags" style="margin-top:.6rem"><span class="pill pill--line">Research</span><span class="pill pill--line">Mid-air display</span><span class="pill pill--line">Direct touch</span></div>
       </div>
       <p class="cap">Still: live demo, April 2026</p>
     </div>
@@ -76,221 +77,137 @@
     </div>
   </div>
 </header>
-
 <div class="ticker" aria-hidden="true"><div class="ticker-track" style="--dur:153s"><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span><span>On demand, interactive spinning display</span></div></div>
 
-<div class="intro row gap-l">
-  <div style="--c:1 / span 8">
-    <p class="lead">Mid-air displays can appear wherever information is needed, but a finger passes straight through them. BloomBeacon asks whether a display could <em>physically bloom out of a compact device</em> and be touched directly.</p>
-    <div class="txt mt">
+<div class="intro row">
+  <div class="prose" style="--c:1 / span 5">
+      <p>Mid-air displays can appear wherever information is needed, but a finger passes straight through them. BloomBeacon asks whether a display could physically bloom out of a compact device and be touched directly.</p>
       <p>A small motorized base spins two soft blades. One carries LEDs that paint an image through persistence of vision; the other carries soft conductive arches that sense where the spinning surface is touched. At rest, the hinged blades hang down, and the device can sit on a shelf, a speaker or a map. Spinning, it opens into a touch display 30 cm across.</p>
     </div>
-  </div>
-  <div style="--c:9 / -1">
-    <dl class="spec"><dt>When</dt><dd>2025–2026</dd><dt>Venue</dt><dd>ACM CHI 2026, Barcelona</dd><dt>Paper</dt><dd><i>BloomBeacon: Blooming Physical Touch Display Surfaces via Persistence-of-Vision Motion</i></dd><dt>Team</dt><dd>Willa Yunqi Yang, Justice T Andersen*, David Dajun Yuan*, Ken Nakagaki <span class="dim">(*equal contribution)</span></dd><dt>Lab</dt><dd>Actuated Experience Lab (AxLab), University of Chicago</dd><dt>My role</dt><dd>One of two equally contributing second authors. I helped with hardware design, fabrication and presentation.</dd><dt>Read</dt><dd><a href="https://doi.org/10.1145/3772318.3790357">ACM Digital Library</a> · <a href="https://www.axlab.cs.uchicago.edu/_files/ugd/bef049_aad996a83162494d984a18a0dab1112f.pdf">PDF</a> · <a href="https://www.axlab.cs.uchicago.edu/projects/bloombeacon">Lab page</a></dd></dl>
+  <div class="facts" style="--c:7 / span 5">
+    <p class="facts-top">2025–2026<br>Research device and paper<br>ACM CHI 2026, Barcelona</p>
+    <dl>
+      <div><dt>Paper</dt><dd><i>BloomBeacon: Blooming Physical Touch Display Surfaces via Persistence-of-Vision Motion</i>. <a href="https://doi.org/10.1145/3772318.3790357">ACM Digital Library</a>, <a href="https://www.axlab.cs.uchicago.edu/_files/ugd/bef049_aad996a83162494d984a18a0dab1112f.pdf">PDF</a>, <a href="https://www.axlab.cs.uchicago.edu/projects/bloombeacon">lab page</a></dd></div>
+      <div><dt>Team</dt><dd>Willa Yunqi Yang, Justice T Andersen*, David Dajun Yuan*, Ken Nakagaki (*equal contribution)</dd></div>
+      <div><dt>Lab</dt><dd>Actuated Experience Lab (AxLab), University of Chicago</dd></div>
+      <div><dt>My role</dt><dd>One of two equally contributing second authors. I helped with hardware design, fabrication and presentation.</dd></div>
+    </dl>
   </div>
 </div>
 
 <section id="concept" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">01</span></p>
-    <h2 class="h2" style="--c:4 / -1">Concept</h2>
-  </header>
-
-  <div class="row gap-l">
-    <figure class="plate is-paper rise start" style="--c:1 / span 7">
-      <div class="embed">
-        <img src="../../images/bloombeacon/paper-fig02-concept-1000.jpg" srcset="../../images/bloombeacon/paper-fig02-concept-500.jpg 500w, ../../images/bloombeacon/paper-fig02-concept-1000.jpg 800w" sizes="(min-width: 900px) 38vw, 100vw" width="800" height="700" alt="Three drawings. Place: a hand sets a small cylinder on one of several objects. Spin: a disc of light spreads around it. Touch: a finger touches the disc." loading="lazy" decoding="async">
-        <ol class="embed-notes is-thirds">
-          <li><span class="key">1</span><div><b>Place</b><span>Folded, the device is small enough to set on an everyday object.</span></div></li>
-          <li><span class="key">2</span><div><b>Spin</b><span>Rotation lifts the hinged blades, and a display surface blooms around the object.</span></div></li>
-          <li><span class="key">3</span><div><b>Touch</b><span>The spinning surface responds to a finger, like a screen that appears on demand.</span></div></li>
-        </ol>
-      </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 01</span><span class="fig-t">Place, spin, touch</span><span class="fig-d">Concept illustration from the paper (its Figure 2): using a blooming touch display to augment everyday objects.</span></figcaption>
-    </figure>
-    <figure class="ph gallery-item is-crop t-6 rise" style="--c:8 / -1">
-  <span class="ph-c" style="aspect-ratio:1 / 1"><img src="../../images/bloombeacon/held-to-glass-1000.jpg" srcset="../../images/bloombeacon/held-to-glass-500.jpg 500w, ../../images/bloombeacon/held-to-glass-1000.jpg 1000w, ../../images/bloombeacon/held-to-glass-2000.jpg 1920w" sizes="(min-width: 900px) 38vw, 100vw" width="1920" height="1080" data-full="../../images/bloombeacon/held-to-glass-2000.jpg" data-srcset="../../images/bloombeacon/held-to-glass-500.jpg 500w, ../../images/bloombeacon/held-to-glass-1000.jpg 1000w, ../../images/bloombeacon/held-to-glass-2000.jpg 1920w" alt="A hand holding the device against a glass partition, its two rows of LEDs facing the camera" loading="lazy" decoding="async"></span>
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 02</span><span class="fig-t">Relocatable</span><span class="fig-d">The device held against a glass partition. The paper describes it as compact and relocatable.</span></figcaption>
-</figure>
-  </div>
-  <div class="row mt">
-    <figure class="ph gallery-item rise">
-  <img src="../../images/bloombeacon/speaker-display-1000.jpg" srcset="../../images/bloombeacon/speaker-display-500.jpg 500w, ../../images/bloombeacon/speaker-display-1000.jpg 1000w, ../../images/bloombeacon/speaker-display-2000.jpg 1468w" sizes="(min-width: 1000px) 90vw, 100vw" width="1468" height="1080" data-full="../../images/bloombeacon/speaker-display-2000.jpg" data-srcset="../../images/bloombeacon/speaker-display-500.jpg 500w, ../../images/bloombeacon/speaker-display-1000.jpg 1000w, ../../images/bloombeacon/speaker-display-2000.jpg 1468w" alt="The display blooming above a small speaker beside a person reading; a hand reaches over the glowing disc" loading="lazy" decoding="async">
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 03</span><span class="fig-t">From a line to a surface</span><span class="fig-d">Persistence of vision turns one spinning row of 40 LEDs into a continuous image 30 cm across, and the soft sensing blade turns the same circle into a surface that can be touched.</span></figcaption>
-</figure>
-  </div>
-
-</section>
-
-<section id="problem" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">02</span></p>
-    <h2 class="h2" style="--c:4 / -1">Problem</h2>
-  </header>
-
-  <div class="row gap-l">
-    <div class="stick" style="--c:1 / span 4">
-      <div class="txt">
-        <p>Fog, water droplets and levitated particles can all form displays in mid-air, but a finger passes straight through them, and touch feedback has to be simulated with extra hardware such as ultrasonic arrays.</p>
-        <p>Spinning persistence-of-vision displays are different: their moving parts form a surface that a finger can actually meet. Touching a spinning blade, however, is usually considered unsafe, and the touch disturbs the very rotation the image depends on.</p>
-      </div>
-      <p class="cap dim mt">Research question</p>
-      <p class="big" style="margin-top:.5rem">How can display surfaces physically emerge on demand, not only to display information but also to support direct touch?</p>
+  <div class="row">
+    <div class="prose" style="--c:1 / span 5">
+      <h2>Concept</h2>
+      <p>Fog, water droplets and levitated particles can all form displays in mid-air, but touch feedback then has to be simulated with extra hardware such as ultrasonic arrays. Spinning persistence-of-vision displays are different: their moving parts form a surface that a finger can actually meet. The paper opens with the question, “How can we make display surfaces physically emerge on demand—not only to display information but also to support direct touch interaction?”</p>
+      <p>Touching a spinning blade is usually considered unsafe. A fast blade can cut a finger that reaches through it, so BloomBeacon keeps the rotation weak: a low-torque brushless motor capped at 550 RPM (under 0.03 Nm), hinged blades that give way when pressed, and soft TPU edges. Every touch also brakes the blade, while the image needs a steady speed. Soft conductive arches act as touch buffers: they deform on contact, cushion the finger and signal when to stop pressing. And a finger meets the blade only once per turn, and briefly: at 450 RPM a 10° region passes in 3.7 ms. Each contact is partial and noisy, so sensing is tuned for short, unstable touches.</p>
     </div>
-    <figure class="plate is-paper rise start" style="--c:5 / -1">
-      <div class="embed">
-        <img src="../../images/bloombeacon/paper-fig03-challenges-1000.jpg" srcset="../../images/bloombeacon/paper-fig03-challenges-500.jpg 500w, ../../images/bloombeacon/paper-fig03-challenges-1000.jpg 800w" sizes="(min-width: 900px) 38vw, 100vw" width="800" height="472" alt="A fingertip pressing on a moving blade. Challenge 1, in red: the blade causing cuts to fingers. Challenge 2, in yellow: the finger disturbing rotation. Challenge 3, in blue: transient, unstable touch." loading="lazy" decoding="async">
-        <ol class="embed-notes">
-          <li><span class="key">1</span><div><b>Rotation affects touch</b><span>A fast blade can cut a finger that reaches through it. BloomBeacon keeps the rotation weak: a low-torque brushless motor capped at 550 RPM (under 0.03 Nm), hinged blades that give way when pressed, and soft TPU edges.</span></div></li>
-          <li><span class="key">2</span><div><b>Touch affects rotation</b><span>The image needs a steady speed, yet every touch brakes the blade. Soft conductive arches act as touch buffers: they deform on contact, cushion the finger and signal when to stop pressing.</span></div></li>
-          <li><span class="key">3</span><div><b>Transient, unstable touch</b><span>A finger meets the blade once per turn, and only briefly: at 450 RPM a 10° region passes in 3.7 ms. Each contact is partial and noisy, so sensing is tuned for short, unstable touches.</span></div></li>
-        </ol>
-      </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 04</span><span class="fig-t">Three challenges of touching a spinning blade</span><span class="fig-d">Illustration from the paper (its Figure 3).</span></figcaption>
+    <figure class="rise" style="--c:7 / -1">
+      <div class="ph gallery-item"><img src="../../images/bloombeacon/speaker-display-1000.jpg" srcset="../../images/bloombeacon/speaker-display-500.jpg 500w, ../../images/bloombeacon/speaker-display-1000.jpg 1000w, ../../images/bloombeacon/speaker-display-2000.jpg 1468w" sizes="(min-width: 900px) 45vw, 100vw" width="1468" height="1080" data-full="../../images/bloombeacon/speaker-display-2000.jpg" data-srcset="../../images/bloombeacon/speaker-display-500.jpg 500w, ../../images/bloombeacon/speaker-display-1000.jpg 1000w, ../../images/bloombeacon/speaker-display-2000.jpg 1468w" alt="The display blooming above a small speaker beside a person reading; a hand reaches over the glowing disc" loading="lazy" decoding="async"></div>
+      <figcaption><b>From a line to a surface.</b> One spinning row of 40 LEDs becomes a continuous image 30 cm across, here on top of a small speaker.</figcaption>
     </figure>
   </div>
-  <div class="row mt-l">
-    <figure class="ph gallery-item rise">
-  <img src="../../images/bloombeacon/touching-arches-1000.jpg" srcset="../../images/bloombeacon/touching-arches-500.jpg 500w, ../../images/bloombeacon/touching-arches-1000.jpg 1000w, ../../images/bloombeacon/touching-arches-2000.jpg 1920w" sizes="(min-width: 1000px) 90vw, 100vw" width="1920" height="1080" data-full="../../images/bloombeacon/touching-arches-2000.jpg" data-srcset="../../images/bloombeacon/touching-arches-500.jpg 500w, ../../images/bloombeacon/touching-arches-1000.jpg 1000w, ../../images/bloombeacon/touching-arches-2000.jpg 1920w" alt="A hand pressing on the soft arches of the sensing blade while the blades turn" loading="lazy" decoding="async">
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 05</span><span class="fig-t">A hand on the moving blade</span><span class="fig-d">A hand presses on the arches of the sensing blade while the blades turn; pressed from above, the hinged blade gives way.</span></figcaption>
-</figure>
+  <div class="row">
+    <figure class="rise" style="--c:1 / span 6">
+      <div class="ph gallery-item is-fit" style="aspect-ratio:16 / 10"><img src="../../images/bloombeacon/paper-fig02-concept-1000.jpg" srcset="../../images/bloombeacon/paper-fig02-concept-500.jpg 500w, ../../images/bloombeacon/paper-fig02-concept-1000.jpg 800w" sizes="(min-width: 900px) 45vw, 100vw" width="800" height="700" alt="Three drawings. Place: a hand sets a small cylinder on one of several objects. Spin: a disc of light spreads around it. Touch: a finger touches the disc." loading="lazy" decoding="async"></div>
+      <figcaption><b>Place, spin, touch.</b> Folded, the device is small enough to set on an everyday object. Rotation lifts the hinged blades, and the surface that blooms around the object responds to a finger. From the paper (Figure 2).</figcaption>
+    </figure>
+    <figure class="rise" style="--c:7 / -1">
+      <div class="ph gallery-item is-fit" style="aspect-ratio:16 / 10"><img src="../../images/bloombeacon/paper-fig03-challenges-1000.jpg" srcset="../../images/bloombeacon/paper-fig03-challenges-500.jpg 500w, ../../images/bloombeacon/paper-fig03-challenges-1000.jpg 800w" sizes="(min-width: 900px) 45vw, 100vw" width="800" height="472" alt="A fingertip pressing on a moving blade. Challenge 1, in red: the blade causing cuts to fingers. Challenge 2, in yellow: the finger disturbing rotation. Challenge 3, in blue: transient, unstable touch." loading="lazy" decoding="async"></div>
+      <figcaption><b>Three challenges of touching a spinning blade.</b> It can cut the finger, the finger disturbs its rotation, and the touch is transient and unstable. From the paper (Figure 3).</figcaption>
+    </figure>
   </div>
-  <div class="row mt">
-    <figure class="ph gallery-item t-6 rise" style="--c:1 / span 6">
-  <img src="../../images/bloombeacon/device-folded-1000.jpg" srcset="../../images/bloombeacon/device-folded-500.jpg 500w, ../../images/bloombeacon/device-folded-1000.jpg 1000w, ../../images/bloombeacon/device-folded-2000.jpg 1920w" sizes="(min-width: 900px) 45vw, 100vw" width="1920" height="1080" data-full="../../images/bloombeacon/device-folded-2000.jpg" data-srcset="../../images/bloombeacon/device-folded-500.jpg 500w, ../../images/bloombeacon/device-folded-1000.jpg 1000w, ../../images/bloombeacon/device-folded-2000.jpg 1920w" alt="The device at rest on a white table, its two blades folded down to either side" loading="lazy" decoding="async">
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 06</span><span class="fig-t">At rest</span><span class="fig-d">With the motor off, the hinged blades fall to either side. The core measures 4.5 × 4.5 × 6 cm on a 6.5 × 6.5 cm suction-cup base and weighs 120 g without its battery.</span></figcaption>
-</figure>
-    <figure class="ph gallery-item t-6 rise" style="--c:7 / -1">
-  <img src="../../images/bloombeacon/bending-blades-1000.jpg" srcset="../../images/bloombeacon/bending-blades-500.jpg 500w, ../../images/bloombeacon/bending-blades-1000.jpg 1000w, ../../images/bloombeacon/bending-blades-2000.jpg 1920w" sizes="(min-width: 900px) 45vw, 100vw" width="1920" height="1080" data-full="../../images/bloombeacon/bending-blades-2000.jpg" data-srcset="../../images/bloombeacon/bending-blades-500.jpg 500w, ../../images/bloombeacon/bending-blades-1000.jpg 1000w, ../../images/bloombeacon/bending-blades-2000.jpg 1920w" alt="Two hands bending the soft blades into shallow curves" loading="lazy" decoding="async">
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 07</span><span class="fig-t">Soft, bendable blades</span><span class="fig-d">Both blades are 3D-printed in flexible NinjaFlex TPU. The LED strip sits flush inside a soft casing, so no rigid LED edge is exposed to a finger.</span></figcaption>
-</figure>
+  <div class="row">
+    <figure class="rise" style="--c:1 / -1">
+      <div class="ph gallery-item"><img src="../../images/bloombeacon/touching-arches-1000.jpg" srcset="../../images/bloombeacon/touching-arches-500.jpg 500w, ../../images/bloombeacon/touching-arches-1000.jpg 1000w, ../../images/bloombeacon/touching-arches-2000.jpg 1920w" sizes="(min-width: 900px) 90vw, 100vw" width="1920" height="1080" data-full="../../images/bloombeacon/touching-arches-2000.jpg" data-srcset="../../images/bloombeacon/touching-arches-500.jpg 500w, ../../images/bloombeacon/touching-arches-1000.jpg 1000w, ../../images/bloombeacon/touching-arches-2000.jpg 1920w" alt="A hand pressing on the soft arches of the sensing blade while the blades turn" loading="lazy" decoding="async"></div>
+      <figcaption><b>A hand on the moving blade.</b> Pressed from above, the hinged blade gives way.</figcaption>
+    </figure>
   </div>
-
+  <div class="row">
+    <figure class="rise t-4" style="--c:1 / span 4">
+      <div class="ph gallery-item"><img src="../../images/bloombeacon/device-folded-1000.jpg" srcset="../../images/bloombeacon/device-folded-500.jpg 500w, ../../images/bloombeacon/device-folded-1000.jpg 1000w, ../../images/bloombeacon/device-folded-2000.jpg 1920w" sizes="(min-width: 900px) 30vw, 100vw" width="1920" height="1080" data-full="../../images/bloombeacon/device-folded-2000.jpg" data-srcset="../../images/bloombeacon/device-folded-500.jpg 500w, ../../images/bloombeacon/device-folded-1000.jpg 1000w, ../../images/bloombeacon/device-folded-2000.jpg 1920w" alt="The device at rest on a white table, its two blades folded down to either side" loading="lazy" decoding="async"></div>
+      <figcaption><b>At rest.</b> With the motor off, the hinged blades fall to either side. The core measures 4.5 × 4.5 × 6 cm on a 6.5 × 6.5 cm suction-cup base and weighs 120 g without its battery.</figcaption>
+    </figure>
+    <figure class="rise t-4" style="--c:5 / span 4">
+      <div class="ph gallery-item"><img src="../../images/bloombeacon/bending-blades-1000.jpg" srcset="../../images/bloombeacon/bending-blades-500.jpg 500w, ../../images/bloombeacon/bending-blades-1000.jpg 1000w, ../../images/bloombeacon/bending-blades-2000.jpg 1920w" sizes="(min-width: 900px) 30vw, 100vw" width="1920" height="1080" data-full="../../images/bloombeacon/bending-blades-2000.jpg" data-srcset="../../images/bloombeacon/bending-blades-500.jpg 500w, ../../images/bloombeacon/bending-blades-1000.jpg 1000w, ../../images/bloombeacon/bending-blades-2000.jpg 1920w" alt="Two hands bending the soft blades into shallow curves" loading="lazy" decoding="async"></div>
+      <figcaption><b>Soft, bendable blades.</b> Both are 3D-printed in flexible NinjaFlex TPU. The LED strip sits flush inside a soft casing, so no rigid LED edge is exposed to a finger.</figcaption>
+    </figure>
+    <figure class="rise t-4" style="--c:9 / -1">
+      <div class="ph gallery-item is-crop"><span class="ph-c" style="aspect-ratio:16 / 9"><img src="../../images/bloombeacon/held-to-glass-1000.jpg" srcset="../../images/bloombeacon/held-to-glass-500.jpg 500w, ../../images/bloombeacon/held-to-glass-1000.jpg 1000w, ../../images/bloombeacon/held-to-glass-2000.jpg 1920w" sizes="(min-width: 900px) 30vw, 100vw" width="1920" height="1080" data-full="../../images/bloombeacon/held-to-glass-2000.jpg" data-srcset="../../images/bloombeacon/held-to-glass-500.jpg 500w, ../../images/bloombeacon/held-to-glass-1000.jpg 1000w, ../../images/bloombeacon/held-to-glass-2000.jpg 1920w" alt="A hand holding the device against a glass partition, its two rows of LEDs facing the camera" loading="lazy" decoding="async"></span></div>
+      <figcaption><b>Relocatable.</b> The device held against a glass partition.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section id="device" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">03</span></p>
-    <h2 class="h2" style="--c:4 / -1">Device</h2>
-  </header>
-
-  <div class="row gap-l">
-    <figure class="plate rise" style="--c:1 / span 9">
+  <div class="row">
+    <div class="prose stick" style="--c:1 / span 5">
+      <h2>Device</h2>
+      <p>The device is a stack. A suction-cup mount holds the microcontroller; above it sit a low-torque brushless motor and a slip ring that carries power and data to the spinning top plate, where the two blades are hinged. No extra mechanism unfolds the display: at rest the blades hang down, and once the motor spins, centrifugal force raises them into a flat disc 30 cm across.</p>
+      <p>One blade draws the image, the other senses touch, and because they are separate, the sensing blade can be swapped without touching the display. Each of its arches is a 0.4 mm conductive-TPU panel printed flat on a Bambu Lab A1 mini, its ends glued to the blade so it bows. It bends under a finger yet stays steady while spinning; earlier bristle electrodes flapped in the airflow and touched each other.</p>
+      <p>An image is cut into 180 angular slices of 2° and 40 radial steps, one per LED. In the team’s slicing tool a designer marks button areas on the sliced image, and the tool exports each button’s slice and electrode range.</p>
+    </div>
+    <div class="stack" style="--c:7 / -1">
+    <figure class="rise">
+      <div class="ph gallery-item"><img src="../../images/bloombeacon/swappable-blade-1000.jpg" srcset="../../images/bloombeacon/swappable-blade-500.jpg 500w, ../../images/bloombeacon/swappable-blade-1000.jpg 1000w, ../../images/bloombeacon/swappable-blade-2000.jpg 1920w" sizes="(min-width: 900px) 45vw, 100vw" width="1920" height="1080" data-full="../../images/bloombeacon/swappable-blade-2000.jpg" data-srcset="../../images/bloombeacon/swappable-blade-500.jpg 500w, ../../images/bloombeacon/swappable-blade-1000.jpg 1000w, ../../images/bloombeacon/swappable-blade-2000.jpg 1920w" alt="The sensing blade unplugged and held beside the device, with a spare blade lying in front" loading="lazy" decoding="async"></div>
+      <figcaption><b>Swappable sensing blades.</b> The sensing blade unplugs from the hub; a spare with lower arches lies in front. At left, the LED blade with its two offset LED strips.</figcaption>
+    </figure>
+    <figure class="rise">
+      <div class="ph gallery-item"><img src="../../images/bloombeacon/arches-close-up-1000.jpg" srcset="../../images/bloombeacon/arches-close-up-500.jpg 500w, ../../images/bloombeacon/arches-close-up-1000.jpg 1000w, ../../images/bloombeacon/arches-close-up-2000.jpg 1920w" sizes="(min-width: 900px) 45vw, 100vw" width="1920" height="1080" data-full="../../images/bloombeacon/arches-close-up-2000.jpg" data-srcset="../../images/bloombeacon/arches-close-up-500.jpg 500w, ../../images/bloombeacon/arches-close-up-1000.jpg 1000w, ../../images/bloombeacon/arches-close-up-2000.jpg 1920w" alt="Close-up of the sensing blade’s row of soft conductive arches" loading="lazy" decoding="async"></div>
+      <figcaption><b>The arches</b> of the sensing blade, printed flat and bowed.</figcaption>
+    </figure>
+    </div>
+  </div>
+  <div class="row">
+    <figure class="plate rise" style="--c:1 / span 8">
       <div class="cad callouts" data-cad="../../media/cad/bloombeacon.bin?18595426054218761" data-name="bloombeacon" data-parts="Light cover|LED blade|Sensing blade|Electrode strips|Hinge|Driving pulley|Slip ring|Outer shell|Brushless motor|Bottom plate|Microcontroller|Base" data-sphere="2.9,10.29,99.22,176.16" data-yaw="-45" data-pitch="30" style="--ratio:3 / 2">
   <canvas tabindex="0" role="img" aria-label="Exploded CAD model of the device, from the bottom up: a square base with posts, a small microcontroller board, a round bottom plate, a brushless motor, a cylindrical outer shell, a slip ring, a pulley, and a round hinge in three pieces. On one side of the hinge lies a long flat blade with a row of slots, and two thin strips; on the other side lies the base of the LED blade, a long shallow tray, with its light cover lifted above it: a strip with two rows of square openings. Drag to turn it; press a part to select it; double-click to reset the view."></canvas>
   <img src="../../images/bloombeacon/cad-bloombeacon-1000.png" srcset="../../images/bloombeacon/cad-bloombeacon-500.png 500w, ../../images/bloombeacon/cad-bloombeacon-1000.png 1000w, ../../images/bloombeacon/cad-bloombeacon-2000.png 1682w" sizes="(min-width: 900px) 68vw, 100vw" width="1682" height="1122" alt="" class="cad-still" loading="lazy" decoding="async">
   <p class="cad-pick" aria-hidden="true"></p>
   <p class="cad-hint cap">Drag to turn · Press a part to select it</p>
 </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 08</span><span class="fig-t">Exploded view</span><span class="fig-d">From my Fusion files “Hinge1”, “mediumextrude”, “RecoveredBlade” and “Vertiq 23-06 Distributable”. Each part keeps its shape and size. The parts are moved apart for the drawing, and where the hinge and the two blades sit is my arrangement. The motor, slip ring and microcontroller are stand-in models from the housing file.</span></figcaption>
+      <figcaption><b>Exploded view, from my Fusion files.</b> Each part keeps its shape and size; the parts are moved apart and arranged for the drawing. The motor, slip ring and microcontroller are stand-in models. Not shown: the LED strips, the touch sensor, and the magnet and hall sensor that mark each turn.</figcaption>
     </figure>
-    <div class="stick" style="--c:10 / -1">
-      <div class="txt">
-        <p>The device is a stack. A suction-cup mount holds the microcontroller; above it sit a low-torque brushless motor and a slip ring that carries power and data to the spinning top plate, where the two blades are hinged.</p>
-        <p>One blade draws the image, the other senses touch, and because they are separate, the sensing blade can be swapped without touching the display.</p>
-        <p>No extra mechanism unfolds the display: at rest the blades hang down, and once the motor spins, centrifugal force raises them into a flat disc 30 cm across.</p>
-        <p class="small dim">Not in the drawing: the LED strips themselves, the CAP1188 touch sensor, and the magnet and hall sensor that mark each turn.</p>
-      </div>
-      <ol class="legend legend--pick mt"><li><button type="button" class="pick" data-cad-part="0" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Light cover</b><span>Of the LED blade, 118 × 21.5 × 1.8 mm</span></span></button></li><li><button type="button" class="pick" data-cad-part="1" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>LED blade</b><span>Its base, 120 × 25.5 × 3.3 mm</span></span></button></li><li><button type="button" class="pick" data-cad-part="2" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Sensing blade</b><span>Its soft TPU base, 120 × 35 × 2.2 mm</span></span></button></li><li><button type="button" class="pick" data-cad-part="3" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Electrode strips</b><span>Conductive and non-conductive TPU, 0.4 mm thick</span></span></button></li><li><button type="button" class="pick" data-cad-part="4" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Hinge</b><span>A 40 mm disc in three pieces; the outer two fold</span></span></button></li><li><button type="button" class="pick" data-cad-part="5" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Driving pulley</b><span>Ø 20 × 21 mm</span></span></button></li><li><button type="button" class="pick" data-cad-part="6" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Slip ring</b><span>Power and I²C to the spinning plate</span></span></button></li><li><button type="button" class="pick" data-cad-part="7" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Outer shell</b><span>Ø 46 × 42 mm</span></span></button></li><li><button type="button" class="pick" data-cad-part="8" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Brushless motor</b><span>Vertiq 23-06, up to 550 RPM</span></span></button></li><li><button type="button" class="pick" data-cad-part="9" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Bottom plate</b><span>Ø 46 × 3.5 mm</span></span></button></li><li><button type="button" class="pick" data-cad-part="10" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Microcontroller</b><span>XIAO ESP32-S3, dual core</span></span></button></li><li><button type="button" class="pick" data-cad-part="11" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span class="pick-t"><b>Base</b><span>79 × 79 × 20 mm</span></span></button></li></ol>
-    </div>
+    <ol class="legend legend--pick" style="--c:9 / -1">
+      <li><button type="button" class="pick" data-cad-part="0" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span><b>Light cover</b> of the LED blade, 118 × 21.5 × 1.8 mm</span></button></li>
+      <li><button type="button" class="pick" data-cad-part="1" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span><b>LED blade,</b> its base, 120 × 25.5 × 3.3 mm</span></button></li>
+      <li><button type="button" class="pick" data-cad-part="2" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span><b>Sensing blade,</b> its soft TPU base, 120 × 35 × 2.2 mm</span></button></li>
+      <li><button type="button" class="pick" data-cad-part="3" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span><b>Electrode strips,</b> conductive and non-conductive TPU, 0.4&nbsp;mm thick</span></button></li>
+      <li><button type="button" class="pick" data-cad-part="4" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span><b>Hinge,</b> a 40 mm disc in three pieces; the outer two fold</span></button></li>
+      <li><button type="button" class="pick" data-cad-part="5" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span><b>Driving pulley,</b> Ø 20 × 21 mm</span></button></li>
+      <li><button type="button" class="pick" data-cad-part="6" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span><b>Slip ring,</b> power and I²C to the spinning plate</span></button></li>
+      <li><button type="button" class="pick" data-cad-part="7" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span><b>Outer shell,</b> Ø 46 × 42 mm</span></button></li>
+      <li><button type="button" class="pick" data-cad-part="8" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span><b>Brushless motor,</b> Vertiq 23-06, up to 550 RPM</span></button></li>
+      <li><button type="button" class="pick" data-cad-part="9" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span><b>Bottom plate,</b> Ø 46 × 3.5 mm</span></button></li>
+      <li><button type="button" class="pick" data-cad-part="10" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span><b>Microcontroller,</b> XIAO ESP32-S3, dual core</span></button></li>
+      <li><button type="button" class="pick" data-cad-part="11" data-cad-for="bloombeacon" aria-pressed="false"><span class="key"></span><span><b>Base,</b> 79 × 79 × 20 mm</span></button></li>
+    </ol>
   </div>
-  <div class="row mt-l">
-    <figure class="ph gallery-item t-7 rise" style="--c:1 / span 7">
-  <img src="../../images/bloombeacon/swappable-blade-1000.jpg" srcset="../../images/bloombeacon/swappable-blade-500.jpg 500w, ../../images/bloombeacon/swappable-blade-1000.jpg 1000w, ../../images/bloombeacon/swappable-blade-2000.jpg 1920w" sizes="(min-width: 900px) 53vw, 100vw" width="1920" height="1080" data-full="../../images/bloombeacon/swappable-blade-2000.jpg" data-srcset="../../images/bloombeacon/swappable-blade-500.jpg 500w, ../../images/bloombeacon/swappable-blade-1000.jpg 1000w, ../../images/bloombeacon/swappable-blade-2000.jpg 1920w" alt="The sensing blade unplugged and held beside the device, with a spare blade lying in front" loading="lazy" decoding="async">
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 09</span><span class="fig-t">Swappable sensing blades</span><span class="fig-d">The sensing blade unplugs from the hub so blades with different electrode heights can be exchanged; a spare blade with lower arches lies in front. At left, the LED blade with its two offset LED strips.</span></figcaption>
-</figure>
-    <figure class="ph gallery-item is-crop t-5 rise" style="--c:8 / -1">
-  <span class="ph-c" style="aspect-ratio:1 / 1"><img src="../../images/bloombeacon/arches-close-up-1000.jpg" srcset="../../images/bloombeacon/arches-close-up-500.jpg 500w, ../../images/bloombeacon/arches-close-up-1000.jpg 1000w, ../../images/bloombeacon/arches-close-up-2000.jpg 1920w" sizes="(min-width: 900px) 38vw, 100vw" width="1920" height="1080" data-full="../../images/bloombeacon/arches-close-up-2000.jpg" data-srcset="../../images/bloombeacon/arches-close-up-500.jpg 500w, ../../images/bloombeacon/arches-close-up-1000.jpg 1000w, ../../images/bloombeacon/arches-close-up-2000.jpg 1920w" alt="Close-up of the sensing blade’s row of soft conductive arches" loading="lazy" decoding="async"></span>
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 10</span><span class="fig-t">Arches as touch buffers</span><span class="fig-d">Each arch is a 0.4 mm conductive-TPU panel printed flat on a Bambu Lab A1 mini, its ends glued to the blade so it bows. It bends under a finger yet stays steady while spinning; earlier bristle electrodes flapped in the airflow and touched each other.</span></figcaption>
-</figure>
-  </div>
-  <div class="row mt-l gap-l">
-    <figure class="rise t-12" style="--c:1 / span 7">
-      <figure class="ph gallery-item on-white">
-  <img src="../../images/bloombeacon/paper-fig06-blades-1000.jpg" srcset="../../images/bloombeacon/paper-fig06-blades-500.jpg 500w, ../../images/bloombeacon/paper-fig06-blades-1000.jpg 800w" sizes="(min-width: 900px) 53vw, 100vw" width="800" height="501" data-full="../../images/bloombeacon/paper-fig06-blades-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig06-blades-500.jpg 500w, ../../images/bloombeacon/paper-fig06-blades-1000.jpg 800w" alt="Four labeled photographs: the LED blade, 150 mm; the sensing blade, 154 mm; three sensing blades with flat, 5 mm and 20 mm arches on a 4 mm base, with non-conductive padding and conductive TPU electrodes; and a hand unplugging the sensing blade at its hinge." loading="lazy" decoding="async">
-</figure>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 11</span><span class="fig-t">A two-blade system</span><span class="fig-d">From the paper (its Figure 6): (a) the LED blade and (b) the sensing blade with soft electrodes; (c) blades with flat, 5 mm and 20 mm arches on a 4 mm base, with non-conductive padding between the conductive TPU electrodes; (d) the sensing blade is swappable. Each electrode is 10 mm long with 5 mm gaps, eight per blade.</span></figcaption>
+  <div class="row">
+    <figure class="rise t-4" style="--c:1 / span 4">
+      <div class="ph gallery-item is-fit" style="aspect-ratio:3 / 2"><img src="../../images/bloombeacon/paper-fig06-blades-1000.jpg" srcset="../../images/bloombeacon/paper-fig06-blades-500.jpg 500w, ../../images/bloombeacon/paper-fig06-blades-1000.jpg 800w" sizes="(min-width: 900px) 30vw, 100vw" width="800" height="501" data-full="../../images/bloombeacon/paper-fig06-blades-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig06-blades-500.jpg 500w, ../../images/bloombeacon/paper-fig06-blades-1000.jpg 800w" alt="Four labeled photographs: the LED blade, 150 mm; the sensing blade, 154 mm; three sensing blades with flat, 5 mm and 20 mm arches on a 4 mm base, with non-conductive padding and conductive TPU electrodes; and a hand unplugging the sensing blade at its hinge." loading="lazy" decoding="async"></div>
+      <figcaption><b>A two-blade system.</b> (a) The LED blade and (b) the sensing blade; (c) blades with flat, 5 mm and 20 mm arches on a 4 mm base; (d) the sensing blade is swappable. Each electrode is 10 mm long with 5 mm gaps, eight per blade. From the paper (Figure 6).</figcaption>
     </figure>
-    <div style="--c:8 / -1">
-      <figure class="rise">
-      <figure class="ph gallery-item on-white">
-  <img src="../../images/bloombeacon/paper-fig05-segmentation-1000.jpg" srcset="../../images/bloombeacon/paper-fig05-segmentation-500.jpg 500w, ../../images/bloombeacon/paper-fig05-segmentation-1000.jpg 800w" sizes="(min-width: 900px) 38vw, 100vw" width="800" height="517" data-full="../../images/bloombeacon/paper-fig05-segmentation-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig05-segmentation-500.jpg 500w, ../../images/bloombeacon/paper-fig05-segmentation-1000.jpg 800w" alt="Left: a disc divided by orange lines into angular slices and by blue rings into radial steps, with the LED blade lying along one radius. Right: a dog’s photo and two call buttons drawn in those cells." loading="lazy" decoding="async">
-</figure>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 12</span><span class="fig-t">An image in slices</span><span class="fig-d">From the paper (its Figure 5): (a) an image is segmented along its angular and radial axes; (b) the interface image after segmentation. Images are cut into 180 angular slices of 2° and 40 radial steps, one per LED.</span></figcaption>
+    <figure class="rise t-4" style="--c:5 / span 4">
+      <div class="ph gallery-item is-fit" style="aspect-ratio:3 / 2"><img src="../../images/bloombeacon/paper-fig05-segmentation-1000.jpg" srcset="../../images/bloombeacon/paper-fig05-segmentation-500.jpg 500w, ../../images/bloombeacon/paper-fig05-segmentation-1000.jpg 800w" sizes="(min-width: 900px) 30vw, 100vw" width="800" height="517" data-full="../../images/bloombeacon/paper-fig05-segmentation-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig05-segmentation-500.jpg 500w, ../../images/bloombeacon/paper-fig05-segmentation-1000.jpg 800w" alt="Left: a disc divided by orange lines into angular slices and by blue rings into radial steps, with the LED blade lying along one radius. Right: a dog’s photo and two call buttons drawn in those cells." loading="lazy" decoding="async"></div>
+      <figcaption><b>An image in slices.</b> (a) It is segmented along its angular and radial axes; (b) the interface image after segmentation. From the paper (Figure 5).</figcaption>
     </figure>
-      <div class="mt"><figure class="rise">
-      <figure class="ph gallery-item on-white">
-  <img src="../../images/bloombeacon/fig08-slicing-software-1000.jpg" srcset="../../images/bloombeacon/fig08-slicing-software-500.jpg 500w, ../../images/bloombeacon/fig08-slicing-software-1000.jpg 812w" sizes="(min-width: 900px) 38vw, 100vw" width="812" height="335" data-full="../../images/bloombeacon/fig08-slicing-software-2000.jpg" data-srcset="../../images/bloombeacon/fig08-slicing-software-500.jpg 500w, ../../images/bloombeacon/fig08-slicing-software-1000.jpg 812w" alt="The slicing tool: a sliced image of a dog with call buttons, and the same image with one button area marked" loading="lazy" decoding="async">
-</figure>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 13</span><span class="fig-t">Marking the buttons</span><span class="fig-d">From the paper (its Figure 8): in the team’s slicing tool a designer marks button areas on the sliced image, and the tool exports each button’s slice and electrode range.</span></figcaption>
-    </figure></div>
-    </div>
+    <figure class="rise t-4" style="--c:9 / -1">
+      <div class="ph gallery-item is-fit" style="aspect-ratio:3 / 2"><img src="../../images/bloombeacon/fig08-slicing-software-1000.jpg" srcset="../../images/bloombeacon/fig08-slicing-software-500.jpg 500w, ../../images/bloombeacon/fig08-slicing-software-1000.jpg 812w" sizes="(min-width: 900px) 30vw, 100vw" width="812" height="335" data-full="../../images/bloombeacon/fig08-slicing-software-2000.jpg" data-srcset="../../images/bloombeacon/fig08-slicing-software-500.jpg 500w, ../../images/bloombeacon/fig08-slicing-software-1000.jpg 812w" alt="The slicing tool: a sliced image of a dog with call buttons, and the same image with one button area marked" loading="lazy" decoding="async"></div>
+      <figcaption><b>Marking the buttons</b> in the slicing tool. From the paper (Figure 8).</figcaption>
+    </figure>
   </div>
-
 </section>
 
 <section id="sensing" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">04</span></p>
-    <h2 class="h2" style="--c:4 / -1">Sensing</h2>
-  </header>
-
-  <div class="row gap-l">
-    <div class="stick" style="--c:1 / span 4">
-      <div class="txt">
-        <p>On a spinning blade a touch is not one event but a train of brief contacts, one per turn, buried in noise from rotation, airflow and the bending arches.</p>
-        <p>BloomBeacon locates a touch in time rather than space: a hall-effect sensor marks the start of every turn, the turn is divided into 180 slices, and the slice in which an electrode fires gives the angle.</p>
-      </div>
-      <ol class="steps mt">
-        <li><b>No blocking</b><span>The dual-core microcontroller splits the work: one core times the LED slices, the other reads the capacitive sensor, so slow sensor reads never stall the image. The sensing task runs just below the timers in priority, and the I²C clock was raised from 100 to 400 kHz.</span></li>
-        <li><b>Spinning as the baseline</b><span>Five seconds after start-up, once the rotation is steady, the sensor recalibrates, so that spinning becomes the background and only touches stand out.</span></li>
-        <li><b>Per-electrode offsets</b><span>Each of the eight electrodes answers with a slightly different delay, and with a slice lasting about 0.6 ms that delay becomes an angular offset. A one-time calibration shifts each electrode so the detected slice matches the touch.</span></li>
-        <li><b>A six-turn window</b><span>Phantom touches followed each real one, possibly from arches still deforming or the rotation recovering from the touch. After each touch, the next is accepted only once six turns have passed.</span></li>
-      </ol>
+  <div class="row">
+    <div class="stack" style="--c:1 / span 5"><div class="prose">
+      <h2>Sensing</h2>
+      <p>On a spinning blade a touch arrives as a train of brief contacts, one per turn, buried in noise from rotation, airflow and the bending arches. BloomBeacon locates it in time: a hall-effect sensor marks the start of every turn, the turn is divided into 180 slices, and the slice in which an electrode fires gives the angle.</p>
+      <p>The dual-core microcontroller splits the work: one core times the LED slices, the other reads the capacitive sensor, so slow sensor reads never stall the image. The sensing task runs just below the timers in priority, and the I²C clock was raised from 100 to 400 kHz. Five seconds after start-up, once the rotation is steady, the sensor recalibrates, so that spinning becomes the background and only touches stand out.</p>
+      <p>Each of the eight electrodes answers with a slightly different delay, and with a slice lasting about 0.6 ms that delay becomes an angular offset. A one-time calibration shifts each electrode so the detected slice matches the touch. Phantom touches followed each real one, possibly from arches still deforming or the rotation recovering from the touch. After each touch, the next is accepted only once six turns have passed.</p>
     </div>
-    <div style="--c:5 / -1">
-      <figure class="plate slicer rise" data-slicer>
-        <div class="slicer-map"><svg class="slicer-svg" viewBox="-176 -180 352 356" role="img" aria-label="Top view of the spinning display: eight electrode rings crossed by 180 slices of two degrees. One touched region is highlighted on electrode 4 between 60 and 70 degrees.">
-      <g class="rings"><circle r="44" class="ring"/><circle r="59" class="ring"/><circle r="74" class="ring"/><circle r="89" class="ring"/><circle r="104" class="ring"/><circle r="119" class="ring"/><circle r="134" class="ring"/><circle r="149" class="ring"/></g>
-      <path class="slices" d="M1.36,-38.98L5.37,-153.91M2.72,-38.90L10.74,-153.62M4.08,-38.79L16.10,-153.16M5.43,-38.62L21.43,-152.50M8.11,-38.15L32.02,-150.63M9.43,-37.84L37.26,-149.43M10.75,-37.49L42.45,-148.03M12.05,-37.09L47.59,-146.46M14.61,-36.16L57.69,-142.79M15.86,-35.63L62.64,-140.69M17.10,-35.05L67.51,-138.41M18.31,-34.43L72.30,-135.97M20.67,-33.07L81.61,-130.60M21.81,-32.33L86.12,-127.67M22.92,-31.55L90.52,-124.59M24.01,-30.73L94.81,-121.35M26.10,-28.98L103.05,-114.44M27.09,-28.05L106.98,-110.78M28.05,-27.09L110.78,-106.98M28.98,-26.10L114.44,-103.05M30.73,-24.01L121.35,-94.81M31.55,-22.92L124.59,-90.52M32.33,-21.81L127.67,-86.12M33.07,-20.67L130.60,-81.61M34.43,-18.31L135.97,-72.30M35.05,-17.10L138.41,-67.51M35.63,-15.86L140.69,-62.64M36.16,-14.61L142.79,-57.69M37.09,-12.05L146.46,-47.59M37.49,-10.75L148.03,-42.45M37.84,-9.43L149.43,-37.26M38.15,-8.11L150.63,-32.02M38.62,-5.43L152.50,-21.43M38.79,-4.08L153.16,-16.10M38.90,-2.72L153.62,-10.74M38.98,-1.36L153.91,-5.37M38.98,1.36L153.91,5.37M38.90,2.72L153.62,10.74M38.79,4.08L153.16,16.10M38.62,5.43L152.50,21.43M38.15,8.11L150.63,32.02M37.84,9.43L149.43,37.26M37.49,10.75L148.03,42.45M37.09,12.05L146.46,47.59M36.16,14.61L142.79,57.69M35.63,15.86L140.69,62.64M35.05,17.10L138.41,67.51M34.43,18.31L135.97,72.30M33.07,20.67L130.60,81.61M32.33,21.81L127.67,86.12M31.55,22.92L124.59,90.52M30.73,24.01L121.35,94.81M28.98,26.10L114.44,103.05M28.05,27.09L110.78,106.98M27.09,28.05L106.98,110.78M26.10,28.98L103.05,114.44M24.01,30.73L94.81,121.35M22.92,31.55L90.52,124.59M21.81,32.33L86.12,127.67M20.67,33.07L81.61,130.60M18.31,34.43L72.30,135.97M17.10,35.05L67.51,138.41M15.86,35.63L62.64,140.69M14.61,36.16L57.69,142.79M12.05,37.09L47.59,146.46M10.75,37.49L42.45,148.03M9.43,37.84L37.26,149.43M8.11,38.15L32.02,150.63M5.43,38.62L21.43,152.50M4.08,38.79L16.10,153.16M2.72,38.90L10.74,153.62M1.36,38.98L5.37,153.91M-1.36,38.98L-5.37,153.91M-2.72,38.90L-10.74,153.62M-4.08,38.79L-16.10,153.16M-5.43,38.62L-21.43,152.50M-8.11,38.15L-32.02,150.63M-9.43,37.84L-37.26,149.43M-10.75,37.49L-42.45,148.03M-12.05,37.09L-47.59,146.46M-14.61,36.16L-57.69,142.79M-15.86,35.63L-62.64,140.69M-17.10,35.05L-67.51,138.41M-18.31,34.43L-72.30,135.97M-20.67,33.07L-81.61,130.60M-21.81,32.33L-86.12,127.67M-22.92,31.55L-90.52,124.59M-24.01,30.73L-94.81,121.35M-26.10,28.98L-103.05,114.44M-27.09,28.05L-106.98,110.78M-28.05,27.09L-110.78,106.98M-28.98,26.10L-114.44,103.05M-30.73,24.01L-121.35,94.81M-31.55,22.92L-124.59,90.52M-32.33,21.81L-127.67,86.12M-33.07,20.67L-130.60,81.61M-34.43,18.31L-135.97,72.30M-35.05,17.10L-138.41,67.51M-35.63,15.86L-140.69,62.64M-36.16,14.61L-142.79,57.69M-37.09,12.05L-146.46,47.59M-37.49,10.75L-148.03,42.45M-37.84,9.43L-149.43,37.26M-38.15,8.11L-150.63,32.02M-38.62,5.43L-152.50,21.43M-38.79,4.08L-153.16,16.10M-38.90,2.72L-153.62,10.74M-38.98,1.36L-153.91,5.37M-38.98,-1.36L-153.91,-5.37M-38.90,-2.72L-153.62,-10.74M-38.79,-4.08L-153.16,-16.10M-38.62,-5.43L-152.50,-21.43M-38.15,-8.11L-150.63,-32.02M-37.84,-9.43L-149.43,-37.26M-37.49,-10.75L-148.03,-42.45M-37.09,-12.05L-146.46,-47.59M-36.16,-14.61L-142.79,-57.69M-35.63,-15.86L-140.69,-62.64M-35.05,-17.10L-138.41,-67.51M-34.43,-18.31L-135.97,-72.30M-33.07,-20.67L-130.60,-81.61M-32.33,-21.81L-127.67,-86.12M-31.55,-22.92L-124.59,-90.52M-30.73,-24.01L-121.35,-94.81M-28.98,-26.10L-114.44,-103.05M-28.05,-27.09L-110.78,-106.98M-27.09,-28.05L-106.98,-110.78M-26.10,-28.98L-103.05,-114.44M-24.01,-30.73L-94.81,-121.35M-22.92,-31.55L-90.52,-124.59M-21.81,-32.33L-86.12,-127.67M-20.67,-33.07L-81.61,-130.60M-18.31,-34.43L-72.30,-135.97M-17.10,-35.05L-67.51,-138.41M-15.86,-35.63L-62.64,-140.69M-14.61,-36.16L-57.69,-142.79M-12.05,-37.09L-47.59,-146.46M-10.75,-37.49L-42.45,-148.03M-9.43,-37.84L-37.26,-149.43M-8.11,-38.15L-32.02,-150.63M-5.43,-38.62L-21.43,-152.50M-4.08,-38.79L-16.10,-153.16M-2.72,-38.90L-10.74,-153.62M-1.36,-38.98L-5.37,-153.91"/><path class="slices10" d="M0.00,-39.00L0.00,-154.00M6.77,-38.41L26.74,-151.66M13.34,-36.65L52.67,-144.71M19.50,-33.77L77.00,-133.37M25.07,-29.88L98.99,-117.97M29.88,-25.07L117.97,-98.99M33.77,-19.50L133.37,-77.00M36.65,-13.34L144.71,-52.67M38.41,-6.77L151.66,-26.74M39.00,-0.00L154.00,-0.00M38.41,6.77L151.66,26.74M36.65,13.34L144.71,52.67M33.77,19.50L133.37,77.00M29.88,25.07L117.97,98.99M25.07,29.88L98.99,117.97M19.50,33.77L77.00,133.37M13.34,36.65L52.67,144.71M6.77,38.41L26.74,151.66M0.00,39.00L0.00,154.00M-6.77,38.41L-26.74,151.66M-13.34,36.65L-52.67,144.71M-19.50,33.77L-77.00,133.37M-25.07,29.88L-98.99,117.97M-29.88,25.07L-117.97,98.99M-33.77,19.50L-133.37,77.00M-36.65,13.34L-144.71,52.67M-38.41,6.77L-151.66,26.74M-39.00,0.00L-154.00,0.00M-38.41,-6.77L-151.66,-26.74M-36.65,-13.34L-144.71,-52.67M-33.77,-19.50L-133.37,-77.00M-29.88,-25.07L-117.97,-98.99M-25.07,-29.88L-98.99,-117.97M-19.50,-33.77L-77.00,-133.37M-13.34,-36.65L-52.67,-144.71M-6.77,-38.41L-26.74,-151.66"/><text x="82.00" y="-142.03">30°</text><text x="142.03" y="-82.00">60°</text><text x="164.00" y="-0.00">90°</text><text x="142.03" y="82.00">120°</text><text x="82.00" y="142.03">150°</text><text x="0.00" y="164.00">180°</text><text x="-82.00" y="142.03">210°</text><text x="-142.03" y="82.00">240°</text><text x="-164.00" y="0.00">270°</text><text x="-142.03" y="-82.00">300°</text><text x="-82.00" y="-142.03">330°</text>
-      <circle r="154" class="edge"/><circle r="39" class="edge"/>
-      <path class="hit" data-hit d="M81.41,-47.00A94,94 0 0 1 88.33,-32.15L78.93,-28.73A84,84 0 0 0 72.75,-42.00Z"/>
-      <line class="blade" data-blade x1="0" y1="0" x2="0" y2="-154"/>
-      <circle r="5" class="hub"/>
-      <path class="hall" d="M0,-158L-4,-168H4Z"/>
-    </svg><p class="cap slicer-0">0° hall pulse</p></div>
-        <div class="slicer-side">
-          <p class="cap dim">Rotation speed</p>
-          <div class="seg" role="group" aria-label="Rotation speed">
-            <button type="button" data-rpm="350" aria-pressed="false">350</button>
-            <button type="button" data-rpm="450" aria-pressed="false">450</button>
-            <button type="button" data-rpm="550" aria-pressed="true">550 RPM</button>
-          </div>
-          <p class="small dim slicer-hint">Point at the disc to touch another region. The dark line is the blade; its sweep is slowed down so it can be seen.</p>
-        </div>
-        <div class="slicer-side">
-          <dl class="readout">
-            <dt>Touched</dt><dd data-o="where">Electrode 4 · 60–70°</dd>
-            <dt>Slices</dt><dd data-o="slices">31–35 of 180</dd>
-            <dt>One turn</dt><dd data-o="turn">109 ms</dd>
-            <dt>One 2° slice</dt><dd data-o="slice">606 µs</dd>
-            <dt>The 10° region passes in</dt><dd data-o="pass">3.0 ms</dd>
-            <dt>Blade arrives after the hall pulse</dt><dd data-o="after">18.2 ms</dd>
-          </dl>
-        </div>
-        <figcaption class="fig-cap"><span class="fig-n">Fig. 14</span><span class="fig-t">Where is a touch? Ask when</span><span class="fig-d">Top view of the display: eight electrode rings crossed by 180 slices of 2°. The times are arithmetic from the rotation speed: one turn is 60 s divided by the RPM, and a slice is 1/180 of it.</span></figcaption>
-      </figure>
-    </div>
-  </div>
-  <div class="row mt-l gap-l">
-    <figure class="rise t-12" style="--c:1 / span 5">
-      <figure class="ph gallery-item on-white">
-  <img src="../../images/bloombeacon/paper-fig07-calibration-1000.jpg" srcset="../../images/bloombeacon/paper-fig07-calibration-500.jpg 500w, ../../images/bloombeacon/paper-fig07-calibration-1000.jpg 812w" sizes="(min-width: 900px) 38vw, 100vw" width="812" height="890" data-full="../../images/bloombeacon/paper-fig07-calibration-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig07-calibration-500.jpg 500w, ../../images/bloombeacon/paper-fig07-calibration-1000.jpg 812w" alt="Two ring diagrams of the display. Before calibration the detected touch lies far around the ring from the finger; after calibration it lies under the finger. Below, a photograph of a hand touching the spinning display where a patch of light answers." loading="lazy" decoding="async">
-</figure>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 15</span><span class="fig-t">Calibrating each electrode</span><span class="fig-d">From the paper (its Figure 7): calibration for each electrode corrects the angular offset, so that the detected touch location matches the actual one.</span></figcaption>
-    </figure>
-    <figure class="plate is-line timeline rise" style="--c:6 / -1">
+    <figure class="plate is-line timeline rise">
       <div class="tl">
         <p class="cap">Hall sensor<br><span class="dim">one pulse per turn</span></p>
         <div class="tl-track tl-hall"><i style="--x:6%"></i><i style="--x:18.5%"></i><i style="--x:31%"></i><i style="--x:43.5%"></i><i style="--x:56%"></i><i style="--x:68.5%"></i><i style="--x:81%"></i><i style="--x:93.5%"></i></div>
@@ -301,34 +218,62 @@
         <p></p>
         <div class="tl-window"><span class="cap">six-turn window: contacts from the same touch are ignored</span></div>
       </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 16</span><span class="fig-t">Two cores, one turn</span><span class="fig-d">One turn takes 109 ms at 550 RPM, and one 2° slice about 606 µs.</span></figcaption>
+      <figcaption><b>Two cores, one turn.</b> At 550 RPM one turn takes 109 ms, and one 2° slice about 606 µs.</figcaption>
+    </figure>
+    </div>
+    <figure class="plate slicer rise start" style="--c:7 / -1" data-slicer>
+      <div class="slicer-map"><svg class="slicer-svg" viewBox="-176 -180 352 356" role="img" aria-label="Top view of the spinning display: eight electrode rings crossed by 180 slices of two degrees. One touched region is highlighted on electrode 4 between 60 and 70 degrees.">
+      <g class="rings"><circle r="44" class="ring"/><circle r="59" class="ring"/><circle r="74" class="ring"/><circle r="89" class="ring"/><circle r="104" class="ring"/><circle r="119" class="ring"/><circle r="134" class="ring"/><circle r="149" class="ring"/></g>
+      <path class="slices" d="M1.36,-38.98L5.37,-153.91M2.72,-38.90L10.74,-153.62M4.08,-38.79L16.10,-153.16M5.43,-38.62L21.43,-152.50M8.11,-38.15L32.02,-150.63M9.43,-37.84L37.26,-149.43M10.75,-37.49L42.45,-148.03M12.05,-37.09L47.59,-146.46M14.61,-36.16L57.69,-142.79M15.86,-35.63L62.64,-140.69M17.10,-35.05L67.51,-138.41M18.31,-34.43L72.30,-135.97M20.67,-33.07L81.61,-130.60M21.81,-32.33L86.12,-127.67M22.92,-31.55L90.52,-124.59M24.01,-30.73L94.81,-121.35M26.10,-28.98L103.05,-114.44M27.09,-28.05L106.98,-110.78M28.05,-27.09L110.78,-106.98M28.98,-26.10L114.44,-103.05M30.73,-24.01L121.35,-94.81M31.55,-22.92L124.59,-90.52M32.33,-21.81L127.67,-86.12M33.07,-20.67L130.60,-81.61M34.43,-18.31L135.97,-72.30M35.05,-17.10L138.41,-67.51M35.63,-15.86L140.69,-62.64M36.16,-14.61L142.79,-57.69M37.09,-12.05L146.46,-47.59M37.49,-10.75L148.03,-42.45M37.84,-9.43L149.43,-37.26M38.15,-8.11L150.63,-32.02M38.62,-5.43L152.50,-21.43M38.79,-4.08L153.16,-16.10M38.90,-2.72L153.62,-10.74M38.98,-1.36L153.91,-5.37M38.98,1.36L153.91,5.37M38.90,2.72L153.62,10.74M38.79,4.08L153.16,16.10M38.62,5.43L152.50,21.43M38.15,8.11L150.63,32.02M37.84,9.43L149.43,37.26M37.49,10.75L148.03,42.45M37.09,12.05L146.46,47.59M36.16,14.61L142.79,57.69M35.63,15.86L140.69,62.64M35.05,17.10L138.41,67.51M34.43,18.31L135.97,72.30M33.07,20.67L130.60,81.61M32.33,21.81L127.67,86.12M31.55,22.92L124.59,90.52M30.73,24.01L121.35,94.81M28.98,26.10L114.44,103.05M28.05,27.09L110.78,106.98M27.09,28.05L106.98,110.78M26.10,28.98L103.05,114.44M24.01,30.73L94.81,121.35M22.92,31.55L90.52,124.59M21.81,32.33L86.12,127.67M20.67,33.07L81.61,130.60M18.31,34.43L72.30,135.97M17.10,35.05L67.51,138.41M15.86,35.63L62.64,140.69M14.61,36.16L57.69,142.79M12.05,37.09L47.59,146.46M10.75,37.49L42.45,148.03M9.43,37.84L37.26,149.43M8.11,38.15L32.02,150.63M5.43,38.62L21.43,152.50M4.08,38.79L16.10,153.16M2.72,38.90L10.74,153.62M1.36,38.98L5.37,153.91M-1.36,38.98L-5.37,153.91M-2.72,38.90L-10.74,153.62M-4.08,38.79L-16.10,153.16M-5.43,38.62L-21.43,152.50M-8.11,38.15L-32.02,150.63M-9.43,37.84L-37.26,149.43M-10.75,37.49L-42.45,148.03M-12.05,37.09L-47.59,146.46M-14.61,36.16L-57.69,142.79M-15.86,35.63L-62.64,140.69M-17.10,35.05L-67.51,138.41M-18.31,34.43L-72.30,135.97M-20.67,33.07L-81.61,130.60M-21.81,32.33L-86.12,127.67M-22.92,31.55L-90.52,124.59M-24.01,30.73L-94.81,121.35M-26.10,28.98L-103.05,114.44M-27.09,28.05L-106.98,110.78M-28.05,27.09L-110.78,106.98M-28.98,26.10L-114.44,103.05M-30.73,24.01L-121.35,94.81M-31.55,22.92L-124.59,90.52M-32.33,21.81L-127.67,86.12M-33.07,20.67L-130.60,81.61M-34.43,18.31L-135.97,72.30M-35.05,17.10L-138.41,67.51M-35.63,15.86L-140.69,62.64M-36.16,14.61L-142.79,57.69M-37.09,12.05L-146.46,47.59M-37.49,10.75L-148.03,42.45M-37.84,9.43L-149.43,37.26M-38.15,8.11L-150.63,32.02M-38.62,5.43L-152.50,21.43M-38.79,4.08L-153.16,16.10M-38.90,2.72L-153.62,10.74M-38.98,1.36L-153.91,5.37M-38.98,-1.36L-153.91,-5.37M-38.90,-2.72L-153.62,-10.74M-38.79,-4.08L-153.16,-16.10M-38.62,-5.43L-152.50,-21.43M-38.15,-8.11L-150.63,-32.02M-37.84,-9.43L-149.43,-37.26M-37.49,-10.75L-148.03,-42.45M-37.09,-12.05L-146.46,-47.59M-36.16,-14.61L-142.79,-57.69M-35.63,-15.86L-140.69,-62.64M-35.05,-17.10L-138.41,-67.51M-34.43,-18.31L-135.97,-72.30M-33.07,-20.67L-130.60,-81.61M-32.33,-21.81L-127.67,-86.12M-31.55,-22.92L-124.59,-90.52M-30.73,-24.01L-121.35,-94.81M-28.98,-26.10L-114.44,-103.05M-28.05,-27.09L-110.78,-106.98M-27.09,-28.05L-106.98,-110.78M-26.10,-28.98L-103.05,-114.44M-24.01,-30.73L-94.81,-121.35M-22.92,-31.55L-90.52,-124.59M-21.81,-32.33L-86.12,-127.67M-20.67,-33.07L-81.61,-130.60M-18.31,-34.43L-72.30,-135.97M-17.10,-35.05L-67.51,-138.41M-15.86,-35.63L-62.64,-140.69M-14.61,-36.16L-57.69,-142.79M-12.05,-37.09L-47.59,-146.46M-10.75,-37.49L-42.45,-148.03M-9.43,-37.84L-37.26,-149.43M-8.11,-38.15L-32.02,-150.63M-5.43,-38.62L-21.43,-152.50M-4.08,-38.79L-16.10,-153.16M-2.72,-38.90L-10.74,-153.62M-1.36,-38.98L-5.37,-153.91"/><path class="slices10" d="M0.00,-39.00L0.00,-154.00M6.77,-38.41L26.74,-151.66M13.34,-36.65L52.67,-144.71M19.50,-33.77L77.00,-133.37M25.07,-29.88L98.99,-117.97M29.88,-25.07L117.97,-98.99M33.77,-19.50L133.37,-77.00M36.65,-13.34L144.71,-52.67M38.41,-6.77L151.66,-26.74M39.00,-0.00L154.00,-0.00M38.41,6.77L151.66,26.74M36.65,13.34L144.71,52.67M33.77,19.50L133.37,77.00M29.88,25.07L117.97,98.99M25.07,29.88L98.99,117.97M19.50,33.77L77.00,133.37M13.34,36.65L52.67,144.71M6.77,38.41L26.74,151.66M0.00,39.00L0.00,154.00M-6.77,38.41L-26.74,151.66M-13.34,36.65L-52.67,144.71M-19.50,33.77L-77.00,133.37M-25.07,29.88L-98.99,117.97M-29.88,25.07L-117.97,98.99M-33.77,19.50L-133.37,77.00M-36.65,13.34L-144.71,52.67M-38.41,6.77L-151.66,26.74M-39.00,0.00L-154.00,0.00M-38.41,-6.77L-151.66,-26.74M-36.65,-13.34L-144.71,-52.67M-33.77,-19.50L-133.37,-77.00M-29.88,-25.07L-117.97,-98.99M-25.07,-29.88L-98.99,-117.97M-19.50,-33.77L-77.00,-133.37M-13.34,-36.65L-52.67,-144.71M-6.77,-38.41L-26.74,-151.66"/><text x="82.00" y="-142.03">30°</text><text x="142.03" y="-82.00">60°</text><text x="164.00" y="-0.00">90°</text><text x="142.03" y="82.00">120°</text><text x="82.00" y="142.03">150°</text><text x="0.00" y="164.00">180°</text><text x="-82.00" y="142.03">210°</text><text x="-142.03" y="82.00">240°</text><text x="-164.00" y="0.00">270°</text><text x="-142.03" y="-82.00">300°</text><text x="-82.00" y="-142.03">330°</text>
+      <circle r="154" class="edge"/><circle r="39" class="edge"/>
+      <path class="hit" data-hit d="M81.41,-47.00A94,94 0 0 1 88.33,-32.15L78.93,-28.73A84,84 0 0 0 72.75,-42.00Z"/>
+      <line class="blade" data-blade x1="0" y1="0" x2="0" y2="-154"/>
+      <circle r="5" class="hub"/>
+      <path class="hall" d="M0,-158L-4,-168H4Z"/>
+    </svg><p class="cap slicer-0">0° hall pulse</p></div>
+      <div class="slicer-ctl"><p class="cap">Rotation speed</p>
+      <div class="seg" role="group" aria-label="Rotation speed">
+            <button type="button" data-rpm="350" aria-pressed="false">350</button>
+            <button type="button" data-rpm="450" aria-pressed="false">450</button>
+            <button type="button" data-rpm="550" aria-pressed="true">550 RPM</button>
+          </div></div>
+      <dl class="readout is-two">
+            <dt>Touched</dt><dd data-o="where">Electrode 4 · 60–70°</dd>
+            <dt>Slices</dt><dd data-o="slices">31–35 of 180</dd>
+            <dt>One turn</dt><dd data-o="turn">109 ms</dd>
+            <dt>One 2° slice</dt><dd data-o="slice">606 µs</dd>
+            <dt>The 10° region passes in</dt><dd data-o="pass">3.0 ms</dd>
+            <dt>Blade arrives, after the pulse</dt><dd data-o="after">18.2 ms</dd>
+          </dl>
+      <figcaption><b>Finding a touch.</b> The display from above: eight electrode rings crossed by 180 slices of 2°. Point at the disc to touch another region. The dark line is the blade, slowed down so it can be seen; the times are arithmetic from the rotation speed.</figcaption>
     </figure>
   </div>
-
+  <div class="row">
+    <figure class="rise" style="--c:1 / -1">
+      <div class="ph gallery-item split">
+        <span class="ph-c is-sheet" style="aspect-ratio:812 / 402"><span class="ph-c" style="aspect-ratio:812 / 482"><img src="../../images/bloombeacon/paper-fig07-calibration-1000.jpg" srcset="../../images/bloombeacon/paper-fig07-calibration-500.jpg 500w, ../../images/bloombeacon/paper-fig07-calibration-1000.jpg 812w" sizes="(min-width: 900px) 45vw, 100vw" width="812" height="890" data-full="../../images/bloombeacon/paper-fig07-calibration-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig07-calibration-500.jpg 500w, ../../images/bloombeacon/paper-fig07-calibration-1000.jpg 812w" alt="Two ring diagrams of the display. Before calibration the detected touch lies far around the ring from the finger; after calibration it lies under the finger. Below, a photograph of a hand touching the spinning display where a patch of light answers." style="object-position:50% 0" loading="lazy" decoding="async"></span></span>
+        <span class="ph-c" style="aspect-ratio:812 / 402"><img src="../../images/bloombeacon/paper-fig07-calibration-1000.jpg" srcset="../../images/bloombeacon/paper-fig07-calibration-500.jpg 500w, ../../images/bloombeacon/paper-fig07-calibration-1000.jpg 812w" sizes="(min-width: 900px) 45vw, 100vw" width="812" height="890" alt="" style="object-position:50% 100%" loading="lazy" decoding="async"></span>
+      </div>
+      <figcaption><b>Calibrating each electrode</b> corrects the angular offset, so that the detected touch matches the actual one. From the paper (Figure 7).</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section id="evaluation" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">05</span></p>
-    <h2 class="h2" style="--c:4 / -1">Evaluation</h2>
-  </header>
-
-  <div class="row gap-l">
-    <div style="--c:1 / span 4">
-      <p class="h3">Safe to touch</p>
-      <div class="txt" style="margin-top:.6rem">
-        <p>A simple impact model treats the blade as a rigid strip striking a compliant fingertip. Its effective mass, tip speed and the contact time, measured with a torque sensor over ten strikes, give the peak force and pressure.</p>
-        <p>The torque sensor measured 1.01 N and 0.017 MPa, slightly below the estimate, likely because the elastic blade bent on impact. Both sit well under the 0.1–1 MPa reported to start cutting skin; a softer edge lengthens the contact and lowers the force further.</p>
-      </div>
+  <div class="row">
+    <div class="prose" style="--c:1 / span 5">
+      <h2>Evaluation</h2>
+      <h3>Safety</h3>
+      <p>A simple impact model treats the blade as a rigid strip striking a compliant fingertip. Its effective mass, tip speed and the contact time, measured with a torque sensor over ten strikes, give a peak force of 1.29 N and a peak pressure of 0.021 MPa. The torque sensor measured 1.01 N and 0.017 MPa, slightly below the estimate, likely because the elastic blade bent on impact. Both sit well under the 0.1–1 MPa reported to start cutting skin; a softer edge lengthens the contact and lowers the force further.</p>
     </div>
-    <figure class="plate rise" style="--c:5 / -1">
+    <figure class="plate rise" style="--c:7 / -1">
       <div class="safe">
         <div class="eq">
           <p><i>m</i><sub>eff</sub> = <i>M</i> / 3 = 3.67 g</p>
           <p><i>v</i> = <i>ωr</i> = 58.0 rad/s × 0.154 m = 8.93 m/s</p>
           <p><i>F</i><sub>peak</sub> ≈ π/2 · <i>m</i><sub>eff</sub> <i>v</i> / <i>t</i><sub>c</sub> = 1.29 N</p>
           <p><i>P</i><sub>peak</sub> = <i>F</i><sub>peak</sub> / <i>A</i> = 0.021 MPa</p>
-          <p class="small dim" style="font-family:var(--sans);line-height:1.5;margin-top:.5rem"><i>M</i> = 11 g, <i>t</i><sub>c</sub> = 40 ms, <i>A</i> = 4 mm edge × 15 mm finger</p>
+          <p class="note"><i>M</i> = 11 g, <i>t</i><sub>c</sub> = 40 ms, <i>A</i> = 4 mm edge × 15 mm finger</p>
         </div>
         <div>
           <div class="scale" role="img" aria-label="Pressure on a logarithmic scale from 0.01 to 1 megapascal: measured 0.017 and estimated 0.021, against a band from 0.1 to 1 where skin starts to cut">
@@ -343,133 +288,108 @@
           </div>
         </div>
       </div>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 17</span><span class="fig-t">About five times below a cut</span><span class="fig-d">Estimated (at the 550 RPM speed cap) and measured peak pressure of a blade strike, on a logarithmic scale.</span></figcaption>
+      <figcaption><b>Peak pressure of a blade strike,</b> estimated at the 550 RPM speed cap and measured, on a logarithmic scale. It stays about five times below a cut.</figcaption>
     </figure>
   </div>
-
-  <div class="row mt-l">
-    <figure class="ph gallery-item t-7 rise" style="--c:1 / span 7">
-  <img src="../../images/bloombeacon/fig28-auto-stall-1000.jpg" srcset="../../images/bloombeacon/fig28-auto-stall-500.jpg 500w, ../../images/bloombeacon/fig28-auto-stall-1000.jpg 815w" sizes="(min-width: 900px) 53vw, 100vw" width="815" height="308" data-full="../../images/bloombeacon/fig28-auto-stall-2000.jpg" data-srcset="../../images/bloombeacon/fig28-auto-stall-500.jpg 500w, ../../images/bloombeacon/fig28-auto-stall-1000.jpg 815w" alt="Two video stills: a hand tapping the spinning device, and the device stopped after hair caught in the blades" loading="lazy" decoding="async">
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 18</span><span class="fig-t">Stops for hair</span><span class="fig-d">A normal tap does not interrupt rotation (left), but the slowdown from tangled hair is detected within one turn, about 0.1 s, and the motor stops (right). Stills from the paper.</span></figcaption>
-</figure>
-    <figure class="ph gallery-item is-crop t-5 rise" style="--c:8 / -1">
-  <span class="ph-c" style="aspect-ratio:815 / 500"><img src="../../images/bloombeacon/fig09-finger-mount-1000.jpg" srcset="../../images/bloombeacon/fig09-finger-mount-500.jpg 374w" sizes="(min-width: 900px) 38vw, 100vw" width="374" height="329" data-full="../../images/bloombeacon/fig09-finger-mount-2000.jpg" data-srcset="../../images/bloombeacon/fig09-finger-mount-500.jpg 374w" alt="A finger held in a mount on a modified 3D printer, pressed onto the spinning blade" loading="lazy" decoding="async"></span>
-  <figcaption class="fig-cap"><span class="fig-n">Fig. 19</span><span class="fig-t">Controlled touches</span><span class="fig-d">A modified 3D printer pressed a fixed finger onto each electrode; 50 touches were collected per condition.</span></figcaption>
-</figure>
-  </div>
-
-  <div class="row mt-l gap-l">
-    <figure class="rise t-6" style="--c:1 / span 6">
-      <figure class="ph gallery-item on-white">
-  <img src="../../images/bloombeacon/paper-fig10-spread-1000.jpg" srcset="../../images/bloombeacon/paper-fig10-spread-500.jpg 500w, ../../images/bloombeacon/paper-fig10-spread-1000.jpg 812w" sizes="(min-width: 900px) 45vw, 100vw" width="812" height="686" data-full="../../images/bloombeacon/paper-fig10-spread-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig10-spread-500.jpg 500w, ../../images/bloombeacon/paper-fig10-spread-1000.jpg 812w" alt="Six fans of blue arcs showing how widely detected touches spread in angle: at 350, 450 and 550 RPM, and for flat, medium and high electrodes. The arcs are narrowest at 450 RPM." loading="lazy" decoding="async">
-</figure>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 20</span><span class="fig-t">How widely touches spread</span><span class="fig-d">From the paper (its Figure 10). The angle of each blue arc is twice the circular standard deviation of the detected touches. Speed has a significant effect on spread, which is smallest at 450 RPM; the effect of arch height is insignificant under controlled touches.</span></figcaption>
+  <div class="row">
+    <figure class="rise t-8" style="--c:1 / span 8">
+      <div class="ph gallery-item is-crop"><span class="ph-c" style="aspect-ratio:815 / 308"><img src="../../images/bloombeacon/fig28-auto-stall-1000.jpg" srcset="../../images/bloombeacon/fig28-auto-stall-500.jpg 500w, ../../images/bloombeacon/fig28-auto-stall-1000.jpg 815w" sizes="(min-width: 900px) 60vw, 100vw" width="815" height="308" data-full="../../images/bloombeacon/fig28-auto-stall-2000.jpg" data-srcset="../../images/bloombeacon/fig28-auto-stall-500.jpg 500w, ../../images/bloombeacon/fig28-auto-stall-1000.jpg 815w" alt="Two video stills: a hand tapping the spinning device, and the device stopped after hair caught in the blades" loading="lazy" decoding="async"></span></div>
+      <figcaption><b>Stops for hair.</b> A normal tap does not interrupt rotation (left), but the slowdown from tangled hair is detected within one turn, about 0.1 s, and the motor stops (right). Stills from the paper.</figcaption>
     </figure>
-    <figure class="rise t-6" style="--c:7 / -1">
-      <figure class="ph gallery-item on-white">
-  <img src="../../images/bloombeacon/paper-fig11-response-1000.jpg" srcset="../../images/bloombeacon/paper-fig11-response-500.jpg 500w, ../../images/bloombeacon/paper-fig11-response-1000.jpg 812w" sizes="(min-width: 900px) 45vw, 100vw" width="812" height="838" data-full="../../images/bloombeacon/paper-fig11-response-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig11-response-500.jpg 500w, ../../images/bloombeacon/paper-fig11-response-1000.jpg 812w" alt="Four bar charts with error bars. Average response time: 0.69 s at 350 RPM, 0.85 s at 450 and 0.53 s at 550; 0.93 s for flat, 0.85 s for medium and 0.65 s for high electrodes. Response rate: 92, 99 and 98 percent by speed; 95, 99 and 100 percent by electrode height." loading="lazy" decoding="async">
-</figure>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 21</span><span class="fig-t">Taller arches respond faster</span><span class="fig-d">From the paper (its Figure 11). Top: average time from touch to an LED response, filmed at 240 fps over 80 touches per blade. Bottom: the share of touches detected within 5 s. The fastest means came at 550 RPM and with 20 mm arches, which also caught every touch within the 5 s limit.</span></figcaption>
+    <figure class="rise t-4" style="--c:9 / -1">
+      <div class="ph gallery-item is-crop"><span class="ph-c" style="aspect-ratio:392 / 308"><img src="../../images/bloombeacon/fig09-finger-mount-1000.jpg" srcset="../../images/bloombeacon/fig09-finger-mount-500.jpg 374w" sizes="(min-width: 900px) 30vw, 100vw" width="374" height="329" data-full="../../images/bloombeacon/fig09-finger-mount-2000.jpg" data-srcset="../../images/bloombeacon/fig09-finger-mount-500.jpg 374w" alt="A finger held in a mount on a modified 3D printer, pressed onto the spinning blade" loading="lazy" decoding="async"></span></div>
+      <figcaption><b>Controlled touches.</b> A fixed finger in a modified 3D printer.</figcaption>
     </figure>
   </div>
-
-  <div class="row mt-l gap-l">
-    <div style="--c:1 / span 4">
-      <p class="h3">Touch, pet, scratch</p>
-      <div class="txt" style="margin-top:.6rem">
-        <p>Ten participants aged 21 to 65 tapped targets that appeared on the spinning display: 64 targets in each of five speed and arch-height conditions, 3,200 taps in all.</p>
-        <p>They then tried seven gestures on three devices spinning side by side with flat, 5 mm and 20 mm arches, rating each for comfort.</p>
-      </div>
-      <div class="stats mt" style="grid-template-columns:1fr 1fr">
-        <div class="stat"><b>10</b><span>participants, aged 21 to 65</span></div>
-        <div class="stat"><b>3,200</b><span>taps on targets shown on the spinning display</span></div>
-        <div class="stat"><b>7</b><span>gestures on three arch heights</span></div>
-        <div class="stat"><b>4.0<small>to</small>6.3</b><span>comfort out of 7, before and after seeing someone else touch it</span></div>
-      </div>
+  <div class="row">
+    <div class="prose stick" style="--c:1 / span 5">
+      <h3>Controlled touches</h3>
+      <p>A modified 3D printer pressed a fixed finger onto each electrode, and 50 touches were collected per condition. Speed has a significant effect on the spread of the detected touches, which is smallest at 450 RPM; the effect of arch height is insignificant under controlled touches. In a separate test of 80 touches per blade, filmed at 240 fps, responses were fastest on average at 550 RPM and with 20 mm arches, which also caught every touch within the 5 s limit.</p>
     </div>
-    <figure class="rise" style="--c:5 / -1">
-      <figure class="ph gallery-item on-white">
-  <img src="../../images/bloombeacon/paper-fig14-gestures-1000.jpg" srcset="../../images/bloombeacon/paper-fig14-gestures-500.jpg 500w, ../../images/bloombeacon/paper-fig14-gestures-1000.jpg 812w" sizes="(min-width: 900px) 60vw, 100vw" width="812" height="607" data-full="../../images/bloombeacon/paper-fig14-gestures-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig14-gestures-500.jpg 500w, ../../images/bloombeacon/paper-fig14-gestures-1000.jpg 812w" alt="Seven photographs of a hand on the spinning display. Conventional touchscreen gestures: tap, hold, slide, zoom in and out. Common gestures on soft surfaces: scratch, pet, light punch." loading="lazy" decoding="async">
-</figure>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 22</span><span class="fig-t">Seven gestures</span><span class="fig-d">From the paper (its Figure 14): the gestures participants were asked to perform, four conventional touchscreen gestures and three common on soft surfaces. Each was rated from 1 to 7 for comfort on each electrode height.</span></figcaption>
+    <div class="stack" style="--c:7 / -1">
+    <figure class="rise">
+      <div class="ph gallery-item is-fit" style="aspect-ratio:6 / 5"><img src="../../images/bloombeacon/paper-fig10-spread-1000.jpg" srcset="../../images/bloombeacon/paper-fig10-spread-500.jpg 500w, ../../images/bloombeacon/paper-fig10-spread-1000.jpg 812w" sizes="(min-width: 900px) 45vw, 100vw" width="812" height="686" data-full="../../images/bloombeacon/paper-fig10-spread-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig10-spread-500.jpg 500w, ../../images/bloombeacon/paper-fig10-spread-1000.jpg 812w" alt="Six fans of blue arcs showing how widely detected touches spread in angle: at 350, 450 and 550 RPM, and for flat, medium and high electrodes. The arcs are narrowest at 450 RPM." loading="lazy" decoding="async"></div>
+      <figcaption><b>How widely touches spread.</b> The angle of each blue arc is twice the circular standard deviation of the detected touches. From the paper (Figure 10).</figcaption>
     </figure>
-  </div>
-
-  <div class="row mt-l gap-l">
-    <figure class="rise t-12" style="--c:1 / span 7">
-      <figure class="ph gallery-item on-white">
-  <img src="../../images/bloombeacon/paper-fig22-gesture-ratings-1000.jpg" srcset="../../images/bloombeacon/paper-fig22-gesture-ratings-500.jpg 500w, ../../images/bloombeacon/paper-fig22-gesture-ratings-1000.jpg 812w" sizes="(min-width: 900px) 53vw, 100vw" width="812" height="496" data-full="../../images/bloombeacon/paper-fig22-gesture-ratings-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig22-gesture-ratings-500.jpg 500w, ../../images/bloombeacon/paper-fig22-gesture-ratings-1000.jpg 812w" alt="Bar chart with error bars: mean comfort from 1 to 7 for tapping, holding, sliding, zooming, scratching, petting and light punching, on flat, medium and high electrodes. The high electrodes score highest for every gesture, from 5.4 for zooming to 6.5 for tapping." loading="lazy" decoding="async">
-</figure>
-      <figcaption class="fig-cap"><span class="fig-n">Fig. 23</span><span class="fig-t">Every gesture felt best on the tallest arches</span><span class="fig-d">From the paper (its Figure 22): participant ratings of each gesture on flat, medium (5 mm) and high (20 mm) arches. Taps and holds scored highest; sliding and zooming, which need continuous contact, felt “a bit in the air” (P8). Soft-surface gestures such as petting and scratching worked best on the tallest arches.</span></figcaption>
+    <figure class="rise">
+      <div class="ph gallery-item is-fit" style="aspect-ratio:1 / 1"><img src="../../images/bloombeacon/paper-fig11-response-1000.jpg" srcset="../../images/bloombeacon/paper-fig11-response-500.jpg 500w, ../../images/bloombeacon/paper-fig11-response-1000.jpg 812w" sizes="(min-width: 900px) 45vw, 100vw" width="812" height="838" data-full="../../images/bloombeacon/paper-fig11-response-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig11-response-500.jpg 500w, ../../images/bloombeacon/paper-fig11-response-1000.jpg 812w" alt="Four bar charts with error bars. Average response time: 0.69 s at 350 RPM, 0.85 s at 450 and 0.53 s at 550; 0.93 s for flat, 0.85 s for medium and 0.65 s for high electrodes. Response rate: 92, 99 and 98 percent by speed; 95, 99 and 100 percent by electrode height." loading="lazy" decoding="async"></div>
+      <figcaption><b>Response time and rate.</b> Top: average time from touch to an LED response, filmed at 240 fps over 80 touches per blade. Bottom: the share of touches detected within 5 s. From the paper (Figure 11).</figcaption>
     </figure>
-    <div class="quotes" style="--c:8 / -1;grid-template-columns:1fr">
-      <blockquote class="quote"><p>“Less fear, the most fun, like flapping wings.”</p><cite>P3, on the 20 mm arches</cite></blockquote>
-      <blockquote class="quote"><p>“Petting a touch screen does nothing; [the high blade] is nice.”</p><cite>P5</cite></blockquote>
-      <blockquote class="quote"><p>“[Punch] feels very padded, feels very comfortable.”</p><cite>P1</cite></blockquote>
     </div>
   </div>
-
+  <div class="row">
+    <div class="prose stick" style="--c:1 / span 5">
+      <h3>User study</h3>
+      <p>Ten participants aged 21 to 65 tapped targets that appeared on the spinning display: 64 targets in each of five speed and arch-height conditions, 3,200 taps in all. They then tried seven gestures on three devices spinning side by side with flat, 5 mm and 20 mm arches, rating each for comfort from 1 to 7.</p>
+      <p>Every gesture felt best on the tallest arches. Taps and holds scored highest; sliding and zooming, which need continuous contact, felt “a bit in the air” (P8). P3 said of the 20 mm arches: “Less fear, the most fun, like flapping wings.” For P5, “Petting a touch screen does nothing; [the high blade] is nice,” and for P1, “[Punch] feels very padded, feels very comfortable.” Comfort with touching the display rose from 4.0 to 6.3 out of 7 after a researcher had demonstrated it.</p>
+    </div>
+    <div class="stack" style="--c:7 / -1">
+    <figure class="rise">
+      <div class="ph gallery-item is-fit" style="aspect-ratio:4 / 3"><img src="../../images/bloombeacon/paper-fig14-gestures-1000.jpg" srcset="../../images/bloombeacon/paper-fig14-gestures-500.jpg 500w, ../../images/bloombeacon/paper-fig14-gestures-1000.jpg 812w" sizes="(min-width: 900px) 45vw, 100vw" width="812" height="607" data-full="../../images/bloombeacon/paper-fig14-gestures-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig14-gestures-500.jpg 500w, ../../images/bloombeacon/paper-fig14-gestures-1000.jpg 812w" alt="Seven photographs of a hand on the spinning display. Conventional touchscreen gestures: tap, hold, slide, zoom in and out. Common gestures on soft surfaces: scratch, pet, light punch." loading="lazy" decoding="async"></div>
+      <figcaption><b>Seven gestures:</b> four conventional on touchscreens and three common on soft surfaces. From the paper (Figure 14).</figcaption>
+    </figure>
+    <figure class="rise">
+      <div class="ph gallery-item is-fit" style="aspect-ratio:16 / 10"><img src="../../images/bloombeacon/paper-fig22-gesture-ratings-1000.jpg" srcset="../../images/bloombeacon/paper-fig22-gesture-ratings-500.jpg 500w, ../../images/bloombeacon/paper-fig22-gesture-ratings-1000.jpg 812w" sizes="(min-width: 900px) 45vw, 100vw" width="812" height="496" data-full="../../images/bloombeacon/paper-fig22-gesture-ratings-2000.jpg" data-srcset="../../images/bloombeacon/paper-fig22-gesture-ratings-500.jpg 500w, ../../images/bloombeacon/paper-fig22-gesture-ratings-1000.jpg 812w" alt="Bar chart with error bars: mean comfort from 1 to 7 for tapping, holding, sliding, zooming, scratching, petting and light punching, on flat, medium and high electrodes. The high electrodes score highest for every gesture, from 5.4 for zooming to 6.5 for tapping." loading="lazy" decoding="async"></div>
+      <figcaption><b>Comfort of each gesture</b> on flat, medium (5 mm) and high (20 mm) arches. From the paper (Figure 22).</figcaption>
+    </figure>
+    </div>
+  </div>
 </section>
 
 <section id="applications" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">06</span></p>
-    <h2 class="h2" style="--c:4 / -1">Applications</h2>
-  </header>
-
-  <div class="row gap-l">
-    <p class="lead" style="--c:1 / span 8">The paper’s applications augment objects that have no room for a screen, pop up as a barrier when needed, and overlay information on the world, then <em>fold away when the motor stops.</em></p>
+  <div class="row">
+    <div class="prose" style="--c:1 / span 5">
+      <h2>Applications</h2>
+      <p>The paper’s applications augment objects that have no room for a screen, pop up as a barrier when needed, and overlay information on the world, then fold away when the motor stops.</p>
+    </div>
+    <figure class="rise" style="--c:7 / -1">
+      <div class="ph gallery-item is-crop"><span class="ph-c" style="aspect-ratio:2 / 1"><img src="../../images/bloombeacon/fig25-speaker-place-1000.jpg" srcset="../../images/bloombeacon/fig25-speaker-place-500.jpg 500w, ../../images/bloombeacon/fig25-speaker-place-1000.jpg 800w" sizes="(min-width: 900px) 45vw, 100vw" width="800" height="347" data-full="../../images/bloombeacon/fig25-speaker-place-2000.jpg" data-srcset="../../images/bloombeacon/fig25-speaker-place-500.jpg 500w, ../../images/bloombeacon/fig25-speaker-place-1000.jpg 800w" alt="The folded device being placed on top of a basic speaker" loading="lazy" decoding="async"></span></div>
+      <figcaption><b>A speaker that shows its song.</b> Set on a small speaker, the device shows the album art of the playing song, and touching graphical buttons on the spinning surface changes tracks. The speaker itself stays unchanged.</figcaption>
+    </figure>
   </div>
-  <div class="row mt">
-    <article class="card rise t-6" style="--c:1 / span 6"><h3 class="card-h"><i>1</i>A speaker that shows its song</h3><figure class="ph gallery-item is-crop">
-  <span class="ph-c" style="aspect-ratio:2 / 1"><img src="../../images/bloombeacon/fig25-speaker-place-1000.jpg" srcset="../../images/bloombeacon/fig25-speaker-place-500.jpg 500w, ../../images/bloombeacon/fig25-speaker-place-1000.jpg 800w" sizes="(min-width: 900px) 45vw, 100vw" width="800" height="347" data-full="../../images/bloombeacon/fig25-speaker-place-2000.jpg" data-srcset="../../images/bloombeacon/fig25-speaker-place-500.jpg 500w, ../../images/bloombeacon/fig25-speaker-place-1000.jpg 800w" alt="The folded device being placed on top of a basic speaker" loading="lazy" decoding="async"></span>
-</figure><div class="card-b">Set on a small speaker, the device shows the album art of the playing song, and touching graphical buttons on the spinning surface changes tracks. The speaker itself stays unchanged.</div></article>
-    <article class="card rise t-6" style="--c:7 / -1"><h3 class="card-h"><i>2</i>Pop-up barrier</h3><figure class="ph gallery-item is-crop">
-  <span class="ph-c" style="aspect-ratio:2 / 1"><img src="../../images/bloombeacon/fig26-chemical-shelf-1000.jpg" srcset="../../images/bloombeacon/fig26-chemical-shelf-500.jpg 500w, ../../images/bloombeacon/fig26-chemical-shelf-1000.jpg 815w" sizes="(min-width: 900px) 45vw, 100vw" width="815" height="679" data-full="../../images/bloombeacon/fig26-chemical-shelf-2000.jpg" data-srcset="../../images/bloombeacon/fig26-chemical-shelf-500.jpg 500w, ../../images/bloombeacon/fig26-chemical-shelf-1000.jpg 815w" alt="Four stills: the device on a lab shelf blooming to block a bare hand reaching for chemical bottles" loading="lazy" decoding="async"></span>
-</figure><div class="card-b">On a lab shelf it blooms to block a gloveless hand and asks for confirmation.</div></article>
-    <article class="card rise t-6" style="--c:1 / span 6"><h3 class="card-h"><i>3</i>Soft surfaces</h3><figure class="ph gallery-item is-crop">
-  <span class="ph-c" style="aspect-ratio:2 / 1"><img src="../../images/bloombeacon/fig24-dog-1000.jpg" srcset="../../images/bloombeacon/fig24-dog-500.jpg 500w, ../../images/bloombeacon/fig24-dog-1000.jpg 800w" sizes="(min-width: 900px) 45vw, 100vw" width="800" height="602" data-full="../../images/bloombeacon/fig24-dog-2000.jpg" data-srcset="../../images/bloombeacon/fig24-dog-500.jpg 500w, ../../images/bloombeacon/fig24-dog-1000.jpg 800w" alt="A dog’s photo shown on the spinning display and petted by hand, with a side view of the blades" loading="lazy" decoding="async"></span>
-</figure><div class="card-b">A rendered furry dog is petted through the soft, tall arches.</div></article>
-    <article class="card rise t-6" style="--c:7 / -1"><h3 class="card-h"><i>4</i>On a paper map</h3><figure class="ph gallery-item is-crop">
-  <span class="ph-c" style="aspect-ratio:2 / 1"><img src="../../images/bloombeacon/fig27-map-1000.jpg" srcset="../../images/bloombeacon/fig27-map-500.jpg 500w, ../../images/bloombeacon/fig27-map-1000.jpg 815w" sizes="(min-width: 900px) 45vw, 100vw" width="815" height="864" data-full="../../images/bloombeacon/fig27-map-2000.jpg" data-srcset="../../images/bloombeacon/fig27-map-500.jpg 500w, ../../images/bloombeacon/fig27-map-1000.jpg 815w" alt="The device moved across a paper map, showing weather over the area beneath it" loading="lazy" decoding="async"></span>
-</figure><div class="card-b">Moved across a map, it shows local weather and switches to a heat map on touch.</div></article>
+  <div class="row">
+    <figure class="rise t-4" style="--c:1 / span 4">
+      <div class="ph gallery-item is-crop"><span class="ph-c" style="aspect-ratio:4 / 3"><img src="../../images/bloombeacon/fig26-chemical-shelf-1000.jpg" srcset="../../images/bloombeacon/fig26-chemical-shelf-500.jpg 500w, ../../images/bloombeacon/fig26-chemical-shelf-1000.jpg 815w" sizes="(min-width: 900px) 30vw, 100vw" width="815" height="679" data-full="../../images/bloombeacon/fig26-chemical-shelf-2000.jpg" data-srcset="../../images/bloombeacon/fig26-chemical-shelf-500.jpg 500w, ../../images/bloombeacon/fig26-chemical-shelf-1000.jpg 815w" alt="Four stills: the device on a lab shelf blooming to block a bare hand reaching for chemical bottles" loading="lazy" decoding="async"></span></div>
+      <figcaption><b>Pop-up barrier.</b> On a lab shelf it blooms to block a gloveless hand and asks for confirmation.</figcaption>
+    </figure>
+    <figure class="rise t-4" style="--c:5 / span 4">
+      <div class="ph gallery-item is-crop"><span class="ph-c" style="aspect-ratio:4 / 3"><img src="../../images/bloombeacon/fig24-dog-1000.jpg" srcset="../../images/bloombeacon/fig24-dog-500.jpg 500w, ../../images/bloombeacon/fig24-dog-1000.jpg 800w" sizes="(min-width: 900px) 30vw, 100vw" width="800" height="602" data-full="../../images/bloombeacon/fig24-dog-2000.jpg" data-srcset="../../images/bloombeacon/fig24-dog-500.jpg 500w, ../../images/bloombeacon/fig24-dog-1000.jpg 800w" alt="A dog’s photo shown on the spinning display and petted by hand, with a side view of the blades" loading="lazy" decoding="async"></span></div>
+      <figcaption><b>Soft surfaces.</b> A rendered furry dog is petted through the soft, tall arches.</figcaption>
+    </figure>
+    <figure class="rise t-4" style="--c:9 / -1">
+      <div class="ph gallery-item is-crop"><span class="ph-c" style="aspect-ratio:4 / 3"><img src="../../images/bloombeacon/fig27-map-1000.jpg" srcset="../../images/bloombeacon/fig27-map-500.jpg 500w, ../../images/bloombeacon/fig27-map-1000.jpg 815w" sizes="(min-width: 900px) 30vw, 100vw" width="815" height="864" data-full="../../images/bloombeacon/fig27-map-2000.jpg" data-srcset="../../images/bloombeacon/fig27-map-500.jpg 500w, ../../images/bloombeacon/fig27-map-1000.jpg 815w" alt="The device moved across a paper map, showing weather over the area beneath it" loading="lazy" decoding="async"></span></div>
+      <figcaption><b>On a paper map.</b> Moved across a map, it shows local weather and switches to a heat map on touch.</figcaption>
+    </figure>
   </div>
-
 </section>
 
 <section id="press" class="sec">
-  <header class="sec-head row">
-    <p class="sec-tag" style="--c:1 / span 3"><span class="sec-n">07</span></p>
-    <h2 class="h2" style="--c:4 / -1">Press</h2>
-  </header>
-
-  <div class="row gap-l">
-    <div class="t-12" style="--c:1 / span 5">
-      <p class="cap dim" style="margin-bottom:.6rem">Read and watch</p>
-      <ul class="links links--l">
-        <li><a href="https://doi.org/10.1145/3772318.3790357"><span>Paper</span><span>ACM Digital Library</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-        <li><a href="https://www.axlab.cs.uchicago.edu/projects/bloombeacon"><span>Lab</span><span>AxLab project page</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-        <li><a href="https://www.youtube.com/watch?v=ir3hBJ-Z51c"><span>Film</span><span>CHI 2026 video</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
+  <div class="row">
+    <div class="prose" style="--c:1 / span 5">
+      <h2>Press</h2>
+      <ul class="links">
+        <li><a href="https://news.uchicago.edu/story/uchicago-scientists-create-interactive-screens-can-appear-demand">UChicago News</a></li>
+        <li><a href="https://hackaday.com/2026/05/23/touchable-pov-display-blooms-in-mid-air/">Hackaday</a></li>
+        <li><a href="https://www.hackster.io/news/the-bloombeacon-uses-persistence-of-vision-to-produce-on-demand-floating-touchscreens-90668d613831">Hackster.io</a></li>
+        <li><a href="https://techxplore.com/news/2026-07-scientists-interactive-screens-demand.html">Tech Xplore</a></li>
+        <li><a href="https://www.audacy.com/wxrt/news/local/u-chicago-scientist-designs-device-that-allows-users-to-conjure-up-interactive-screens-on-demand">Audacy</a></li>
+        <li><a href="https://www.youtube.com/watch?v=k6RjNKTdeRQ&amp;t=7171s">ChicagoLive, Fox 32 Chicago</a></li>
       </ul>
     </div>
-    <div class="t-12" style="--c:7 / -1">
-      <p class="cap dim" style="margin-bottom:.6rem">Press</p>
-      <ul class="links links--l">
-        <li><a href="https://news.uchicago.edu/story/uchicago-scientists-create-interactive-screens-can-appear-demand"><span>Press</span><span>UChicago News</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-        <li><a href="https://hackaday.com/2026/05/23/touchable-pov-display-blooms-in-mid-air/"><span>Press</span><span>Hackaday</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-        <li><a href="https://www.hackster.io/news/the-bloombeacon-uses-persistence-of-vision-to-produce-on-demand-floating-touchscreens-90668d613831"><span>Press</span><span>Hackster.io</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-        <li><a href="https://techxplore.com/news/2026-07-scientists-interactive-screens-demand.html"><span>Press</span><span>Tech Xplore</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-        <li><a href="https://www.audacy.com/wxrt/news/local/u-chicago-scientist-designs-device-that-allows-users-to-conjure-up-interactive-screens-on-demand"><span>Press</span><span>Audacy</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
-        <li><a href="https://www.youtube.com/watch?v=k6RjNKTdeRQ&amp;t=7171s"><span>TV</span><span>ChicagoLive, Fox 32 Chicago</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a></li>
+    <div class="prose" style="--c:7 / span 5">
+      <h2>Read and watch</h2>
+      <ul class="links">
+        <li><a href="https://doi.org/10.1145/3772318.3790357">The paper, ACM Digital Library</a></li>
+        <li><a href="https://www.axlab.cs.uchicago.edu/projects/bloombeacon">AxLab project page</a></li>
+        <li><a href="https://www.youtube.com/watch?v=ir3hBJ-Z51c">CHI 2026 video</a></li>
       </ul>
     </div>
   </div>
-
 </section>
 
 
   <a class="pager" href="../../projects/mycotrace/">
-    <span class="pager-k">Next <i>02/06</i></span>
+    <span class="pager-k">Next <i>02/08</i></span>
     <span class="pager-t">MycoTrace</span>
     <span class="pager-a"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
   </a>
@@ -479,10 +399,10 @@
   </footer>
 </main>
 
-<script src="../../assets/js/gallery.js?623492095606432885" defer></script>
-<script src="../../assets/js/sheet.js?623492095606432885" defer></script>
+<script src="../../assets/js/gallery.js?833823898318076039" defer></script>
+<script src="../../assets/js/sheet.js?833823898318076039" defer></script>
 <script src="../../assets/js/fig-bloombeacon.js?495621588446560259" defer></script>
-<script src="../../assets/js/cad.js?675970823875420516" defer></script>
+<script src="../../assets/js/cad.js?781919647890095784" defer></script>
 </body>
 
 </html>
