@@ -13,7 +13,7 @@
 .die-ink { pointer-events: none; }
 .sheet .die-still { display: block; width: 100%; height: auto; }
 html:not(.js) .die-map, .die.is-still .die-map { height: auto; }
-html:not(.js) :is(.die-gl, .die-ink, .die-rows, .die-tag, .die-line, .die-num), .die.is-still :is(.die-ink, .die-rows, .die-tag, .die-line, .die-num) { display: none; }
+html:not(.js) :is(.die-gl, .die-ink, .die-rows, .die-tag, .die-in, .die-line, .die-num), .die.is-still :is(.die-ink, .die-rows, .die-tag, .die-in, .die-line, .die-num) { display: none; }
 
 /* title and first sentence, top right */
 .die-top { position: absolute; z-index: 2; left: calc(97 * var(--fs)); right: var(--m); top: calc(1.9 * var(--fs)); pointer-events: none; transition: opacity 0.35s ease, visibility 0.35s; }
@@ -22,6 +22,8 @@ html:not(.js) :is(.die-gl, .die-ink, .die-rows, .die-tag, .die-line, .die-num), 
 .die-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }       /* a heading for the menu and for screen readers */
 .die-name { container-type: inline-size; }
 .die-title { white-space: nowrap; }
+.die-small { display: none; }          /* what the caption at the weights says, for where there is no caption */
+html:not(.js) .die-small, .die.is-still .die-small { display: inline; }
 .sheet .die-lead { margin-top: calc(1.2 * var(--fs)); font-size: var(--txt); line-height: 1.4; text-wrap: pretty; }
 
 .die-lead button { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; pointer-events: auto; transition: color 0.2s ease; }
@@ -52,10 +54,14 @@ html:not(.js) .die-live, .die.is-still .die-live { display: none; }
 
 /* the results at the left edge, the brackets beside the weights, the number at a light */
 .die-rows { position: absolute; left: calc(1.4 * var(--fs)); top: calc(5.4 * var(--fs)); width: calc(13 * var(--fs)); height: calc(64 * var(--fs)); cursor: pointer; transition: opacity 0.35s ease; }
-.sheet .die-rows-tag { position: absolute; left: calc(1.4 * var(--fs)); top: calc(2.5 * var(--fs)); width: calc(13 * var(--fs)); text-align: center; pointer-events: none; transition: opacity 0.35s ease; }
-.die.is-near .die-rows, .die.is-near .die-rows-tag { opacity: 0; pointer-events: none; }
-.sheet .die-line { position: absolute; left: 0; top: 0; width: 3.4rem; border-left: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); font: 400 var(--t-note)/1 var(--sans); color: var(--soft); pointer-events: none; opacity: 0; display: grid; align-content: center; }
-.die-line span { padding-left: 0.5rem; white-space: nowrap; }
+.sheet .die-rows-tag { position: absolute; left: calc(1.4 * var(--fs)); top: calc(2.5 * var(--fs)); width: max-content; min-width: calc(13 * var(--fs)); text-align: center; pointer-events: none; transition: opacity 0.35s ease; }
+/* the caption at the head of the weights; their signs begin below it (brim in fig-chip.js) */
+.sheet .die-in { position: absolute; left: calc(53.7 * var(--fs)); top: calc(2.5 * var(--fs)); width: max(calc(34 * var(--fs)), 15rem); font: 400 var(--t-note)/1.35 var(--sans); color: var(--fg); text-wrap: balance; pointer-events: none; transition: opacity 0.35s ease; }
+.die.is-near :is(.die-rows, .die-rows-tag, .die-in), .die:not(.is-live) .die-in, .die.is-loading:not(.is-again) .die-in { opacity: 0; pointer-events: none; }
+.sheet .die-line { position: absolute; left: 0; top: 0; width: 3.4rem; border-left: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); font: 400 var(--t-note)/1.2 var(--sans); color: var(--soft); pointer-events: none; opacity: 0; display: grid; align-content: center; }
+.die-line span { padding-left: 0.5rem; white-space: pre; }
+.sheet .die-line.is-next { border-color: var(--fg); color: var(--fg); }
+.die-line.is-next::after { content: ""; position: absolute; left: -0.5px; bottom: 0; width: 0.5rem; height: 0.5rem; border: solid var(--fg); border-width: 0 1px 1px 0; transform: translate(-50%, 0) rotate(45deg); transform-origin: 50% 50%; }
 .sheet .die-num { position: absolute; left: 0; top: 0; font: 500 var(--t-note)/1 var(--sans); font-stretch: 125%; font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; pointer-events: none; opacity: 0; }
 .die-num:not(:empty) { margin: -1.7rem 0 0 0.5rem; padding: 0.3rem 0.45rem; border-radius: 4px; background: color-mix(in srgb, var(--bg) 92%, transparent); }
 
@@ -117,7 +123,8 @@ html:not(.js) .die-wide, .die.is-still ~ .die-rest .die-wide { display: none; }
   .die-map { height: calc(145 * var(--fs)); }
   .die-read { left: var(--m); right: auto; top: 0; bottom: auto; width: calc(45 * var(--fs)); }
   .sheet .die-ask { font-size: 1.35rem; }
-  .die-rows, .sheet .die-rows-tag, .die-line, .die-b[data-tick], .die-wide { display: none; }
+  .die-rows, .sheet .die-rows-tag, .sheet .die-in, .die-line, .die-b[data-tick], .die-wide { display: none; }
+  .die-small { display: inline; }
 }
 /* the title spans its column: “Character” is 7.69 times as wide as its type is large. Without a script, so that nothing moves when the font comes late */
 @supports (width: 1cqi) { .die-title { font-size: calc(100cqi / 7.69); } }

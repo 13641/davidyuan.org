@@ -310,9 +310,10 @@
   const barH = (document.querySelector('.bar') || { offsetHeight: 44 }).offsetHeight; addEventListener('scroll', pinCard, { passive: true });
   function glide(v, ms = 520) { v = hold(v); if (calm.matches) { S.move = null; show(v); return; } S.move = { a: { ...S.view }, b: v, t: 0, ms }; wake(); }
   function zoomAt(px, py, k, soft = true) { const o = S.move ? S.move.b : S.view, s = Math.min(Math.max(o.s * k, S.fit.s), 170), q = s / o.s, v = { s, x: px - (px - o.x) * q, y: py - (py - o.y) * q }; if (soft) glide(v); else { S.move = null; show(hold(v)); } }
+  const intro = one('.die-in'), crown = () => { S.head = S.fit && S.turn && intro && intro.offsetHeight ? (intro.offsetTop + intro.offsetHeight) / S.fit.s - 0.4 : -0.8; };
   function resize() {
     const W = map.clientWidth; if (!W || !D) return; const near = S.fit && zoomed(), mid = near && [(S.w / 2 - S.view.x) / S.view.s, (S.h / 2 - S.view.y) / S.view.s], turn = W >= 640 ? 1 : 0, s = turn ? W / 159 : W / 109, h = Math.round((turn ? 109.5 : 145) * s), same = S.turn === turn; S.turn = turn;
-    S.w = W; S.h = h; S.fit = turn ? { s, x: s, y: s } : { s, x: s, y: -1.5 * s }; map.style.height = `${h}px`; root.style.setProperty('--fs', `${s}px`); root.classList.toggle('is-upright', !turn);
+    S.w = W; S.h = h; S.fit = turn ? { s, x: s, y: s } : { s, x: s, y: -1.5 * s }; map.style.height = `${h}px`; root.style.setProperty('--fs', `${s}px`); root.classList.toggle('is-upright', !turn); crown();
     S.dpr = Math.min(window.devicePixelRatio || 1, 2.5, Math.sqrt(8.5e6 / (W * h))); for (const c of [glc, ink]) { c.width = Math.round(W * S.dpr); c.height = Math.round(h * S.dpr); }
     G.shots.forEach((q, i) => { gl.bindTexture(gl.TEXTURE_2D, q.t); if (i) gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, glc.width, glc.height, 0, gl.RED, gl.UNSIGNED_BYTE, null); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, glc.width, glc.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); plainly(i ? gl.NEAREST : gl.LINEAR); gl.bindFramebuffer(gl.FRAMEBUFFER, q.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, q.t, 0); }); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     S.move = null; show(near && same ? hold({ s: S.view.s, x: S.w / 2 - mid[0] * S.view.s, y: S.h / 2 - mid[1] * S.view.s }) : { ...S.fit }); listed = ''; ground();
@@ -380,19 +381,20 @@
 
   // ------------------------------------------------------------------ the weights: those that wait in front of the ports, and those on the way to their gates
   const PITCH = 8.7, SIDE = 48.9, SLOTS = 7;                              // tiles from one line of weights to the next; where the first one ends; how many are drawn
+  const brim = () => S.head - (S.head + 0.8) * Math.min(1, Math.max(0, S.view.s / S.fit.s - 1) / 0.4);      // where the signs begin: under the caption, or at the edge once the drawing is enlarged and the caption gone
   const shift = () => ease((S.T - now) / 0.42), place = (i, slot) => [SIDE - slot * PITCH - R.net.wait[i][1], R.net.wait[i][0]];
   function along(p, l, d) { let a = 0, b = l.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (l[m] <= d) a = m; else b = m; } const t = l[b] > l[a] ? Math.min(1, Math.max(0, (d - l[a]) / (l[b] - l[a]))) : 0; return [p[2 * a] + (p[2 * b] - p[2 * a]) * t, p[2 * a + 1] + (p[2 * b + 1] - p[2 * a + 1]) * t]; }
   // under the pointer the signs make room and grow
   function lens(X, Y) { const c = S.near; if (!c || c[2] < 0.01) return [X, Y, 1]; const dx = X - c[0], dy = Y - c[1], d = Math.hypot(dx, dy), k = d < 5 ? (1 - d / 5) ** 2 * c[2] : 0; return k ? [X + dx * k * 0.9, Y + dy * k * 0.9, 1 + 0.95 * k] : [X, Y, 1]; }
   const arrive = () => (S.again ? 1 : ease((S.grow - 0.66) / 0.34));
   function signs(time) {
-    const g = G.signs, f = S.T - now, sh = shift(), L = R.LINES, only = S.pin && S.pin.path, small = S.view.s < 6, size = small ? 0.8 : 0.66, on = S.sign, come = arrive(), show_ = S.appear * come, fall = (1 - come) * 34;      // at the start they fall into place
+    const edge = brim(), g = G.signs, f = S.T - now, sh = shift(), L = R.LINES, only = S.pin && S.pin.path, small = S.view.s < 6, size = small ? 0.8 : 0.66, on = S.sign, come = arrive(), show_ = S.appear * come, fall = (1 - come) * 34;      // at the start they fall into place
     for (let q = 1; q <= SLOTS; q++) {
       const n = now + q; if (n >= L) break; const slot = q - sh, head = n % 33 === 0;
       for (let i = 0; i < 256; i++) {
-        const p = place(i, slot); p[0] -= fall; if (p[0] < -0.8) continue; let [X, Y] = XY(p[0], p[1]), k; [X, Y, k] = lens(X, Y); const v = R.take(n, i), new_ = !head && v !== R.was(n, i), is = on && on.n === n && on.i === i, out = only && (i < S.pin.path.lo || i > S.pin.path.hi);
+        const p = place(i, slot); p[0] -= fall; if (p[0] < edge) continue; let [X, Y] = XY(p[0], p[1]), k; [X, Y, k] = lens(X, Y); const v = R.take(n, i), new_ = !head && v !== R.was(n, i), is = on && on.n === n && on.i === i, out = only && (i < S.pin.path.lo || i > S.pin.path.hi);
         let up = v; const b = S.born.get(n * 256 + i); if (b !== undefined) { const t = (time - b) / 260; if (t >= 1) S.born.delete(n * 256 + i); else up = v ? ease(t) : 1 - ease(t); }
-        const a = Math.min(1, Math.max(0, (p[0] + 0.8) / 9)) * show_ * (out ? 0.16 : head ? 0.42 : 0.86 + 0.14 * (k - 1));
+        const a = Math.min(1, Math.max(0, (p[0] - edge) / 8)) * show_ * (out ? 0.16 : head ? 0.42 : 0.86 + 0.14 * (k - 1));
         g.add(X, Y, (head ? 0.5 : size) * k, a, head ? 2 + v : up, head ? 0 : up, is ? 1 : new_ ? 0.6 : 0);
       }
     }
@@ -546,7 +548,7 @@
       if (now < end + 4 + 19) return [row, now < end + 4 + 13 ? 'The difference stays in the running total until all weights of the row have come.' : 'The totals are scaled one last time.', '', 'mult']; const y = R.out.get(p.row); return y ? [`${real(y[1])} → ${real(y[0])}`, `${row} comes out different.`, '', 'result'] : [row, '', '', 'result'];
     }
     const m = S.mark, t = m ? now - m.n - 4 : 99; if (t >= -4 && t < 19) { const [a, b, part] = TELL[t]; let q = t === 9 ? ['p', 'p'] : ['s10', 's10'], h = 0; return [a, b.replace(/#/g, () => many(value(q[h], h++, now))), '', part]; }
-    const last = [...R.out.keys()].pop(); return S.busy ? ['', '', '', null] : last === undefined ? ['4,096 weights', 'make up one row. They come in 256 at a time.', '', 'ports'] : ['1 result', `Row ${last + 1} comes to ${real(R.out.get(last)[0])}. Once 32 rows are done, the results go back to memory.`, '', 'result'];
+    const last = [...R.out.keys()].pop(); return S.busy ? ['', '', '', null] : last === undefined ? ['4,096 weights', 'make up one row. They go in 256 at a time, and one number comes out.', '', 'ports'] : ['1 result', `Row ${last + 1} comes to ${real(R.out.get(last)[0])}. Once 32 rows are done, the results go back to memory.`, '', 'result'];
   }
   const big = one('.die-big'), say = one('.die-say'), code = one('.die-code'), live = one('.die-told'), num = one('.die-num'), lines = all('.die-line'), steps = all('[data-step]'), back = one('[data-back]'); let told = '';
   function tell() {
@@ -558,9 +560,9 @@
     }
     // the number at the light of a changed weight
     const { s, x: ox, y: oy } = S.view, q = S.pick && s < 22 ? stage(now - S.pick.n - 4, S.pick.i) : null, f = S.T - now; let html = ''; if (q) { const a = value(...q, now, true), b = value(...q, now); html = a === b ? many(b) : `${many(a)} → ${many(b)}`; const [X, Y] = XY(...bitsOf(...q).at); num.style.transform = `translate(${(X * s + ox).toFixed(1)}px,${(Y * s + oy).toFixed(1)}px)`; } if (num.textContent !== html) num.textContent = html; num.style.opacity = q ? Math.min(1, f / 0.25) : 0;
-    // which rows the waiting weights belong to
-    const sh = shift(), runs = []; for (let k = 1; k <= SLOTS; k++) { const n = now + k; if (n >= R.LINES || n % 33 === 0) continue; const r = R.info(n).row, u = runs[runs.length - 1]; if (u && u.r === r) u.b = k - sh; else runs.push({ r, a: k - sh, b: k - sh }); }
-    lines.forEach((e, k) => { const u = runs[k]; if (!u || !S.turn || S.busy) { e.style.opacity = 0; return; } const y1 = SIDE - u.a * PITCH, y0 = Math.max(0.6, SIDE - u.b * PITCH - 8), t = `Row ${u.r + 1}`; e.style.opacity = y1 - y0 > 2.4 ? S.appear * arrive() : 0; e.style.transform = `translate(${(86.6 * s + ox).toFixed(1)}px,${(y0 * s + oy).toFixed(1)}px)`; e.style.height = `${((y1 - y0) * s).toFixed(1)}px`; if (e.firstChild.textContent !== t) e.firstChild.textContent = t; });
+    // which rows the waiting weights belong to: a line beside them. That of the row whose turn it is goes on, as an arrow, to the edge of the circuit
+    const sh = shift(), runs = [], edge = brim() + 1.4, under = zoomed() && 86.6 * s + ox > S.w - 390; for (let k = 1; k <= SLOTS; k++) { const n = now + k; if (n >= R.LINES || n % 33 === 0) continue; const r = R.info(n).row, u = runs[runs.length - 1]; if (u && u.r === r) u.b = k - sh; else runs.push({ r, a: k - sh, b: k - sh }); }
+    lines.forEach((e, k) => { const u = runs[k]; if (!u || !S.turn || S.busy || under) { e.style.opacity = 0; return; } const y1 = k ? SIDE - u.a * PITCH : SIDE + 0.7, y0 = Math.max(edge, SIDE - u.b * PITCH - 8), t = `Row ${u.r + 1}\nof ${R.ROWS}`; e.style.opacity = y1 - y0 > Math.max(2.4, 36 / s) ? S.appear * arrive() : 0; e.style.transform = `translate(${(86.6 * s + ox).toFixed(1)}px,${(y0 * s + oy).toFixed(1)}px)`; e.style.height = `${((y1 - y0) * s).toFixed(1)}px`; if (e.firstChild.textContent !== t) e.firstChild.textContent = t; });
   }
   S.mine = new Set(); S.rowOver = -1; S.beat = 0;
 
@@ -602,7 +604,7 @@
     } return hit;
   }
   function signAt(px, py, reach) {
-    if (S.busy || S.grow < 1) return null; const { s, x: ox, y: oy } = S.view, [x, y] = CH((px - ox) / s, (py - oy) / s), sh = shift(); if (x > SIDE + 0.6 || x < -1.5 || y < 70 || y > 104) return null; let best = reach * reach, hit = null;
+    if (S.busy || S.grow < 1) return null; const { s, x: ox, y: oy } = S.view, [x, y] = CH((px - ox) / s, (py - oy) / s), sh = shift(); if (x > SIDE + 0.6 || x < brim() - 0.7 || y < 70 || y > 104) return null; let best = reach * reach, hit = null;
     for (let q = 1; q <= SLOTS; q++) { const n = now + q; if (n >= R.LINES) break; for (let i = 0; i < 256; i++) { const p = place(i, q - sh), d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < best) { best = d; hit = { n, i }; } } } return hit;
   }
   const same = (a, b) => (a ? a.n * 256 + a.i : -1) === (b ? b.n * 256 + b.i : -1); let last = null;
@@ -653,7 +655,7 @@
   map.addEventListener('wheel', (e) => { if (!(e.ctrlKey || e.metaKey) || !R) return; e.preventDefault(); S.rolled = performance.now(); zoomAt(...spot(e), Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 16 : 1))) * (e.ctrlKey ? 0.011 : 0.004)), false); }, { passive: false });
   // with the keyboard: arrows walk over the waiting signs, or move the drawing once it is enlarged; Enter changes the sign
   function walk(dx, dy) {
-    const g = R.net.grid, c = S.cur || { col: 16, dep: 3 }; if (S.cur) { c.col = Math.max(0, Math.min(g.length - 1, c.col + dx)); c.dep = Math.max(0, Math.min(8 * (SLOTS - 1) - 1, c.dep + dy)); } let n = now + 1 + (c.dep >> 3) + (shift() < 1 ? 0 : 0); if (n >= R.LINES) return;
+    const g = R.net.grid, c = S.cur || { col: 16, dep: 3 }; if (S.cur) { c.col = Math.max(0, Math.min(g.length - 1, c.col + dx)); c.dep = Math.max(0, Math.min(8 * Math.floor((SIDE - brim()) / PITCH + 1) - 1, c.dep + dy)); } let n = now + 1 + (c.dep >> 3) + (shift() < 1 ? 0 : 0); if (n >= R.LINES) return;
     S.cur = { ...c, n, i: g[c.col][Math.min(g[c.col].length - 1, c.dep & 7)] }; const p = place(S.cur.i, n - now - shift()), [X, Y] = XY(p[0], p[1]); S.sign = S.cur; S.near = [X, Y, S.near ? S.near[2] : 0]; aim(S.cur); wake();
   }
   const leave = () => { S.cur = null; S.sign = null; aim(null); wake(); };
@@ -691,7 +693,7 @@
     const [bw, bc, br] = await Promise.all([get(root.dataset.wiring), get(root.dataset.circuit), get(root.dataset.rows)]), [M, cells] = parts(bc, true); log('loaded');
     D = wiring(bw, new Uint16Array(cells.cell.buffer)); D.closed = closed(D); log('wiring'); await breathe(); R = machine(bc, br); log('machine'); R.dark = new Set(M.dark); R.net = routes(); log('routes'); upload(); log('buffers'); resize(); log('size'); setRun(S.run); root.classList.add('is-live'); wake(); await restart(0); log('begin'); (window.requestIdleCallback || setTimeout)(() => { if (!bins) sort(); });
     if (calm.matches) { while (now < START + 14) advance(); S.T = now + 0.9; wake(); }
-    new ResizeObserver(resize).observe(map); new IntersectionObserver((e) => { S.seen = e[e.length - 1].isIntersecting; if (S.seen) wake(); }).observe(map); if (document.fonts) document.fonts.ready.then(() => { drawn = ''; wake(); });
+    new ResizeObserver(resize).observe(map); new IntersectionObserver((e) => { S.seen = e[e.length - 1].isIntersecting; if (S.seen) wake(); }).observe(map); if (document.fonts) document.fonts.ready.then(() => { drawn = ''; crown(); wake(); });
   })().catch((err) => { still(); console.error('chip', err); });
   glc.addEventListener('webglcontextlost', (e) => { e.preventDefault(); D = null; }); glc.addEventListener('webglcontextrestored', () => location.reload());
   // for the tests and the still picture
