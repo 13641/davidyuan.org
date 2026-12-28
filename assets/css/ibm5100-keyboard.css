@@ -15,6 +15,6 @@
   /* a phone: too narrow for three names on one line, so "Stepped 1" and "APL signs" stand a line higher and "Command words" starts at the first word */
   .allkeys-in { margin-top: calc(var(--out) + 1.4rem); }
   .keyname:nth-of-type(1), .keyname:nth-of-type(3) { top: calc(-1 * var(--out) - 1.2rem); height: calc(var(--out) + 1.2rem + var(--y)); }
-  .keyname:nth-of-type(2) { left: 9.2%; }
+  .keyname:nth-of-type(2) { left: 8%; }
 }
 @media (max-width: 349.98px) { .keyname { font-stretch: 100%; } }
