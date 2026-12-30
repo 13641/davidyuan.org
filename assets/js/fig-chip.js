@@ -4,7 +4,7 @@
 //   - the weights wait where the memory ports are, one sign per tile, and run along their wires to their gates
 //   - press a sign: it changes from plus to minus or back, before the circuit reads it; drag across them to change many
 //   - move over the wires: they light up;  press a wire: its weights are followed;  zoom in: numbers at the gates and adders
-//   - at the start the chip is empty and its switches close in the order in which it reads its configuration file; [data-load] shows that again
+//   - everything is there at once: nothing is shown before the wires, the weights, the results and the words are ready
 // Needs WebGL2; without it, or without scripts, a still picture stands there.
 (() => {
   const root = document.querySelector('[data-chip]'); if (!root) return;
@@ -12,9 +12,8 @@
   const map = one('.die-map'), glc = one('.die-gl'), ink = one('.die-ink');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const gl = glc.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
-  const still = () => { root.classList.remove('is-loading'); root.classList.add('is-still'); const p = new Image(); p.className = 'die-still'; p.alt = root.dataset.alt; p.src = root.dataset.still; glc.replaceWith(p); };
+  const still = () => { root.classList.add('is-still'); const p = new Image(); p.className = 'die-still'; p.alt = root.dataset.alt; p.src = root.dataset.still; glc.replaceWith(p); };
   if (!gl) { still(); return; }
-  root.classList.toggle('is-loading', !calm.matches);
 
   // ------------------------------------------------------------------ what the wires are
   const NS = 20480, KEEP = 16;                        // signals in a row of the value table, moments that are kept
@@ -46,18 +45,12 @@
   // (first bit: the value;  second: is it another one than in the unchanged circuit;  third: was it another one lately)
   const BITS = `uniform highp usampler2D uBits; uniform int uWhen; uniform int uBit;
     float bit(uint n) { return n == 65535u ? 0.0 : float(texelFetch(uBits, ivec2(int(n) & 4095, (int(n) >> 12) + 5 * uWhen), 0).r >> uBit & 1u); }`;
-  // The order in which the chip reads its configuration file (AMD UG470, frame address register): three rows of the chip one after the other, in each
-  // of them the columns from left to right. since: how many columns ago the file came past this place; below 0 it has not got there yet
-  const FROM = [-50.5, 13.5, 128.5], order = (x, y) => Math.min(x, 110) + Math.max(0, x - 110) / 25 + FROM[y < 52 ? 0 : y < 104 ? 1 : 2];      // FROM: where each row begins, less its first column. The columns under the text, where hardly any wires are, go by quickly
-  const SET = `uniform float uSet; uniform vec3 uFrom;
-    float since(vec2 t) { return uSet - min(t.x, 110.0) - max(0.0, t.x - 110.0) / 25.0 - (t.y < 52.0 ? uFrom.x : t.y < 104.0 ? uFrom.y : uFrom.z); }`;
   const VS_WIRE = `#version 300 es
     layout(location=0) in vec4 aEnds; layout(location=1) in vec2 aWay; layout(location=2) in uint aNet;
-    uniform float uW; uniform float uBead; ${PLACE} ${BITS} ${SET}
-    out float vSide; out float vWay; flat out float vBit; flat out float vNew;
+    uniform float uW; uniform float uBead; ${PLACE} ${BITS}
+    out float vSide; out float vWay; flat out float vBit;
     void main() {
-      float age = min(since(aEnds.xy / 128.0), since(aEnds.zw / 128.0)); if (age < 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }      // a piece of wire is there once the switches at both its ends are closed
-      vNew = exp(-age / 7.0); vec2 a = at(aEnds.xy / 128.0), b = mix(a, at(aEnds.zw / 128.0), min(1.0, age / 3.0)), d = b - a; float len = length(d);
+      vec2 a = at(aEnds.xy / 128.0), b = at(aEnds.zw / 128.0), d = b - a; float len = length(d);
       if (len < 0.001 && aWay.x == aWay.y && aWay.x == 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
       vec2 e = len > 0.001 ? d / len : vec2(1.0, 0.0), n = vec2(-e.y, e.x);
       float reach = max(max(uW, 1.0) * 0.5, uBead) + 0.75, u = float(gl_VertexID & 1), s = gl_VertexID < 2 ? -1.0 : 1.0;
@@ -65,8 +58,8 @@
       vSide = s * reach; vWay = mix(aWay.x, aWay.y, u); vBit = uWhen < 0 ? 1.0 : bit(aNet); gl_Position = clip(p);
     }`;
   const FS_WIRE = `#version 300 es
-    precision highp float; in float vSide; in float vWay; flat in float vBit; flat in float vNew;
-    uniform float uW; uniform float uBead; uniform vec4 uColor; uniform vec3 uLit; uniform vec4 uLight; uniform float uPx; uniform float uDark;
+    precision highp float; in float vSide; in float vWay; flat in float vBit;
+    uniform float uW; uniform float uBead; uniform vec4 uColor; uniform vec4 uLight; uniform float uPx; uniform float uDark;
     out vec4 color;                       // uLight: where the bead is (tiles from the start), length of the trail, what stays lit, on.  uDark: how strong a wire is that carries a 0
     void main() {
       float q = mix(uDark, 1.0, vBit); if (q <= 0.0) discard;
@@ -75,13 +68,13 @@
         float behind = uLight.x - vWay; a *= behind < 0.0 ? 0.0 : mix(uLight.z, 1.0, exp(-behind / uLight.y));
         a = max(a, clamp(uBead * mix(0.6, 1.0, vBit) + 0.5 - length(vec2(behind * uPx, vSide)), 0.0, 1.0) * mix(uDark, 1.0, vBit));
       }
-      a *= min(1.0, uColor.a * (1.0 + 2.4 * vNew)); color = vec4(mix(uColor.rgb, uLit, vNew) * a, a);
+      a *= min(1.0, uColor.a); color = vec4(uColor.rgb * a, a);
     }`;
   const VS_FULL = `#version 300 es
     void main() { vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
   // the chip itself, faintly: columns of logic, switches, memory blocks and multipliers
   const FS_GRID = `#version 300 es
-    precision highp float; precision highp usampler2D; uniform usampler2D uKind; uniform vec4 uView; uniform vec2 uRes; uniform float uTurn; uniform vec4 uColor; uniform vec3 uLit; out vec4 color; ${SET}
+    precision highp float; precision highp usampler2D; uniform usampler2D uKind; uniform vec4 uView; uniform vec2 uRes; uniform float uTurn; uniform vec4 uColor; out vec4 color;
     float box(vec2 q, vec2 c, vec2 h, float px) { vec2 d = abs(q - c) - h; return clamp(0.5 - max(d.x, d.y) * px, 0.0, 1.0); }
     void main() {
       vec2 g = (vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) - uView.zw) / uView.x, t = mix(g, vec2(g.y, 156.0 - g.x), uTurn) + 0.5; ivec2 i = ivec2(floor(t));
@@ -93,21 +86,20 @@
       else if (k == 4u) a = 1.05 * box(q, vec2(0.0), vec2(0.4, 0.5), s);
       else if (k == 5u) a = 0.8 * box(q, vec2(0.0), vec2(0.5, 0.46), s);
       else if (k == 6u) a = 0.5 * box(q, vec2(0.0), vec2(0.4, 0.5), s);
-      float age = since(vec2(i)), hot = age < 0.0 ? 0.0 : exp(-age / 2.2); a *= uColor.a * (1.0 + 7.0 * hot); color = vec4(mix(uColor.rgb, uLit, hot) * a, a);
+      a *= uColor.a; color = vec4(uColor.rgb * a, a);
     }`;
   // the parts that are used. A flip-flop or table that puts out a 1 can be shown filled
   const VS_PART = `#version 300 es
-    layout(location=0) in vec4 aBox; layout(location=1) in uint aNet; ${PLACE} ${BITS} ${SET} out vec2 vQ; flat out vec2 vH; flat out float vBit; flat out float vNew;
+    layout(location=0) in vec4 aBox; layout(location=1) in uint aNet; ${PLACE} ${BITS} out vec2 vQ; flat out vec2 vH; flat out float vBit;
     void main() {
-      float age = since(aBox.xy / 128.0); vNew = exp(-max(age, 0.0) / 7.0);
       vec2 c = at(aBox.xy / 128.0), s = vec2((gl_VertexID & 1) == 1 ? 1.0 : -1.0, gl_VertexID < 2 ? -1.0 : 1.0);
-      vH = mix(aBox.zw, aBox.wz, uTurn) / 128.0 * uView.x; vQ = s * (vH + 0.75); vBit = uWhen < 0 ? 0.0 : bit(aNet); gl_Position = aBox.z <= 0.0 || age < 0.0 ? vec4(2.0) : clip(c + vQ);
+      vH = mix(aBox.zw, aBox.wz, uTurn) / 128.0 * uView.x; vQ = s * (vH + 0.75); vBit = uWhen < 0 ? 0.0 : bit(aNet); gl_Position = aBox.z <= 0.0 ? vec4(2.0) : clip(c + vQ);
     }`;
   const FS_PART = `#version 300 es
-    precision highp float; in vec2 vQ; flat in vec2 vH; flat in float vBit; flat in float vNew; uniform vec4 uColor; uniform vec3 uLit; uniform float uLine; uniform float uOnly; out vec4 color;
+    precision highp float; in vec2 vQ; flat in vec2 vH; flat in float vBit; uniform vec4 uColor; uniform vec3 uLit; uniform float uLine; uniform float uOnly; out vec4 color;
     void main() {
       vec2 d = abs(vQ) - vH; float e = max(d.x, d.y), full = clamp(0.5 - e, 0.0, 1.0), rim = clamp(1.0 - abs(e + 0.5), 0.0, 1.0);
-      float a = mix(full * 0.5, max(rim, full * 0.12), uLine) * min(1.0, min(vH.x, vH.y) * 2.0) * uColor.a * (1.0 - uOnly); vec3 c = mix(uColor.rgb, uLit, vNew) * a;
+      float a = mix(full * 0.5, max(rim, full * 0.12), uLine) * min(1.0, min(vH.x, vH.y) * 2.0) * uColor.a * (1.0 - uOnly); vec3 c = uColor.rgb * a;
       float l = vBit * full * uOnly * uColor.a; color = vec4(c + uLit * l, a + l);
     }`;
   // the weights: a plus or a minus; the bits of a word of scale factors as small squares
@@ -142,11 +134,10 @@
   const COL = { paper: cssColor('var(--die-paper, var(--panel))'), ink: cssColor('var(--fg)'), lit: cssColor('var(--accent)') }, rgb = (c, a = 1) => `rgb(${c.map((v) => Math.round(v * 255)).join(' ')} / ${a})`;
 
   // ------------------------------------------------------------------ state
-  const ALL = 1e6, END = 242, LOAD = 4400;                                // the whole file has been read;  its last column;  how long the page takes for it
   const MS = 797;                                                         // a tick lasts 7.97 billionths of a second on the chip; here it is 100 million times slower
   const START = 12;                                                       // where the picture begins: in the first row, a moment before its last weights come and their light begins
   let D = null, R = null;                                                 // the wiring;  the running circuit
-  const S = { w: 0, h: 0, dpr: 1, turn: 1, view: { s: 1, x: 0, y: 0 }, fit: null, move: null, T: 0, rate: 0, run: !calm.matches, until: -1, grow: calm.matches ? 1 : 0, keep: 1, light: 1, glowing: 0, seen: true, fresh: true,
+  const S = { w: 0, h: 0, dpr: 1, turn: 1, view: { s: 1, x: 0, y: 0 }, fit: null, move: null, T: 0, rate: 0, run: !calm.matches, until: -1, keep: 1, light: 1, glowing: 0, seen: true, fresh: true,
     mark: null, over: -1, glow: new Map(), sign: null, cur: null, paint: null, near: null, pick: null, pin: null, step: null, trail: null, born: new Map(), busy: true, want: null, rush: null, stay: false, rolled: -1e9 };
   const XY = (x, y) => (S.turn ? [156 - y, x] : [x, y]), CH = (X, Y) => (S.turn ? [Y, 156 - X] : [X, Y]);      // chip to page and back
   let raf = 0, before = 0; const wake = () => { if (!raf && D) raf = requestAnimationFrame(frame); };
@@ -187,13 +178,7 @@
     const cls = M.kinds.map((k) => (/^CLBL/.test(k) ? 1 : /^INT_[LR]$/.test(k) ? 2 : /^BRAM_[LR]$/.test(k) ? 3 : /^DSP_[LR]$/.test(k) ? 4 : /^[RL]IOB/.test(k) ? 5 : /^(CLK_|CMT|CFG)/.test(k) ? 6 : 0));
     const ground = new Uint8Array(W * M.h); for (let i = 0; i < ground.length; i++) ground[i] = cls[c.tk[i]];
     for (let y = 0; y < M.h; y++) for (let x = 0; x < W; x++) { const v = cls[c.tk[y * W + x]]; if (v === 3 || v === 4) for (let r = 1; r < 5; r++) if (y >= r) ground[(y - r) * W + x] = v; }
-    return { M, c, N, H, W, roles, groups, ticks, first, index, from, leaf, reach, turn, wayR, wayT, net, longest, run, lo, hi, at, sum, isSwitch, tx, ty, nc, box, cellNet, cellRun, blocks, ground };
-  }
-
-  // how many switches are closed once the file has been read up to a column
-  function closed(D) {
-    const sum = new Uint32Array(Math.ceil(END) + 2); for (let i = 0; i < D.H; i++) if (D.isSwitch(i)) sum[Math.min(sum.length - 1, Math.max(0, Math.ceil(order(D.tx[i], D.ty[i]))))]++;
-    for (let k = 1; k < sum.length; k++) sum[k] += sum[k - 1]; return (at) => (at < 0 ? 0 : sum[Math.min(sum.length - 1, Math.floor(at))]);
+    return { M, c, N, H, W, roles, groups, ticks, first, index, from, leaf, reach, turn, wayR, wayT, net, longest, run, lo, hi, at, sum, isSwitch, nc, box, cellNet, cellRun, blocks, ground };
   }
 
   // the way of each weight: up to six wires, one after the other, from its memory port to its gate. Of each wire only the branch that leads on.
@@ -322,22 +307,21 @@
   // ------------------------------------------------------------------ painting
   let fine = 1;                                                           // while the drawing moves it is painted with half the points, so that the movement stays smooth
   function use(p) {
-    gl.useProgram(p.p); const u = p.u, v = S.view, d = S.dpr * fine; if (u.uView) gl.uniform4f(u.uView, v.s * d, 0, v.x * d, v.y * d); if (u.uRes) gl.uniform2f(u.uRes, Math.round(glc.width * fine), Math.round(glc.height * fine)); if (u.uTurn) gl.uniform1f(u.uTurn, S.turn); if (u.uSet) { gl.uniform1f(u.uSet, ALL); gl.uniform3f(u.uFrom, ...FROM); }
+    gl.useProgram(p.p); const u = p.u, v = S.view, d = S.dpr * fine; if (u.uView) gl.uniform4f(u.uView, v.s * d, 0, v.x * d, v.y * d); if (u.uRes) gl.uniform2f(u.uRes, Math.round(glc.width * fine), Math.round(glc.height * fine)); if (u.uTurn) gl.uniform1f(u.uTurn, S.turn);
     if (u.uBits) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, G.bits); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(u.uBits, 1); gl.uniform1i(u.uWhen, -1); gl.uniform1i(u.uBit, 0); } return u;
   }
   const look = () => { const z = S.view.s / 5; return { w: Math.min(1.15, 0.5 * z ** 0.33), a: Math.min(0.74, 0.135 * Math.max(z, 0.4) ** 0.5) }; }, near = () => S.view.s > (S.turn ? 9.2 : 5);
   // when: the tick whose values count (none: all wires alike);  what: 0 the value, 1 changed now, 2 changed lately;  dark: how strong a wire is where that is 0
   const ink_ = (w) => (w < 1 ? (w / 2 + 0.5) ** 2 * w : w);              // how much ink a line of this width leaves behind, in points: thin lines come out weaker; so that the drawing is equally dark on every screen
-  function pen(color, a, w, { light = null, bead = 0, set = ALL, when = -1, what = 0, dark = 0 } = {}) {
-    const u = use(P.wire), d = S.dpr * fine; a *= ink_(w) * d / ink_(w * d); gl.uniform1f(u.uW, w * d); gl.uniform1f(u.uBead, bead * d); gl.uniform4f(u.uColor, ...color, a); gl.uniform1f(u.uSet, set); gl.uniform3f(u.uLit, ...COL.lit); gl.uniform4f(u.uLight, ...(light || [0, 1, 0, 0])); gl.uniform1f(u.uPx, S.view.s * d); gl.uniform1i(u.uWhen, when < 0 ? -1 : when & KEEP - 1); gl.uniform1i(u.uBit, what); gl.uniform1f(u.uDark, dark);
+  function pen(color, a, w, { light = null, bead = 0, when = -1, what = 0, dark = 0 } = {}) {
+    const u = use(P.wire), d = S.dpr * fine; a *= ink_(w) * d / ink_(w * d); gl.uniform1f(u.uW, w * d); gl.uniform1f(u.uBead, bead * d); gl.uniform4f(u.uColor, ...color, a); gl.uniform4f(u.uLight, ...(light || [0, 1, 0, 0])); gl.uniform1f(u.uPx, S.view.s * d); gl.uniform1i(u.uWhen, when < 0 ? -1 : when & KEEP - 1); gl.uniform1i(u.uBit, what); gl.uniform1f(u.uDark, dark);
   }
   const both = (a, b) => { G.reach.draw(a, b); G.turn.draw(a, b); }, kindOf = (k) => [D.first[D.run[k][0]], D.first[D.run[k][1]] || 0], ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
-  const read = () => (S.grow >= 1 ? ALL : S.grow * (END + 36) - 16);      // how far the file has been read: a moment before its first column, and on past the last one until the light has gone
   function base(moving) {
     fine = G.fine = moving && S.dpr > 1.2 ? 0.5 : 1; const L = look(), close = near(); gl.bindFramebuffer(gl.FRAMEBUFFER, G.shots[0].f); gl.viewport(0, 0, Math.round(glc.width * fine), Math.round(glc.height * fine)); gl.clearColor(...COL.paper, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    let u = use(P.grid); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.kind); gl.uniform1i(u.uKind, 0); const set = read(); gl.uniform1f(u.uSet, set); gl.uniform3f(u.uLit, ...COL.lit); gl.uniform4f(u.uColor, ...COL.ink, 0.07); gl.bindVertexArray(blank); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    D.roles.forEach((r, k) => { const [a, b] = kindOf(k); if (b <= a) return; const q = r === 'clock' ? 0.45 : 1; pen(COL.ink, L.a * q, L.w, { set }); G.reach.draw(a, b); if (close && !(moving && S.view.s < 30)) { pen(COL.ink, L.a * q * 0.62, L.w * 0.9, { set }); G.turn.draw(a, b); } });
-    u = use(P.part); gl.uniform1f(u.uSet, set); gl.uniform3f(u.uLit, ...COL.lit); gl.uniform4f(u.uColor, ...COL.ink, close ? 0.85 : 0.55); gl.uniform1f(u.uLine, Math.min(1, Math.max(0, (S.view.s - 14) / 20))); gl.uniform1f(u.uOnly, 0); G.parts.draw(0, D.nc); gl.bindFramebuffer(gl.FRAMEBUFFER, null); S.fresh = false; fine = 1;
+    let u = use(P.grid); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.kind); gl.uniform1i(u.uKind, 0); gl.uniform4f(u.uColor, ...COL.ink, 0.07); gl.bindVertexArray(blank); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    D.roles.forEach((r, k) => { const [a, b] = kindOf(k); if (b <= a) return; const q = r === 'clock' ? 0.45 : 1; pen(COL.ink, L.a * q, L.w); G.reach.draw(a, b); if (close && !(moving && S.view.s < 30)) { pen(COL.ink, L.a * q * 0.62, L.w * 0.9); G.turn.draw(a, b); } });
+    u = use(P.part); gl.uniform4f(u.uColor, ...COL.ink, close ? 0.85 : 0.55); gl.uniform1f(u.uLine, Math.min(1, Math.max(0, (S.view.s - 14) / 20))); gl.uniform1f(u.uOnly, 0); G.parts.draw(0, D.nc); gl.bindFramebuffer(gl.FRAMEBUFFER, null); S.fresh = false; fine = 1;
   }
   // everything that carries a 1 in tick t, faintly; from close by also the flip-flops and tables that put out a 1
   function shine(q, t) {
@@ -386,29 +370,28 @@
   function along(p, l, d) { let a = 0, b = l.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (l[m] <= d) a = m; else b = m; } const t = l[b] > l[a] ? Math.min(1, Math.max(0, (d - l[a]) / (l[b] - l[a]))) : 0; return [p[2 * a] + (p[2 * b] - p[2 * a]) * t, p[2 * a + 1] + (p[2 * b + 1] - p[2 * a + 1]) * t]; }
   // under the pointer the signs make room and grow
   function lens(X, Y) { const c = S.near; if (!c || c[2] < 0.01) return [X, Y, 1]; const dx = X - c[0], dy = Y - c[1], d = Math.hypot(dx, dy), k = d < 5 ? (1 - d / 5) ** 2 * c[2] : 0; return k ? [X + dx * k * 0.9, Y + dy * k * 0.9, 1 + 0.95 * k] : [X, Y, 1]; }
-  const arrive = () => (S.again ? 1 : ease((S.grow - 0.66) / 0.34));
   function signs(time) {
-    const edge = brim(), g = G.signs, f = S.T - now, sh = shift(), L = R.LINES, only = S.pin && S.pin.path, small = S.view.s < 6, size = small ? 0.8 : 0.66, on = S.sign, come = arrive(), show_ = S.appear * come, fall = (1 - come) * 34;      // at the start they fall into place
+    const edge = brim(), g = G.signs, f = S.T - now, sh = shift(), L = R.LINES, only = S.pin && S.pin.path, small = S.view.s < 6, size = small ? 0.8 : 0.66, on = S.sign, show_ = S.appear;
     for (let q = 1; q <= SLOTS; q++) {
       const n = now + q; if (n >= L) break; const slot = q - sh, head = n % 33 === 0;
       for (let i = 0; i < 256; i++) {
-        const p = place(i, slot); p[0] -= fall; if (p[0] < edge) continue; let [X, Y] = XY(p[0], p[1]), k; [X, Y, k] = lens(X, Y); const v = R.take(n, i), new_ = !head && v !== R.was(n, i), is = on && on.n === n && on.i === i, out = only && (i < S.pin.path.lo || i > S.pin.path.hi);
+        const p = place(i, slot); if (p[0] < edge) continue; let [X, Y] = XY(p[0], p[1]), k; [X, Y, k] = lens(X, Y); const v = R.take(n, i), new_ = !head && v !== R.was(n, i), is = on && on.n === n && on.i === i, out = only && (i < S.pin.path.lo || i > S.pin.path.hi);
         let up = v; const b = S.born.get(n * 256 + i); if (b !== undefined) { const t = (time - b) / 260; if (t >= 1) S.born.delete(n * 256 + i); else up = v ? ease(t) : 1 - ease(t); }
         const a = Math.min(1, Math.max(0, (p[0] - edge) / 8)) * show_ * (out ? 0.16 : head ? 0.42 : 0.86 + 0.14 * (k - 1));
         g.add(X, Y, (head ? 0.5 : size) * k, a, head ? 2 + v : up, head ? 0 : up, is ? 1 : new_ ? 0.6 : 0);
       }
     }
-    for (let a = 0; a < 6 && S.flown > 0; a++) {                          // the line that is `a` wires away from its port
+    for (let a = 0; a < 6; a++) {                                         // the line that is `a` wires away from its port
       const n = now - a; if (n < 0 || n >= L || n % 33 === 0) continue; const zoom = Math.min(1, Math.max(0, (S.view.s - 12) / 26)), calmly = S.soft + (0.92 - S.soft) * zoom, haze = S.haze + (0.6 - S.haze) * zoom, main = S.mark && S.mark.n === n && !S.pick, u = ease(f / 0.92), end = a === 5 ? 1 - Math.max(0, (f - 0.8) / 0.2) : 1, z = small ? 0.85 : 0.6;
       for (let i = 0; i < 256; i++) {
         const p = R.net.way[i][a], l = R.net.len[i][a], total = l[l.length - 1], out = only && (i < S.pin.path.lo || i > S.pin.path.hi); let x, y;
-        if (a === 0) { const o = place(i, 0); o[0] -= fall; const pre = Math.hypot(p[0] - o[0], p[1] - o[1]), d = u * (pre + total); if (d < pre) { const t = d / pre; x = o[0] + (p[0] - o[0]) * t; y = o[1] + (p[1] - o[1]) * Math.min(1, t * 1.6); } else [x, y] = along(p, l, d - pre); } else [x, y] = along(p, l, u * total);
-        const v = R.take(n, i), new_ = v !== R.was(n, i), [X, Y] = XY(x, y), strong = main || new_ || (only && !out); g.add(X, Y, z * (new_ ? 1.5 : 1), end * show_ * S.flown * (out ? 0 : strong ? 1 : S.pick ? 0.2 : calmly), v, v, new_ ? 0.8 : 0, strong ? 0.9 : haze);
+        if (a === 0) { const o = place(i, 0), pre = Math.hypot(p[0] - o[0], p[1] - o[1]), d = u * (pre + total); if (d < pre) { const t = d / pre; x = o[0] + (p[0] - o[0]) * t; y = o[1] + (p[1] - o[1]) * Math.min(1, t * 1.6); } else [x, y] = along(p, l, d - pre); } else [x, y] = along(p, l, u * total);
+        const v = R.take(n, i), new_ = v !== R.was(n, i), [X, Y] = XY(x, y), strong = main || new_ || (only && !out); g.add(X, Y, z * (new_ ? 1.5 : 1), end * show_ * (out ? 0 : strong ? 1 : S.pick ? 0.2 : calmly), v, v, new_ ? 0.8 : 0, strong ? 0.9 : haze);
       }
     }
     g.draw(small ? 0.22 : 0.17);
   }
-  S.appear = 0; S.soft = 0.34; S.haze = 0.3; S.flown = calm.matches ? 1 : 0;      // flown: those on their way are there only while there are wires
+  S.appear = 0; S.soft = 0.34; S.haze = 0.3;
 
   // ------------------------------------------------------------------ on top: ends of the wire that is pointed at, blocks at work, names and numbers from close by
   const LOOK = { ink: rgb(COL.ink), lit: rgb(COL.lit), paper: rgb(COL.paper, 0.92) }, font = getComputedStyle(root).getPropertyValue('--mono') || 'monospace'; let drawn = '';
@@ -438,7 +421,6 @@
   // ------------------------------------------------------------------ one picture
   function frame(time) {
     raf = 0; const ms = Math.min(50, time - (before || time)); before = time; let more = false;
-    if (S.grow < 1 && S.seen) { S.grow = Math.min(1, S.grow + ms / LOAD); S.fresh = true; more = true; if (S.grow === 1) loaded(); }
     if (S.move) {
       const m = S.move; m.t = Math.min(1, m.t + ms / m.ms); const e = 1 - (1 - m.t) ** 3, s = m.a.s * (m.b.s / m.a.s) ** e, k = Math.abs(m.b.s / m.a.s - 1) < 1e-4 ? e : (1 / m.a.s - 1 / s) / (1 / m.a.s - 1 / m.b.s), ax = (o, q) => { const p0 = (S[q] / 2 - m.a[o]) / m.a.s, p1 = (S[q] / 2 - m.b[o]) / m.b.s; return S[q] / 2 - (p0 + (p1 - p0) * k) * s; };
       if (m.t >= 1) { S.move = null; show(m.b); } else { show({ s, x: ax('x', 'w'), y: ax('y', 'h') }); more = true; }
@@ -446,27 +428,24 @@
     if (S.pointer) { const p = S.pointer; S.pointer = null; point(p); }
     // the clock: it rests while a sign is pointed at, and goes on softly
     const go = (k, to, tau = 90) => { const v = S[k] + (to - S[k]) * (1 - Math.exp(-ms / tau)); if (Math.abs(to - v) < 0.004) S[k] = to; else { S[k] = v; more = true; } };
-    const held = S.sign || S.paint || S.cur || S.busy || S.rush !== null || S.grow < 1; go('rate', S.run && !held ? 1 : 0, 70);
+    const held = S.sign || S.paint || S.cur || S.busy || S.rush !== null; go('rate', S.run && !held ? 1 : 0, 70);
     if (S.rate > 0 && S.seen) { S.T += ms / MS * S.rate; more = true; } else if (S.until > S.T && !S.busy) { S.T = Math.min(S.until, S.T + ms / MS * 1.4); more = true; }
-    if (S.rush !== null && !S.busy && S.grow >= 1) { const left = S.rush - S.T; if (left < 0.05) { S.rush = null; S.beat++; } else S.T += Math.min(14, left, Math.max(0.06, left / 9)) * Math.min(2, ms / 16.7 || 1); more = true; }      // hurrying to a row: every tick on the way is worked out
+    if (S.rush !== null && !S.busy) { const left = S.rush - S.T; if (left < 0.05) { S.rush = null; S.beat++; } else S.T += Math.min(14, left, Math.max(0.06, left / 9)) * Math.min(2, ms / 16.7 || 1); more = true; }      // hurrying to a row: every tick on the way is worked out
     while (S.T >= now + 1 && !S.busy) advance();
     if (S.near) { const to = S.sign ? 1 : 0; S.near[2] += (to - S.near[2]) * (1 - Math.exp(-ms / 70)); if (Math.abs(to - S.near[2]) > 0.01) more = true; else if (!to) S.near = null; }
-    go('appear', S.busy && !S.stay ? 0 : 1, 160); go('flown', S.grow < 1 ? 0 : 1, 120); if (S.born.size) more = true;
-    const quiet = S.over >= 0 || S.step; go('keep', S.step ? 0.36 : S.pin ? 0.42 : S.pick || S.trail ? 0.6 : S.over >= 0 ? 0.6 : 0.86); go('light', S.step || S.pin && !S.pin.path ? 0 : S.pick || S.trail ? 0.16 : 1); go('glowing', S.move || S.drag || time - S.rolled < 160 || S.step || S.pin || S.trail || S.busy || S.grow < 1 ? 0 : S.pick ? 0.4 : quiet ? 0.5 : 1);
+    go('appear', S.busy && !S.stay ? 0 : 1, 160); if (S.born.size) more = true;
+    const quiet = S.over >= 0 || S.step; go('keep', S.step ? 0.36 : S.pin ? 0.42 : S.pick || S.trail ? 0.6 : S.over >= 0 ? 0.6 : 0.86); go('light', S.step || S.pin && !S.pin.path ? 0 : S.pick || S.trail ? 0.16 : 1); go('glowing', S.move || S.drag || time - S.rolled < 160 || S.step || S.pin || S.trail || S.busy ? 0 : S.pick ? 0.4 : quiet ? 0.5 : 1);
     const moving = !!(S.move || S.drag || time - S.rolled < 160); if (moving && !S.move && !S.drag) more = true; if (S.fresh || !moving && G.fine < 1) { base(moving); G.shots[1].of = G.shots[2].of = -1; }
     if (S.glowing > 0 && !moving) { const [, a, b] = G.shots; for (const [q, t] of [[a, now - 1], [b, now]]) if (q.of !== t && kept(t)) { const o = q === a ? b : a; if (o.of === t) { [q.t, o.t] = [o.t, q.t]; [q.f, o.f] = [o.f, q.f]; [q.of, o.of] = [o.of, q.of]; } else shine(q, t); } }
     gl.viewport(0, 0, glc.width, glc.height); gl.disable(gl.BLEND); const u = use(P.copy); G.shots.forEach((q, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, q.t); }); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(u.uPic, 0); gl.uniform1i(u.uOld, 1); gl.uniform1i(u.uNew, 2);
     gl.uniform1f(u.uKeep, S.keep); gl.uniform1f(u.uFine, G.fine); gl.uniform1f(u.uMix, ease((S.T - now) / 0.6)); gl.uniform1f(u.uGlow, S.glowing); gl.uniform3f(u.uPaper, ...COL.paper); gl.uniform3f(u.uLit, ...COL.lit); gl.bindVertexArray(blank); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     if (S.step) group(S.step.key, 1); if (S.trail) trace(S.trail, 0.9); if (S.pin && S.pin.path) trace(S.pin.path, 0.5);
-    if (S.mark && S.light > 0.01 && S.grow >= 1) wave(S.mark.n, S.light, S.pin && S.pin.path); if (S.pick) thread(1);
+    if (S.mark && S.light > 0.01) wave(S.mark.n, S.light, S.pin && S.pin.path); if (S.pick) thread(1);
     for (const [n, v] of S.glow) { const lit = kept(now) && bitAt(n, now); pen(lit ? COL.lit : COL.ink, v * (lit ? 0.95 : 0.6), 1.5); both(D.first[n], D.first[n + 1]); const q = v * Math.exp(-ms / 520); if (q < 0.02) S.glow.delete(n); else S.glow.set(n, q); more = true; }
     const at = S.over >= 0 ? S.over : S.pin && !S.pin.path ? S.pin.n : -1; if (at >= 0) { pen(COL.lit, 1, Math.min(2.4, 1.7 * (S.view.s / 5) ** 0.15)); both(D.first[at], D.first[at + 1]); }
-    if (S.again || S.grow > 0.66) signs(time); top(); tell(); if (S.gliding) rows(); if (more && S.seen) wake(); else before = 0;
+    signs(time); top(); tell(); if (S.gliding) rows(); if (more && S.seen) wake(); else before = 0;
   }
-  // the circuit is loaded: at the start, and again when asked to. Whoever touches the drawing meanwhile has it at once
-  function loaded() { S.grow = 1; S.fresh = true; root.classList.remove('is-loading'); S.beat++; wake(); }
-  function load() { if (!R || calm.matches) return; if (S.cur) leave(); if (S.pin) press(-1); if (S.sign) { S.sign = null; aim(null); } S.pick = S.step = null; S.over = -1; S.glow.clear(); S.until = -1; S.again = true; S.grow = 0; S.fresh = true; root.classList.add('is-loading', 'is-again'); S.beat++; wake(); }
   // one tick of the clock
   function advance() {
     if (now + 1 >= R.LINES + 26) { restart(R.word); return; }
@@ -528,7 +507,6 @@
     const [a, b] = REST[r] || ['Wire', '']; return [a, dark ? b : `${b} This wire is now ${v}.`, small, part];
   }
   function words() {
-    if (S.grow < 1) return [`${many(D.closed(read()))} switches`, 'are closed so far. A file sets the empty chip column by column, until it is this circuit.', '', null];
     const s = S.sign || S.cur; if (S.rush !== null) return [`To row ${S.goal + 1}`, 'The circuit hurries there. Every tick on the way is worked out.', '', 'ports'];
     if (S.rowOver >= 0) { const r = S.rowOver, y = R.out.get(r), mine = R.mine[r] !== R.plan[r]; return [real(R.mine[r]), `Result of row ${r + 1}${y ? '' : ', still to come'}.${mine ? ` It was ${real(R.plan[r])} before you changed its weights.` : ''} Press to go to its weights.`, '', 'result']; }
     if (s && S.busy) return ['', '', '', null];
@@ -552,7 +530,7 @@
   }
   const big = one('.die-big'), say = one('.die-say'), code = one('.die-code'), live = one('.die-told'), num = one('.die-num'), lines = all('.die-line'), steps = all('[data-step]'), back = one('[data-back]'); let told = '';
   function tell() {
-    const key = `${now}|${S.over}|${S.sign && S.sign.n * 256 + S.sign.i}|${S.cur && S.cur.n * 256 + S.cur.i}|${S.step && S.step.key}|${S.pin && S.pin.n}|${S.pick && S.pick.n * 256 + S.pick.i}|${S.rowOver}|${S.mine.size}|${S.busy}|${S.beat}|${S.grow}`;
+    const key = `${now}|${S.over}|${S.sign && S.sign.n * 256 + S.sign.i}|${S.cur && S.cur.n * 256 + S.cur.i}|${S.step && S.step.key}|${S.pin && S.pin.n}|${S.pick && S.pick.n * 256 + S.pick.i}|${S.rowOver}|${S.mine.size}|${S.busy}|${S.beat}`;
     if (key !== told) {
       told = key; const [a, b, c, part] = words(); if (big.textContent !== a) big.textContent = a; if (say.textContent !== b) say.textContent = b; if (code.textContent !== c) code.textContent = c; if (S.cur) live.textContent = `${a}. ${b}`;
       if (part !== S.part) { S.part = part; const e = steps.find((q) => q.dataset.step === part), l = e && e.closest('ol'); if (l && l.scrollWidth > l.clientWidth + 2) l.scrollTo({ left: e.offsetLeft - l.offsetLeft - (l.clientWidth - e.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' }); }
@@ -562,7 +540,7 @@
     const { s, x: ox, y: oy } = S.view, q = S.pick && s < 22 ? stage(now - S.pick.n - 4, S.pick.i) : null, f = S.T - now; let html = ''; if (q) { const a = value(...q, now, true), b = value(...q, now); html = a === b ? many(b) : `${many(a)} → ${many(b)}`; const [X, Y] = XY(...bitsOf(...q).at); num.style.transform = `translate(${(X * s + ox).toFixed(1)}px,${(Y * s + oy).toFixed(1)}px)`; } if (num.textContent !== html) num.textContent = html; num.style.opacity = q ? Math.min(1, f / 0.25) : 0;
     // which rows the waiting weights belong to: a line beside them. That of the row whose turn it is goes on, as an arrow, to the edge of the circuit
     const sh = shift(), runs = [], edge = brim() + 1.4, under = zoomed() && 86.6 * s + ox > S.w - 390; for (let k = 1; k <= SLOTS; k++) { const n = now + k; if (n >= R.LINES || n % 33 === 0) continue; const r = R.info(n).row, u = runs[runs.length - 1]; if (u && u.r === r) u.b = k - sh; else runs.push({ r, a: k - sh, b: k - sh }); }
-    lines.forEach((e, k) => { const u = runs[k]; if (!u || !S.turn || S.busy || under) { e.style.opacity = 0; return; } const y1 = k ? SIDE - u.a * PITCH : SIDE + 0.7, y0 = Math.max(edge, SIDE - u.b * PITCH - 8), t = `Row ${u.r + 1}\nof ${R.ROWS}`; e.style.opacity = y1 - y0 > Math.max(2.4, 36 / s) ? S.appear * arrive() : 0; e.style.transform = `translate(${(86.6 * s + ox).toFixed(1)}px,${(y0 * s + oy).toFixed(1)}px)`; e.style.height = `${((y1 - y0) * s).toFixed(1)}px`; if (e.firstChild.textContent !== t) e.firstChild.textContent = t; });
+    lines.forEach((e, k) => { const u = runs[k]; if (!u || !S.turn || S.busy || under) { e.style.opacity = 0; return; } const y1 = k ? SIDE - u.a * PITCH : SIDE + 0.7, y0 = Math.max(edge, SIDE - u.b * PITCH - 8), t = `Row ${u.r + 1}\nof ${R.ROWS}`; e.style.opacity = y1 - y0 > Math.max(2.4, 36 / s) ? S.appear : 0; e.style.transform = `translate(${(86.6 * s + ox).toFixed(1)}px,${(y0 * s + oy).toFixed(1)}px)`; e.style.height = `${((y1 - y0) * s).toFixed(1)}px`; if (e.firstChild.textContent !== t) e.firstChild.textContent = t; });
   }
   S.mine = new Set(); S.rowOver = -1; S.beat = 0;
 
@@ -596,7 +574,6 @@
     each((b) => { count[b + 1]++; }); for (let i = 0; i < bw * bh; i++) count[i + 1] += count[i]; const list = new Uint32Array(count[bw * bh]), fill = count.slice(); each((b, v) => { list[fill[b]++] = v; }); bins = { Z, bw, bh, count, list };
   }
   function nearest(px, py, radius, strum = false) {
-    if (S.grow < 1) return -1;
     if (!bins) sort(); const { s, x: ox, y: oy } = S.view, [x, y] = CH((px - ox) / s, (py - oy) / s), r = radius / s, { Z, bw, bh, count, list } = bins, X = x * 128, Y = y * 128, only = S.step && S.step.held ? S.step.key : null, has = S.pin && S.pin.path && S.pin.path.has; let best = r * r, hit = -1;
     for (let by = Math.max(0, Math.floor((y + 0.5 - r) / Z)); by <= Math.min(bh - 1, Math.floor((y + 0.5 + r) / Z)); by++) for (let bx = Math.max(0, Math.floor((x + 0.5 - r) / Z)); bx <= Math.min(bw - 1, Math.floor((x + 0.5 + r) / Z)); bx++) for (let b = by * bw + bx, k = count[b]; k < count[b + 1]; k++) {
       const v = list[k], i = v >> 1, a = v & 1 ? D.turn : D.reach, ax = a[4 * i], ay = a[4 * i + 1], dx = a[4 * i + 2] - ax, dy = a[4 * i + 3] - ay, l = dx * dx + dy * dy, t = l ? Math.min(1, Math.max(0, ((X - ax) * dx + (Y - ay) * dy) / l)) : 0, ex = (ax + dx * t - X) / 128, ey = (ay + dy * t - Y) / 128, d = ex * ex + ey * ey;
@@ -604,7 +581,7 @@
     } return hit;
   }
   function signAt(px, py, reach) {
-    if (S.busy || S.grow < 1) return null; const { s, x: ox, y: oy } = S.view, [x, y] = CH((px - ox) / s, (py - oy) / s), sh = shift(); if (x > SIDE + 0.6 || x < brim() - 0.7 || y < 70 || y > 104) return null; let best = reach * reach, hit = null;
+    if (S.busy) return null; const { s, x: ox, y: oy } = S.view, [x, y] = CH((px - ox) / s, (py - oy) / s), sh = shift(); if (x > SIDE + 0.6 || x < brim() - 0.7 || y < 70 || y > 104) return null; let best = reach * reach, hit = null;
     for (let q = 1; q <= SLOTS; q++) { const n = now + q; if (n >= R.LINES) break; for (let i = 0; i < 256; i++) { const p = place(i, q - sh), d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < best) { best = d; hit = { n, i }; } } } return hit;
   }
   const same = (a, b) => (a ? a.n * 256 + a.i : -1) === (b ? b.n * 256 + b.i : -1); let last = null;
@@ -632,7 +609,7 @@
   // ------------------------------------------------------------------ hands
   const spot = (e) => { const r = map.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, down = new Map();
   glc.addEventListener('pointerdown', (e) => {
-    if (e.button || !R) return; if (S.grow < 1) loaded(); const [x, y] = spot(e); down.set(e.pointerId, [x, y]); const touch = e.pointerType === 'touch';
+    if (e.button || !R) return; const [x, y] = spot(e); down.set(e.pointerId, [x, y]); const touch = e.pointerType === 'touch';
     if (down.size === 1) { const sg = touch ? null : signAt(x, y, 1); if (sg && sg.n % 33) { S.paint = { v: 1 - R.take(sg.n, sg.i) }; S.sign = sg; aim(sg); flip(sg, S.paint.v); glc.setPointerCapture(e.pointerId); S.grab = null; return; } S.grab = { x, y, vx: S.view.x, vy: S.view.y, moved: false, touch }; }
     else { const [a, b] = [...down.values()]; S.grab = { pinch: Math.hypot(a[0] - b[0], a[1] - b[1]), mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2, s: S.view.s, vx: S.view.x, vy: S.view.y, moved: true }; }
     if (zoomed() || down.size > 1) glc.setPointerCapture(e.pointerId);
@@ -660,22 +637,21 @@
   }
   const leave = () => { S.cur = null; S.sign = null; aim(null); wake(); };
   glc.addEventListener('keydown', (e) => {
-    if (!R || S.busy) return; if (S.grow < 1 && !/^(Tab|Shift|Control|Alt|Meta)$/.test(e.key)) loaded(); const k = e.key, m = S.w / 6, mv = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[k];
+    if (!R || S.busy) return; const k = e.key, m = S.w / 6, mv = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[k];
     if (mv && zoomed()) glide({ s: S.view.s, x: S.view.x + mv[0] * m, y: S.view.y + mv[1] * m }, 260); else if (mv) S.turn ? walk(mv[0], mv[1]) : walk(-mv[1], mv[0]);
     else if (k === 'Enter' && S.cur) flip(S.cur, 1 - R.take(S.cur.n, S.cur.i)); else if (k === '+' || k === '=') zoomAt(S.w / 2, S.h / 2, 1.8); else if (k === '-') zoomAt(S.w / 2, S.h / 2, 1 / 1.8); else if (k === '0') glide({ ...S.fit }); else if (k === ' ') setRun(!S.run); else if (k === '.') tick();
     else if (k === 'Escape') { if (S.cur) leave(); else if (S.pin || S.step) { S.step = null; press(-1); } else glide({ ...S.fit }); } else return; e.preventDefault();
   });
   glc.addEventListener('blur', () => { if (S.cur) leave(); });
   const play = one('[data-run]'); function setRun(on) { S.run = on; S.until = -1; play.setAttribute('aria-pressed', String(!on)); play.querySelector('span').textContent = on ? 'Pause' : 'Play'; wake(); }
-  function tick() { if (S.grow < 1) loaded(); if (S.run) setRun(false); if (S.cur) leave(); const from = Math.max(S.T, S.until); let to = Math.floor(from - 0.9 + 1e-6) + 1.9; if (to - from < 0.35) to++; if (calm.matches) { while (now < Math.floor(to)) advance(); S.T = to; } else S.until = to; wake(); }
+  function tick() { if (S.run) setRun(false); if (S.cur) leave(); const from = Math.max(S.T, S.until); let to = Math.floor(from - 0.9 + 1e-6) + 1.9; if (to - from < 0.35) to++; if (calm.matches) { while (now < Math.floor(to)) advance(); S.T = to; } else S.until = to; wake(); }
   play.addEventListener('click', () => setRun(!S.run)); one('[data-tick]').addEventListener('click', tick); back.addEventListener('click', undo);
   for (const b of all('[data-in]')) b.addEventListener('click', () => { const r = map.getBoundingClientRect(), mid = Math.min(S.h, Math.max(0, innerHeight / 2 - r.top)); if (zoomed()) zoomAt(S.w / 2, mid, 2); else { const [X, Y] = XY(66, 84), v = S.view; zoomAt(X * v.s + v.x, Y * v.s + v.y, Math.max(2.6, 25 / v.s)); } }); for (const b of all('[data-out]')) b.addEventListener('click', () => (S.view.s < S.fit.s * 3 ? glide({ ...S.fit }) : zoomAt(S.w / 2, S.h / 2, 0.5)));
   for (const b of steps) {
-    const on = () => { if (S.step && S.step.held || S.pin || S.grow < 1) return; S.step = { key: b.dataset.step }; S.beat++; wake(); }, off = () => { if (S.step && !S.step.held && S.step.key === b.dataset.step) { S.step = null; S.beat++; wake(); } };
+    const on = () => { if (S.step && S.step.held || S.pin) return; S.step = { key: b.dataset.step }; S.beat++; wake(); }, off = () => { if (S.step && !S.step.held && S.step.key === b.dataset.step) { S.step = null; S.beat++; wake(); } };
     b.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') on(); }); b.addEventListener('pointerleave', off); b.addEventListener('focus', () => { if (b.matches(':focus-visible')) on(); }); b.addEventListener('blur', off);
-    b.addEventListener('click', () => { if (S.grow < 1) loaded(); const same = S.step && S.step.held && S.step.key === b.dataset.step; if (S.pin) press(-1); S.step = same ? null : { key: b.dataset.step, held: true }; S.beat++; wake(); });
+    b.addEventListener('click', () => { const same = S.step && S.step.held && S.step.key === b.dataset.step; if (S.pin) press(-1); S.step = same ? null : { key: b.dataset.step, held: true }; S.beat++; wake(); });
   }
-  for (const b of all('[data-load]')) b.addEventListener('click', load);
   const asks = all('[data-word]'); for (const b of asks) b.addEventListener('click', () => { for (const e of asks) e.setAttribute('aria-pressed', String(e === b)); restart(Number(b.dataset.word), now); });
   strip.addEventListener('pointermove', (e) => { const r = strip.getBoundingClientRect(); S.rowOver = R ? Math.max(0, Math.min(R.ROWS - 1, Math.floor((e.clientY - r.top) / r.height * R.ROWS))) : -1; rows(); wake(); }); strip.addEventListener('pointerleave', () => { S.rowOver = -1; rows(); wake(); }); strip.addEventListener('click', () => { if (R && S.rowOver >= 0) jump(S.rowOver); });
 
@@ -691,11 +667,12 @@
   const times = [], log = (k) => times.push(`${k} ${performance.now().toFixed(0)}`); log('script');
   (async () => {
     const [bw, bc, br] = await Promise.all([get(root.dataset.wiring), get(root.dataset.circuit), get(root.dataset.rows)]), [M, cells] = parts(bc, true); log('loaded');
-    D = wiring(bw, new Uint16Array(cells.cell.buffer)); D.closed = closed(D); log('wiring'); await breathe(); R = machine(bc, br); log('machine'); R.dark = new Set(M.dark); R.net = routes(); log('routes'); upload(); log('buffers'); resize(); log('size'); setRun(S.run); root.classList.add('is-live'); wake(); await restart(0); log('begin'); (window.requestIdleCallback || setTimeout)(() => { if (!bins) sort(); });
-    if (calm.matches) { while (now < START + 14) advance(); S.T = now + 0.9; wake(); }
+    D = wiring(bw, new Uint16Array(cells.cell.buffer)); log('wiring'); await breathe(); R = machine(bc, br); log('machine'); R.dark = new Set(M.dark); R.net = routes(); log('routes'); upload(); log('buffers'); resize(); log('size'); setRun(S.run); await restart(0); log('begin'); if (calm.matches) { while (now < START + 14) advance(); S.T = now + 0.9; }
+    // all of it is ready: the next picture is the first one that is seen, and nothing in it is still on its way
+    S.appear = S.glowing = 1; S.keep = 0.86; root.classList.add('is-live'); wake(); (window.requestIdleCallback || setTimeout)(() => { if (!bins) sort(); });
     new ResizeObserver(resize).observe(map); new IntersectionObserver((e) => { S.seen = e[e.length - 1].isIntersecting; if (S.seen) wake(); }).observe(map); if (document.fonts) document.fonts.ready.then(() => { drawn = ''; crown(); wake(); });
   })().catch((err) => { still(); console.error('chip', err); });
   glc.addEventListener('webglcontextlost', (e) => { e.preventDefault(); D = null; }); glc.addEventListener('webglcontextrestored', () => location.reload());
   // for the tests and the still picture
-  root.chip = { S, G, times, get D() { return D; }, get R() { return R; }, get now() { return now; }, wake, advance, flip, press, value, bitAt, signAt, nearest, place, XY, bitsOf, undo, restart, jump, setRun, load, loaded, read, show: (v) => show(hold(v)), at(t) { S.run = false; S.rate = 0; loaded(); S.appear = 1; S.fresh = true; while (now < Math.floor(t)) advance(); S.T = t; wake(); } };
+  root.chip = { S, G, times, get D() { return D; }, get R() { return R; }, get now() { return now; }, wake, advance, flip, press, value, bitAt, signAt, nearest, place, XY, bitsOf, undo, restart, jump, setRun, show: (v) => show(hold(v)), at(t) { S.run = false; S.rate = 0; S.appear = 1; S.fresh = true; while (now < Math.floor(t)) advance(); S.T = t; wake(); } };
 })();

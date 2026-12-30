@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="../../sheet.css?833823898318076039" type="text/css">
     <link rel="stylesheet" href="../../lightbox.css?833823898318076039" type="text/css">
     <link rel="stylesheet" href="../../transitions.css?833823898318076039" type="text/css">
-    <link rel="stylesheet" href="../../assets/css/character-in-a-chip.css?937253560943741734" type="text/css">
+    <link rel="stylesheet" href="../../assets/css/character-in-a-chip.css?223884672234579588" type="text/css">
     <style>@view-transition { navigation: auto; }</style>
     <link rel="icon" href="../../favicon.ico" sizes="any">
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -60,7 +60,7 @@
 <section id="chip" class="sec die" data-chip data-wiring="../../media/fpga/okabe-wiring.bin?912639367043586099" data-circuit="../../media/fpga/okabe-circuit.bin?40661622783026287" data-rows="../../media/fpga/bonsai-first-rows.bin?165921532454125995" data-still="../../images/character-in-a-chip/chip-still-2000.jpg" data-alt="Drawing of all signal wires of the circuit at their places on the chip. Plus and minus signs, the weights of the model, wait above it and run down along the wires.">
   <header class="die-top">
     <div class="die-name"><h1 class="die-title">Character<br><span class="ol">in a</span> Chip</h1></div>
-    <p class="die-lead">An FPGA is a chip that can be rewired at any time. This circuit was designed for a language model of eight billion weights, each a plus or a minus. The model was trained further to answer in character.<span class="die-small"> Its weights roll in from memory, row by row, and feed the circuit.</span><span class="die-live"> Press a weight to change it<span class="die-again">, or <button type="button" data-load>load the circuit again</button></span>.</span></p>
+    <p class="die-lead">An FPGA is a chip that can be rewired at any time. This circuit was designed for a language model of eight billion weights, each a plus or a minus. The model was trained further to answer in character.<span class="die-small"> Its weights roll in from memory, row by row, and feed the circuit.</span><span class="die-live"> Press a weight to change it.</span></p>
   </header>
   <div class="die-h"><h2>The circuit</h2></div>
   <div class="die-map">
@@ -107,7 +107,7 @@
       </div>
       <div class="facts" style="--c:7 / span 5">
         <dl>
-          <div><dt>The drawing</dt><dd>All 12,640 signal wires of the finished circuit at their places, from its routing file. Straight lines join the 101,209 switches they pass. The empty corner is the chip’s processor block, which the weights pass through on their way from memory.<span class="die-again"> At the start the switches close in the order in which the chip reads its file.</span></dd></div>
+          <div><dt>The drawing</dt><dd>All 12,640 signal wires of the finished circuit at their places, from its routing file. Straight lines join the 101,209 switches they pass. The empty corner is the chip’s processor block, which the weights pass through on their way from memory.</dd></div>
           <div><dt>What runs through it</dt><dd>This page works out the circuit gate by gate and tick by tick; only the cable port is left out. The weights are real: 524,288 of them, the first 128 rows of a matrix in the model’s first layer, the same before and after the training. The scale factors are the published ones, packed for the circuit. The five parts of the question are the input.</dd></div>
           <div><dt>Pace</dt><dd>A tick takes 0.8 seconds here, 100 million times longer than on the chip. For every word or word part of a reply, 1,552,501 rows with 7.6 billion weights go through the circuit. At this pace that would take more than nine months.</dd></div>
         </dl>
@@ -167,7 +167,7 @@
 <script src="../../assets/js/gallery.js?833823898318076039" defer></script>
 <script src="../../assets/js/sheet.js?833823898318076039" defer></script>
 <script src="../../assets/js/chip-circuit.js?589913170962175849" defer></script>
-<script src="../../assets/js/fig-chip.js?157736071520615271" defer></script>
+<script src="../../assets/js/fig-chip.js?215125444216269815" defer></script>
 </body>
 
 </html>

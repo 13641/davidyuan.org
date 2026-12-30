@@ -4,8 +4,9 @@
 .die { position: relative; --die-paper: var(--bg); --fs: calc((100vw - var(--rail)) / 159); --txt: clamp(0.9375rem, calc(1.95 * var(--fs)), 1.6rem); }
 .die-map { position: relative; height: calc(109.5 * var(--fs)); overflow: hidden; -webkit-user-select: none; user-select: none; }
 .die-gl, .die-ink { position: absolute; inset: 0; width: 100%; height: 100%; }
-.die-gl { cursor: crosshair; touch-action: pan-y; opacity: 0; transition: opacity 0.3s ease; }
-.die.is-live .die-gl { opacity: 1; }
+.die-gl { cursor: crosshair; touch-action: pan-y; }
+/* nothing of the drawing shows before all of it is ready: wires, weights, results and words come in one picture */
+.die:not(.is-live) :is(.die-gl, .die-ink, .die-rows, .die-rows-tag, .die-in, .die-line, .die-read) { visibility: hidden; }
 .die-gl:focus-visible { outline-offset: -4px; }
 .die.is-near .die-gl { cursor: grab; touch-action: none; }
 .die.is-over .die-gl, .die.is-sign .die-gl { cursor: pointer; }
@@ -26,11 +27,6 @@ html:not(.js) :is(.die-gl, .die-ink, .die-rows, .die-tag, .die-in, .die-line, .d
 html:not(.js) .die-small, .die.is-still .die-small { display: inline; }
 .sheet .die-lead { margin-top: calc(1.2 * var(--fs)); font-size: var(--txt); line-height: 1.4; text-wrap: pretty; }
 
-.die-lead button { appearance: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; pointer-events: auto; transition: color 0.2s ease; }
-.die-lead button:hover { color: var(--accent); }
-@media (prefers-reduced-motion: reduce) { .sheet .die-again { display: none; } }
-html:not(.js) .die-again, .die.is-still ~ .die-rest .die-again { display: none; }
-
 /* what is going on, just above the wiring */
 .die-read { position: absolute; z-index: 2; left: max(calc(97 * var(--fs)), calc(87 * var(--fs) + 4.7rem)); right: var(--m); bottom: calc(59.6 * var(--fs)); pointer-events: none; transition: opacity 0.35s ease; }
 .sheet .die-tag { font: 400 var(--t-note)/1.3 var(--sans); color: var(--soft); }
@@ -44,10 +40,6 @@ html:not(.js) .die-again, .die.is-still ~ .die-rest .die-again { display: none; 
 .sheet .die-say { margin-top: 0.4em; min-height: 2.8em; font-size: var(--txt); line-height: 1.4; text-wrap: pretty; }
 .sheet .die-code { min-height: 1.4em; font: 400 var(--t-note)/1.4 var(--mono); color: var(--soft); overflow-wrap: anywhere; }
 @media (min-width: 1400px) { .die.is-near .die-top { opacity: 0; visibility: hidden; } }
-/* while the circuit is being loaded, it works on nothing yet: no question, and at the first time no results either */
-.die-ask, .die-read .die-tag { transition: opacity 0.6s ease, visibility 0.6s; }
-.die:not(.is-live, .is-still) :is(.die-ask, .die-read .die-tag), .die.is-loading :is(.die-ask, .die-read .die-tag) { opacity: 0; visibility: hidden; }
-.die:not(.is-live, .is-still) :is(.die-rows, .die-rows-tag), .die.is-loading:not(.is-again) :is(.die-rows, .die-rows-tag) { opacity: 0; }
 html:not(.js) .die-live, .die.is-still .die-live { display: none; }
 .die.is-near .die-read { left: auto; right: 0.9rem; top: calc(var(--top, 0px) + 0.9rem); bottom: auto; width: 22rem; padding: 0.9rem 1rem; border-radius: 6px; background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .die.is-near .die-ask, .die.is-near .die-read .die-tag { display: none; }
@@ -57,7 +49,7 @@ html:not(.js) .die-live, .die.is-still .die-live { display: none; }
 .sheet .die-rows-tag { position: absolute; left: calc(1.4 * var(--fs)); top: calc(2.5 * var(--fs)); width: max-content; min-width: calc(13 * var(--fs)); text-align: center; pointer-events: none; transition: opacity 0.35s ease; }
 /* the caption at the head of the weights; their signs begin below it (brim in fig-chip.js) */
 .sheet .die-in { position: absolute; left: calc(53.7 * var(--fs)); top: calc(2.5 * var(--fs)); width: max(calc(34 * var(--fs)), 15rem); font: 400 var(--t-note)/1.35 var(--sans); color: var(--fg); text-wrap: balance; pointer-events: none; transition: opacity 0.35s ease; }
-.die.is-near :is(.die-rows, .die-rows-tag, .die-in), .die:not(.is-live) .die-in, .die.is-loading:not(.is-again) .die-in { opacity: 0; pointer-events: none; }
+.die.is-near :is(.die-rows, .die-rows-tag, .die-in) { opacity: 0; pointer-events: none; }
 .sheet .die-line { position: absolute; left: 0; top: 0; width: 3.4rem; border-left: 1px solid color-mix(in srgb, var(--fg) 40%, transparent); font: 400 var(--t-note)/1.2 var(--sans); color: var(--soft); pointer-events: none; opacity: 0; display: grid; align-content: center; }
 .die-line span { padding-left: 0.5rem; white-space: pre; }
 .sheet .die-line.is-next { border-color: var(--fg); color: var(--fg); }
