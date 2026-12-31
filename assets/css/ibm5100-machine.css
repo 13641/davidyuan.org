@@ -1,18 +1,36 @@
-/* IBM5100 pico: the machine as a figure that can be played (assets/js/fig-ibm5100.js).
-   Four layers in one box of the photograph's shape: the photo, the film, the glass with the photo's own reflections, the keys. */
+/* IBM5100 pico: the machine as a figure that can be used (assets/js/fig-ibm5100.js).
+   Layers in one box of the photograph's shape: the photo, the film or the IBM's characters, the glass with the photo's own reflections, the
+   lamps, the keys, and on top the switches. */
 /* as large as the column and the window allow, so that the machine and its caption stand on one screen */
-.m51-in { width: min(100%, (100svh - var(--bar) - 5.75rem) * 1.7143); min-width: min(100%, 34rem); margin-inline: auto; }
+.m51-in { width: min(100%, (100svh - var(--bar) - 5.75rem) * 1.7143); min-width: min(100%, 34rem); margin-inline: auto; position: relative; }
 .m51-pic { position: relative; overflow: hidden; overflow: clip; }
 .m51-near { position: absolute; inset: 0; transform-origin: 29.54% 24.45%; }   /* the middle of the glass */
 .m51-photo { display: block; width: 100%; height: 100%; }
+/* a click on the screen brings it closer, another one shows the whole machine again */
+.m51-near { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.1, 1); }
+.m51.is-near .m51-near { transform: translate(20.46%, 21.5%) scale(4.1); }
 
 .m51-screen { position: absolute; overflow: hidden; transform-origin: 0 0; background: #020308; }
 .m51-screen > div { position: absolute; }
 /* the file's colors a little brighter: about as the lit screen looks beside the case in the photos of that day */
-.m51-screen img, .m51-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; filter: brightness(1.14); }
-.m51-screen video { visibility: hidden; }
-.m51-screen video.is-on { visibility: visible; }
+.m51-screen :is(img, video, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; filter: brightness(1.14); }
+.m51-screen :is(video, canvas), .m51.is-ibm .m51-screen :is(img, video) { visibility: hidden; }
+.m51:not(.is-ibm) .m51-screen :is(video, .m51-color).is-on, .m51.is-ibm .m51-text { visibility: visible; }
+.m51-screen .m51-text { left: var(--x); top: var(--y); width: var(--w); height: var(--h); }      /* the case hides no character */
+.m51.is-off .m51-screen > div { display: none; }
+.m51.is-test .m51-screen > div { animation: m51-dark 0.3s step-end; }      /* after RESTART the light comes on last */
+@keyframes m51-dark { from { opacity: 0; } }
 .m51-glass { position: absolute; pointer-events: none; }
+
+/* the lamps: a bright middle and its glow. IN PROCESS is yellow, PROCESS CHECK red, and the one behind the cartridge amber */
+.m51-lamp { position: absolute; border-radius: 50%; opacity: 0; pointer-events: none; transform: scale(3.4); background: radial-gradient(closest-side, #fff8d8 8%, #ffd23c 24%, #ffb40099 33%, #ffb40000); }
+.m51-lamp[data-lamp="check"] { background: radial-gradient(closest-side, #ffe3dc 6%, #ff4a30 24%, #ff301a88 33%, #ff301a00); }
+.m51-lamp[data-lamp="tape"] { transform: scaleY(0.2); background: radial-gradient(closest-side, #ffb84ae6, #ff9a1f80 45%, #ff8a0000); }
+.m51.is-test .m51-lamp, .m51.is-hello .m51-lamp[data-lamp="tape"] { opacity: 1 !important; }
+.m51.is-off i.m51-lamp[data-lamp] { opacity: 0 !important; }
+/* the slot without the cartridge: black, and the case where the cartridge was in front of it */
+.m51-empty { position: absolute; visibility: hidden; pointer-events: none; background: linear-gradient(#04070a, #04070a) 0 0 no-repeat, linear-gradient(90deg, #333435 3.9%, #1b1c1e 11%, #111517 23%, #121418 68%, #191b1e 79%, #2d2e31 90%, #313234); }
+.m51.is-empty .m51-empty { visibility: visible; }
 
 .m51-keys { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 html:not(.js) .m51-keys, html:not(.js) .m51-how span, .m51-touch { display: none; }
@@ -22,19 +40,60 @@ html:not(.js) .m51-keys, html:not(.js) .m51-how span, .m51-touch { display: none
 @media (hover: hover) { .m51-keys g:hover .ring { stroke: color-mix(in srgb, var(--fg) 72%, transparent); } }
 .m51-keys g.is-on .ring { stroke: var(--accent); stroke-width: 2.25px; }
 .m51-keys g.is-down .ring { fill: color-mix(in srgb, var(--accent) 24%, transparent); transition-duration: 0s; }
+.m51.is-ibm .m51-keys g:is(.is-on, .is-down) .ring { stroke: var(--accent); fill: color-mix(in srgb, var(--accent) 30%, transparent); }
+.m51:not(.is-ibm) .m51-keys g:not([data-k]) { pointer-events: none; }                     /* films lie only on letters, numbers and the space bar */
+.m51-keys [data-glass] { stroke: transparent; stroke-width: 2px; vector-effect: non-scaling-stroke; transition: stroke 0.2s ease; }
+.m51.is-keyed .m51-near:has(.m51-type:focus) [data-glass] { stroke: var(--accent); }       /* reached with the Tab key: the keyboard belongs to the machine */
+.m51.is-ibm [data-glass] { cursor: zoom-in; }
+.m51.is-ibm.is-near [data-glass] { cursor: zoom-out; stroke-width: 0.5px; }
+.m51-type { position: absolute; left: 22%; top: 18%; width: 15%; height: 12%; padding: 0; border: 0; opacity: 0; pointer-events: none; font-size: 16px; }
+
+/* the switches: every one is a button on the photograph, and the half where it stands is shaded. With a mouse nothing of that shows until it is
+   over the console; the Tab key shows it too. After the close view they come back when the picture stands still again */
+.m51-panel { position: absolute; inset: 0 0 auto; aspect-ratio: var(--shape); pointer-events: none; transition: opacity 0.15s ease, visibility 0s 0.7s; }
+.m51-console { position: absolute; pointer-events: auto; }
+@media (hover: hover) and (min-width: 700px) { .m51-panel:not(:hover, :active, :has(:focus-visible)) { opacity: 0; } .m51-panel:not(:hover) .m51-hint { pointer-events: none; } }
+/* the arrow at DISPLAY REGISTERS, with the name of the mode it leads to */
+.m51-hint { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); display: grid; justify-items: center; gap: 0.2rem; padding-bottom: 0.1rem; font: 500 var(--t-note)/1 var(--sans); white-space: nowrap; }
+.m51-hint i { padding: 0.4em 0.75em; border-radius: 1rem; background: var(--fg); color: var(--bg); font-style: normal; }
+.m51-hint svg { width: 0.75rem; fill: none; stroke: var(--fg); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.m51.is-off .m51-hint { display: none; }
+html:not(.js) .m51-panel { display: none; }
+.m51-half { display: contents; }
+.m51-sw, .m51-knob { position: absolute; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.m51-sw span { position: absolute; border-radius: 3px; font-size: 0; transition: background-color 0.12s ease, box-shadow 0.12s ease; }
+@media (hover: hover) { .m51-sw:hover span { box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 70%, transparent); } .m51-sw[data-sw="card"]:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 45%, transparent); border-radius: 3px; } }
+.m51-sw:not([data-sw="restart"]).is-up span:first-child, .m51-sw:not(.is-up) span + span, .m51-sw[data-sw="restart"]:active span, .m51.is-test .m51-sw[data-sw="restart"] span { background: color-mix(in srgb, var(--accent) 30%, transparent); box-shadow: 0 0 0 1.5px var(--accent); }
+.m51-sw[data-sw="card"] span { display: none; }
+/* L32, 64 and R32 are one switch with three places: three equal parts in a row around its lever */
+@media (min-width: 700px) {
+  .m51-half span { border: 1px solid color-mix(in srgb, var(--bg) 78%, transparent); margin-left: -1px; border-radius: 0; }
+  .m51-half :first-child span { border-radius: 3px 0 0 3px; }
+  .m51-half :last-child span { border-radius: 0 3px 3px 0; }
+  .m51-half .m51-sw.is-up span:first-child { z-index: 1; border: 1.5px solid var(--accent); box-shadow: none; }      /* over the lines of its neighbors */
+}
+@media (hover: hover) and (min-width: 700px) { .m51-half .m51-sw:not(.is-up):hover span { box-shadow: none; background: color-mix(in srgb, var(--bg) 34%, transparent); } }
+.m51-sw:focus-visible, .m51-knob:focus-within:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.m51-knob span { position: absolute; font-size: 0; }
+.m51-knob input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.m51-knob::before { content: ""; position: absolute; inset: -6%; border-radius: 50%; background: conic-gradient(from -135deg, var(--accent) calc(var(--v, 1) * 270deg), color-mix(in srgb, var(--accent) 28%, transparent) 0 270deg, transparent 0); mask: radial-gradient(closest-side, transparent 86%, #000 89%); }
 
 /* the caption: what is playing, its buttons at the end of the line, and under it what to do */
 .sheet .m51 figcaption { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5rem; row-gap: 0.2em; align-items: center; max-width: none; margin-top: -1.1rem; padding-inline: 4.7%; position: relative; }
 .m51-now { overflow: hidden; padding-block: 0.25em; white-space: nowrap; text-overflow: ellipsis; }
 .m51-now kbd { display: inline-grid; place-items: center; min-width: 1.75em; height: 1.75em; margin-right: 0.6em; padding-inline: 0.35em; border-radius: 4px; background: #f3f0e6; color: #15181b; box-shadow: 0 1.5px 0 #b9b4a5; font: 500 1em/1 var(--sans); }
 .m51-how { grid-column: 1 / -1; text-wrap: pretty; }
+.m51-how--ibm, .m51.is-ibm .m51-how { display: none; }
+.m51.is-ibm .m51-how--ibm { display: block; }
 .m51-tap { display: none; }
 .m51-ctl { display: flex; gap: 0.35rem; }
 .m51-b { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; padding: 0; border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent); border-radius: 50%; background: none; color: var(--fg); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
 .m51-b svg { width: 0.75rem; height: 0.75rem; }
+.m51-b.is-word { width: auto; padding-inline: 0.95em; border-radius: 1rem; font: inherit; white-space: nowrap; }
+.m51:not(.is-ibm) .m51-b:not(.is-film), .m51.is-ibm .m51-b.is-film, .m51:is(.is-off, .is-lost.is-ibm) .m51-b, .m51-b.is-attn { display: none; }
 @media (hover: hover) { .m51-b:hover { background: var(--fg); color: var(--bg); } }
 /* with a keyboard at hand the keys choose the film; the arrows are for fingers and for those who get here with the Tab key */
-@media (hover: hover) and (min-width: 700px) { .m51-b.is-step { position: absolute; opacity: 0; pointer-events: none; } .m51-ctl:focus-within .m51-b.is-step { position: static; opacity: 1; pointer-events: auto; } }
+@media (hover: hover) and (min-width: 700px) { .m51-b.is-step { position: absolute; opacity: 0; pointer-events: none; } .m51-ctl:has(:focus-visible) .m51-b.is-step { position: static; opacity: 1; pointer-events: auto; } }
 @media (hover: none) { .m51-press { display: none; } .m51-tap { display: inline; } }
 .m51-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -51,8 +110,25 @@ html:not(.js) .m51-keys, html:not(.js) .m51-how span, .m51-touch { display: none
   .m51-now { white-space: normal; min-height: 4.4em; }
   .m51-press, .m51-tap { display: none; }
   .m51-touch { display: inline; }
-  /* a tap on the screen brings it closer, another one shows the whole machine again */
-  .m51-near { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.1, 1); }
-  .m51.is-near .m51-near { transform: translate(20.46%, 21.5%) scale(4.1); }
+  .m51.is-ibm .m51-b.is-attn { display: grid; }
+  .m51-b.is-word { width: auto; border-radius: 1.4rem; padding-inline: 1.2em; }
+  /* the switches stand under the picture, with their words */
+  .m51-hint, .m51-console { display: none; }
+  .m51-panel { position: static; aspect-ratio: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; margin-bottom: 0.9rem; padding-inline: var(--m); pointer-events: auto; }
+  .m51-half { display: inline-flex; }
+  .m51-sw, .m51-knob { position: static; display: inline-flex; align-items: center; min-height: 2.1rem; overflow: hidden; border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent); border-radius: 5px; }
+  .m51-half .m51-sw { border-radius: 0; margin-left: -1px; }
+  .m51-half .m51-sw:first-child { border-radius: 5px 0 0 5px; }
+  .m51-half .m51-sw:last-child { border-radius: 0 5px 5px 0; }
+  .m51-sw span, .m51-knob span, .m51-sw[data-sw="card"] span { position: static; display: grid; align-content: center; align-self: stretch; padding-inline: 0.7em; border-radius: 0; font-size: 0.6875rem; letter-spacing: 0.02em; white-space: nowrap; }
+  .m51-sw span:empty { display: none; }
+  .m51-sw:not([data-sw="restart"]).is-up span:first-child, .m51-sw:not(.is-up) span + span, .m51-sw[data-sw="restart"]:active span, .m51.is-test .m51-sw[data-sw="restart"] span { background: var(--accent); box-shadow: none; color: var(--ink); }
+  .m51-knob::before { content: none; }
+  .m51-knob input { position: static; width: 6.5rem; height: auto; margin-right: 0.7em; opacity: 1; accent-color: var(--accent); }
 }
-@media (max-width: 699.98px) and (prefers-reduced-motion: reduce) { .m51-near { transition: none; } }
+/* what follows the picture begins inside its box, where the photograph ends: not so in the close view, nor on the way there and back */
+.m51-pic { clip-path: inset(0); transition: clip-path 0s 0.7s; }
+.m51.is-near .m51-pic { clip-path: inset(0 0 1rem); transition-delay: 0s; }
+@media (min-width: 700px) { .m51.is-near .m51-pic { clip-path: inset(0 0 1.6rem); } .m51.is-near .m51-panel { visibility: hidden; transition-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) { .m51-near, .m51-pic, .m51-panel { transition: none; } }
+@media (max-width: 899.98px) { .m51.is-ibm .m51-now { white-space: normal; } }
