@@ -9,8 +9,8 @@
 // Once somebody has pressed something on it, all keys are the machine's; a click beside it gives them back to the page.
 //
 // The other switches do what they do on the replica. REVERSE DISPLAY and BASIC / APL color a film (its negative, one ink) and L32 / R32 shows
-// one half of it; for the IBM they are what they were in 1975. While the mouse is over the console, a shade shows where each of them stands,
-// and an arrow at DISPLAY REGISTERS names the other mode.
+// one half of it; for the IBM they are what they were in 1975. While the mouse is over the console, a shade shows where each of them stands.
+// An arrow at DISPLAY REGISTERS always names the other mode.
 (() => {
   'use strict';
   const fig = document.querySelector('[data-m51]');
