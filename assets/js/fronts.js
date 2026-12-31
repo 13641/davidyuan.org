@@ -16,7 +16,7 @@
   //          opens with, so it is already on its way when the name is clicked
   //   disc   the film is round, on this plain ground (Recompass)
   const FRONTS = {
-    'bloombeacon':         { still: 'images/bloombeacon/bloom-demo', at: '50% 58%' },
+    'bloombeacon':         { still: 'images/bloombeacon/dog-petting', at: '50% 46%' },
     'mycotrace':           { still: 'images/mycotrace/r0008305', at: '50% 46%' },
     'recompass':           { still: 'images/recompass/still-turn', film: 'media/recompass/turn-play.mp4', disc: '#e9ebe6' },
     'ibm5100-pico':        { still: 'images/ibm5100-pico/open-poster', film: 'media/ibm5100-pico/open-1080.mp4?773749941327500020', at: '50% 50%' },
