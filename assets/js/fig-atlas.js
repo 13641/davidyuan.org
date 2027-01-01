@@ -50,8 +50,10 @@
   let wanted = 0;                               // the camera the visitor asked for last
   let onScreen = false;                         // near the window: time to start
   let inView = false;                           // in the window: worth animating
+  const onView = []; const seen = (fn) => { if (inView) fn(); else onView.push(fn); };      // once it is in the window
   const wide = window.matchMedia('(min-width: 900px)');
   const grow = { t0: 0, time: 450 };
+  let walking = -1;                             // the camera that moves by itself, until the controller is touched
 
   // ---- the stills (always there; the only picture without WebGL2, where a slider drifts its still a little)
   let plain = false;
@@ -79,6 +81,7 @@
     let again = false;
     // the camera follows the value sent, quickly but without jumping
     for (let i = 0; i < cams.length; i++) {
+      if (i === walking) continue;              // its place is set to the exact point of its way, not to the slider's two decimals
       const d = values[i] - shown[i];
       if (Math.abs(d) > 0.0005 && !reduced.matches) { shown[i] += d * 0.35; again = true; } else shown[i] = values[i];
     }
@@ -91,7 +94,7 @@
       }
       view.setCamera({ position: p.loc, ...axes(p.rot), fovX: p.fov });
     }
-    if (again) kick();
+    if (again) kick(); else if (view && walking < 0) view.rest();
   }
 
   function status(text) { const el = out('load'); if (!el) return; el.textContent = text || ''; el.hidden = !text; }
@@ -99,11 +102,13 @@
   // ---- scans: fetched when first needed
   const waiting = cams.map(() => null);
   const used = cams.map(() => 0);
+  const loads = new Set();                      // the ones on their way
   function fetchSet(i) {
     if (sets[i]) return Promise.resolve(sets[i]);
     if (waiting[i]) return waiting[i];
+    const stop = new AbortController(); loads.add(stop);
     waiting[i] = (async () => {
-      const res = await fetch(cams[i].file);
+      const res = await fetch(cams[i].file, { signal: stop.signal });
       if (!res.ok) throw new Error(`scan ${i + 1}: ${res.status}`);
       const total = cams[i].bytes || Number(res.headers.get('Content-Length')) || 0;
       let buf;
@@ -117,17 +122,21 @@
         const all = new Uint8Array(got); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
         buf = all.buffer;
       } else buf = await res.arrayBuffer();
-      sets[i] = SplatView.decode(buf);
+      loads.delete(stop);
+      sets[i] = await view.read(buf);           // in a worker
       used[i] = performance.now();
       if (!wide.matches) {                      // a phone keeps three scans in memory
         const held = sets.map((s, j) => (s && j !== i && j !== current && j !== wanted ? j : -1)).filter((j) => j >= 0).sort((a, b) => used[a] - used[b]);
-        while (held.length > 2) { const j = held.shift(); sets[j] = null; waiting[j] = null; }
+        while (held.length > 2) { const j = held.shift(); view.forget(sets[j]); sets[j] = null; waiting[j] = null; }
       }
       return sets[i];
     })();
-    waiting[i].catch(() => { waiting[i] = null; });
+    waiting[i].catch(() => { waiting[i] = null; loads.delete(stop); });
     return waiting[i];
   }
+  // A page that is still loading something large when it is left cannot be kept by the browser, and "back" would start it from the beginning.
+  addEventListener('pagehide', () => loads.forEach((stop) => stop.abort()));
+  addEventListener('pageshow', (e) => { if (e.persisted && view && wanted >= 0 && !sets[wanted]) show(wanted); });
 
   // puts camera i on the display: a cut, as in the level (its Set View Target with Blend has a blend time of 0)
   async function show(i) {
@@ -145,7 +154,7 @@
     status('');
     if (i === current) { if (!live) { live = true; root.classList.add('is-live'); } kick(); return; }
     current = i;
-    view.setSplats({ pos: s.pos, cov: s.cov, col: s.col });
+    view.setScan(s);
     if (!reduced.matches && live) { view.grow = 0.6; grow.t0 = performance.now(); }      // the splats settle into place
     const p = pose(i, shown[i]);
     view.setCamera({ position: p.loc, ...axes(p.rot), fovX: p.fov });
@@ -169,13 +178,14 @@
   }
 
   function setValue(i, next, { fromUser = true } = {}) {
+    walking = -1;
     values[i] = Math.round(clamp(next) * 100) / 100;          // two decimals, like the TouchOSC slider
     paintFader(i); drift(i, values[i]);
     if (fromUser) out('osc').textContent = `Slider ${i + 1} · ${values[i].toFixed(2)}`;
     kick();
   }
 
-  const touch = () => { if (!touched) { touched = true; warm(true); } };
+  const touch = () => { if (!touched) { touched = true; walking = -1; kick(); warm(true); } };
   faders.forEach((f, i) => {
     const track = f.querySelector('.fader-track');
     paintFader(i); drift(i, values[i]);
@@ -199,7 +209,7 @@
     new ResizeObserver(() => { if (view) view.need(); }).observe(stage);
     canvas.addEventListener('webglcontextlost', () => { live = false; root.classList.remove('is-live'); });
     canvas.addEventListener('webglcontextrestored', () => { if (current >= 0) { live = true; root.classList.add('is-live'); } });
-    show(active).then(() => { idle(); warm(false); });
+    show(active).then(() => { idle(); root.classList.add('is-warm'); seen(() => warm(false)); });      // from now on the other cameras' stills may load
   }
 
   // Until someone touches the controller, the slider of the camera on show moves by itself, slowly:
@@ -214,10 +224,10 @@
       if (document.hidden || !inView) { t0 = 0; setTimeout(() => requestAnimationFrame(tick), 600); return; }
       if (!t0) t0 = now - (tick.t || 0);
       tick.t = now - t0;
-      const v = base + span * (0.5 - 0.5 * Math.cos(phase + tick.t / 1000 * (2 * Math.PI / 18)));
-      values[i] = Math.round(clamp(v) * 100) / 100; paintFader(i); kick();
-      out('osc').textContent = `Slider ${i + 1} · ${values[i].toFixed(2)}`;
-      requestAnimationFrame(tick);
+      const v = base + span * (0.5 - 0.5 * Math.cos(phase + tick.t / 1000 * (2 * Math.PI / 18))), said = Math.round(clamp(v) * 100) / 100;
+      walking = i; shown[i] = clamp(v); frame(now);
+      if (said !== values[i]) { values[i] = said; paintFader(i); out('osc').textContent = `Slider ${i + 1} · ${said.toFixed(2)}`; }
+      setTimeout(() => requestAnimationFrame(tick), 18);       // thirty pictures a second are enough for so slow a walk
     };
     setTimeout(() => requestAnimationFrame(tick), 1500);
   }
@@ -242,7 +252,7 @@
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; if (onScreen) start(); }, { rootMargin: '60% 0px' }).observe(root);
-    new IntersectionObserver((es) => { inView = es[0].isIntersecting; }, { threshold: 0.05 }).observe(root);
+    new IntersectionObserver((es) => { inView = es[0].isIntersecting; if (inView) onView.splice(0).forEach((fn) => fn()); }, { threshold: 0.05 }).observe(root);
   } else { onScreen = inView = true; start(); }
 
   select(0, { fromUser: false });

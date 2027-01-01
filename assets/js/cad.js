@@ -79,19 +79,81 @@
     uniform vec3 uInk; uniform float uAlpha; out vec4 color;
     void main() { color = vec4(uInk * uAlpha, uAlpha); }`;
 
+  // The shaders are handed over first and asked about later: a question asked too early makes the page wait for the answer.
   function program(gl, vs, fs) {
     const p = gl.createProgram();
-    for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
-      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-      gl.attachShader(p, s);
-    }
+    const parts = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([type, src]) => {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s);
+      return s;
+    });
     gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    const u = {};
-    for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const name = gl.getActiveUniform(p, i).name; u[name] = gl.getUniformLocation(p, name); }
-    return { p, u };
+    return { p, parts };
   }
+  async function linked(gl, programs) {
+    const ext = gl.getExtension('KHR_parallel_shader_compile');
+    if (ext) while (!gl.isContextLost() && !programs.every(({ p }) => gl.getProgramParameter(p, ext.COMPLETION_STATUS_KHR))) await pause(12);
+    return programs.map(({ p, parts }) => {
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(parts.map((s) => gl.getShaderInfoLog(s)).join('') || gl.getProgramInfoLog(p));
+      const u = {};
+      for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const name = gl.getActiveUniform(p, i).name; u[name] = gl.getUniformLocation(p, name); }
+      return { p, u };
+    });
+  }
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // Reads a model file: unpacks it, finds its parts, and works out one averaged normal per corner for the outline, so that
+  // the outline has no gaps at sharp edges. It runs in a worker, so that scrolling goes on meanwhile; it uses nothing from outside itself.
+  async function unpack(buf) {
+    const magic = new Uint8Array(buf, 0, 2);
+    if (magic[0] === 0x1f && magic[1] === 0x8b) {        // packed with gzip
+      if (typeof DecompressionStream === 'undefined') return null;
+      buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    }
+    const dv = new DataView(buf);
+    if (String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3)) !== 'CAD1') return null;
+    const nV = dv.getUint32(4, true), nI = dv.getUint32(8, true), nE = dv.getUint32(12, true), nParts = dv.getUint32(16, true);
+    const f = (k) => dv.getFloat32(20 + k * 4, true);
+    // for every body: its first index, how many, its first edge, how many
+    const ranges = Array.from({ length: nParts }, (_, k) => [0, 4, 8, 12].map((b) => dv.getUint32(48 + k * 16 + b, true)));
+    let o = 48 + nParts * 16;
+    const pos = new Uint16Array(buf, o, nV * 3); o += nV * 6; o += (4 - (o % 4)) % 4;
+    const nrm = new Int8Array(buf, o, nV * 4); o += nV * 4;
+    const wide = nV > 65535;
+    const idx = wide ? new Uint32Array(buf, o, nI) : new Uint16Array(buf, o, nI); o += nI * (wide ? 4 : 2);
+    const edges = new Uint16Array(buf, o, nE * 6);
+
+    // points in the same place share one sum; `slot` is a table of them, found by a number made from the place
+    const size = 2 ** Math.ceil(Math.log2(nV * 2 + 1)), slot = new Int32Array(size).fill(-1), same = new Uint32Array(nV), sum = new Float32Array(nV * 3);
+    for (let v = 0; v < nV; v++) {
+      const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2];
+      let h = (Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791)) & (size - 1), r = slot[h];
+      while (r >= 0 && (pos[r * 3] !== x || pos[r * 3 + 1] !== y || pos[r * 3 + 2] !== z)) { h = (h + 1) & (size - 1); r = slot[h]; }
+      if (r < 0) slot[h] = r = v;
+      same[v] = r; sum[r * 3] += nrm[v * 4]; sum[r * 3 + 1] += nrm[v * 4 + 1]; sum[r * 3 + 2] += nrm[v * 4 + 2];
+    }
+    const smooth = new Float32Array(nV * 3);
+    for (let v = 0; v < nV; v++) { const r = same[v] * 3, l = Math.hypot(sum[r], sum[r + 1], sum[r + 2]) || 1; smooth[v * 3] = sum[r] / l; smooth[v * 3 + 1] = sum[r + 1] / l; smooth[v * 3 + 2] = sum[r + 2] / l; }
+    return { nI, nE, wide, min: [f(0), f(1), f(2)], max: [f(3), f(4), f(5)], span: f(6), ranges, pos, nrm, idx, edges, smooth };
+  }
+  let worker = null, asked = 0; const answers = new Map();
+  function read(buf) {
+    if (!worker) {
+      try {
+        worker = new Worker(URL.createObjectURL(new Blob([`${unpack}
+          onmessage = async ({ data: { id, buf } }) => {
+            let m = null; try { m = await unpack(buf); } catch (e) { m = null; }
+            postMessage({ id, m }, m ? [m.pos.buffer, m.smooth.buffer] : []);
+          };`], { type: 'text/javascript' })));
+        worker.onmessage = ({ data: { id, m } }) => { const give = answers.get(id); answers.delete(id); if (give) give(m); if (!answers.size) rest(); };
+      } catch (e) { worker = null; return unpack(buf); }
+    }
+    clearTimeout(resting);
+    return new Promise((give) => { answers.set(++asked, give); worker.postMessage({ id: asked, buf }, [buf]); });
+  }
+  let resting = 0;                                       // with all models read, the worker is let go
+  const rest = () => { clearTimeout(resting); resting = setTimeout(() => { if (worker && !answers.size) { worker.terminate(); worker = null; } }, 4000); };
+  let line = Promise.resolve();                          // the models are set up one after another, with a breath in between
+  const inTurn = (job) => { const done = line.then(job); line = done.catch(() => {}).then(() => pause(20)); return done; };
 
   // resolve a CSS color (a variable, color-mix …) to [r, g, b] in 0..1
   function cssColor(el, value) {
@@ -108,12 +170,16 @@
   const viewers = [];
 
   class Viewer {
+    // something has changed: to be drawn again with the next picture
+    get dirty() { return this.stale; }
+    set dirty(on) { this.stale = on; if (on) wake(); }
+
     constructor(host) {
       this.host = host;
       this.canvas = host.querySelector('canvas');
       this.home = { yaw: Number(host.dataset.yaw || -45), pitch: Number(host.dataset.pitch || 35.26) };
       this.yaw = this.home.yaw; this.pitch = this.home.pitch;
-      this.hot = -1; this.visible = false; this.dirty = true; this.touched = false; this.hover = false;
+      this.hot = -1; this.near = this.visible = false; this.stale = true; this.touched = false; this.hover = false;
       this.turned = false;                               // somebody has turned it: from then on the view is theirs
       // numbered dots pinned to points on the model:  <span class="hot" data-at="x,y,z" data-n="0,0,1">1</span>  (millimetres)
       this.dots = [...host.querySelectorAll('[data-at]')].map((el) => ({ el, at: el.dataset.at.split(',').map(Number), n: el.dataset.n ? el.dataset.n.split(',').map(Number) : null }));
@@ -242,38 +308,17 @@
     }
 
     async start() {
+      const file = await fetch(this.host.dataset.cad);
+      const m = file.ok && await read(await file.arrayBuffer());
+      if (!m) { this.host.classList.remove('is-waiting'); return; }                       // the still picture stays
+      await inTurn(() => this.build(m));
+    }
+
+    async build({ nI, nE, wide, min, max, span, ranges, pos, nrm, idx, edges, smooth }) {
       const gl = this.canvas.getContext('webgl2', { antialias: true, alpha: true });
-      if (!gl) { this.host.classList.remove('is-waiting'); return; }                      // the still picture stays
-      let buf = await (await fetch(this.host.dataset.cad)).arrayBuffer();
-      const magic = new Uint8Array(buf, 0, 2);
-      if (magic[0] === 0x1f && magic[1] === 0x8b) {      // packed with gzip
-        if (!window.DecompressionStream) { this.host.classList.remove('is-waiting'); return; }
-        buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-      }
-      const dv = new DataView(buf);
-      if (String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3)) !== 'CAD1') return;
-      const nV = dv.getUint32(4, true), nI = dv.getUint32(8, true), nE = dv.getUint32(12, true), nParts = dv.getUint32(16, true);
-      const f = (k) => dv.getFloat32(20 + k * 4, true);
-      const min = [f(0), f(1), f(2)], max = [f(3), f(4), f(5)], span = f(6);
-      // for every body: its first index, how many, its first edge, how many
-      this.ranges = Array.from({ length: nParts }, (_, k) => [0, 4, 8, 12].map((b) => dv.getUint32(48 + k * 16 + b, true)));
-      let o = 48 + nParts * 16;
-      const pos = new Uint16Array(buf, o, nV * 3); o += nV * 6; o += (4 - (o % 4)) % 4;
-      const nrm = new Int8Array(buf, o, nV * 4); o += nV * 4;
-      const wide = nV > 65535;
-      const idx = wide ? new Uint32Array(buf, o, nI) : new Uint16Array(buf, o, nI); o += nI * (wide ? 4 : 2);
-      const edges = new Uint16Array(buf, o, nE * 6);
-
-      // for the outline: one averaged normal per corner, so the outline has no gaps at sharp edges
-      const sums = new Map(); const keys = new Float64Array(nV);
-      for (let v = 0; v < nV; v++) {
-        const k = pos[v * 3] + pos[v * 3 + 1] * 65536 + pos[v * 3 + 2] * 4294967296; keys[v] = k;
-        let s = sums.get(k); if (!s) { s = [0, 0, 0]; sums.set(k, s); }
-        s[0] += nrm[v * 4]; s[1] += nrm[v * 4 + 1]; s[2] += nrm[v * 4 + 2];
-      }
-      const smooth = new Float32Array(nV * 3);
-      for (let v = 0; v < nV; v++) { const s = sums.get(keys[v]); const l = Math.hypot(s[0], s[1], s[2]) || 1; smooth[v * 3] = s[0] / l; smooth[v * 3 + 1] = s[1] / l; smooth[v * 3 + 2] = s[2] / l; }
-
+      if (!gl) { this.host.classList.remove('is-waiting'); return; }
+      const programs = [program(gl, VS_SOLID, FS_SOLID), program(gl, VS_EDGE, FS_EDGE)];
+      this.ranges = ranges;
       this.gl = gl; this.nI = nI; this.nE = nE; this.indexType = wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
       this.step = span / 65535; this.origin = min;
       this.centre = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2];
@@ -283,11 +328,9 @@
       const sphere = (value) => { const v = list(value, 4); return v && v[3] > 0 ? v : null; };
       const box = (value) => { const v = list(value, 6); return v && [0, 1, 2].map((i) => (v[i] + v[i + 3]) / 2).concat([0, 1, 2].map((i) => (v[i + 3] - v[i]) / 2)); };
       const data = this.host.dataset;
-      this.near = box(data.box) || sphere(data.sphere) || [...this.centre, this.radius];
-      this.far = (this.near.length === 6 ? box(data.boxApart) : sphere(data.sphereApart)) || this.near;       // the same around the model when it is pulled apart
+      this.closed = box(data.box) || sphere(data.sphere) || [...this.centre, this.radius];
+      this.apart = (this.closed.length === 6 ? box(data.boxApart) : sphere(data.sphereApart)) || this.closed;       // the same around the model when it is pulled apart
 
-      this.solid = program(gl, VS_SOLID, FS_SOLID);
-      this.edge = program(gl, VS_EDGE, FS_EDGE);
       const buffer = (target, data) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, gl.STATIC_DRAW); return b; };
 
       this.vaoSolid = gl.createVertexArray(); gl.bindVertexArray(this.vaoSolid);
@@ -302,6 +345,7 @@
       gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.UNSIGNED_SHORT, false, 12, 0); gl.vertexAttribDivisor(1, 1);
       gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.UNSIGNED_SHORT, false, 12, 6); gl.vertexAttribDivisor(2, 1);
       gl.bindVertexArray(null);
+      [this.solid, this.edge] = await linked(gl, programs);
 
       this.colors();
       this.listen();
@@ -324,6 +368,7 @@
     resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(2, Math.round(this.canvas.clientWidth * dpr)), h = Math.max(2, Math.round(this.canvas.clientHeight * dpr));
+      this.wide = this.host.clientWidth; this.high = this.host.clientHeight;
       if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
       this.dpr = dpr; this.dirty = true;
       this.aside = parseFloat(getComputedStyle(this.host).getPropertyValue('--aside')) || 0;
@@ -333,9 +378,9 @@
       const gl = this.gl; if (!gl || !this.ready) return;
       this.dirty = false;
       const w = this.canvas.width, h = this.canvas.height;
-      const frame = this.near.map((v, i) => v + (this.far[i] - v) * this.open), box = frame.length === 6;
+      const frame = this.closed.map((v, i) => v + (this.apart[i] - v) * this.open), box = frame.length === 6;
       this.centre = frame.slice(0, 3); this.radius = box ? Math.hypot(...frame.slice(3)) * 1.2 : frame[3];
-      if (this.moves) { this.host.style.setProperty('--open', this.open.toFixed(3)); this.host.classList.toggle('is-apart', this.open > 0.5); }
+      if (this.moves && this.told !== this.open) { this.told = this.open; this.host.style.setProperty('--open', this.open.toFixed(3)); this.host.classList.toggle('is-apart', this.open > 0.5); }
       const home = [this.home.yaw, this.home.pitch], first = this.turn ? home.map((v, i) => v + (this.turn[i] - v) * this.open) : home;
       if (this.turn && !this.turned) [this.yaw, this.pitch] = first;
       // rows: screen right, screen up, towards the viewer (z is up in the model)
@@ -409,9 +454,10 @@
       for (const d of this.dots) {
         const p = [d.at[0] - c[0], d.at[1] - c[1], d.at[2] - c[2]];
         const x = (R[0] * p[0] + R[1] * p[1] + R[2] * p[2]) * sx - free, y = (R[3] * p[0] + R[4] * p[1] + R[5] * p[2]) * sY;
-        d.el.style.setProperty('--x', `${((x * 0.5 + 0.5) * 100).toFixed(2)}%`);
-        d.el.style.setProperty('--y', `${((0.5 - y * 0.5) * 100).toFixed(2)}%`);
-        if (d.n) d.el.classList.toggle('is-back', R[6] * d.n[0] + R[7] * d.n[1] + R[8] * d.n[2] < 0.05);
+        d.el.style.setProperty('--x', `${((x * 0.5 + 0.5) * this.wide).toFixed(2)}px`);
+        d.el.style.setProperty('--y', `${((0.5 - y * 0.5) * this.high).toFixed(2)}px`);
+        const back = !!d.n && R[6] * d.n[0] + R[7] * d.n[1] + R[8] * d.n[2] < 0.05;
+        if (back !== d.back) { d.back = back; d.el.classList.toggle('is-back', back); }
       }
     }
 
@@ -443,7 +489,7 @@
       });
       cv.addEventListener('pointercancel', () => { last = null; });
       cv.addEventListener('pointerenter', () => { this.hover = true; });
-      cv.addEventListener('pointerleave', () => { this.hover = false; if (this.over >= 0) { this.over = -1; this.show(); } });
+      cv.addEventListener('pointerleave', () => { this.hover = false; wake(); if (this.over >= 0) { this.over = -1; this.show(); } });
       const reset = () => { this.yaw = this.home.yaw; this.pitch = this.home.pitch; this.turned = false; this.dirty = true; };
       cv.addEventListener('dblclick', reset);
       cv.addEventListener('keydown', (e) => {
@@ -474,36 +520,48 @@
     }
   }
 
-  let before = 0;
+  // The loop runs only while a model that is in view turns, comes apart or has changed; otherwise nothing is done at all.
+  const PACE = 1000 / 30;                                // the slow turn: 7 degrees a second need no more than 30 pictures
+  let raf = 0, before = 0, turned = 0;
+  function wake() { if (!raf) before = turned = 0; if (raf < 1) raf = requestAnimationFrame(frame); }
   function frame(now) {
-    const dt = Math.min(0.1, (now - before) / 1000 || 0); before = now;
+    raf = 0;
+    const dt = before ? Math.min(0.1, (now - before) / 1000) : 0; before = now;
+    const step = !turned || now - turned > PACE - 4, dturn = turned ? Math.min(0.1, (now - turned) / 1000) : 0;
+    if (step) turned = now;
+    let again = false, busy = false;
     for (const v of viewers) {
-      if (!v.ready || !v.visible) continue;
-      if (v.spin && !v.touched && !v.hover) { v.yaw += dt * 7; v.dirty = true; }   // a slow turn until someone takes hold of it
-      if (v.opens) {                                     // coming apart, once half of it is on the screen
+      if (!v.ready || !v.near) continue;
+      if (v.visible && v.spin && !v.touched && !v.hover) { again = true; if (step) { v.yaw += dturn * 7; v.stale = true; } }   // a slow turn until someone takes hold of it
+      if (v.visible && v.opens) {                        // coming apart, once half of it is on the screen
+        again = busy = true;
         const q = v.host.getBoundingClientRect();
         if (v.clock || (q.top + q.height / 2 < window.innerHeight && q.bottom > 0)) {
           // one part after another takes longer, after a moment to see it whole
           v.clock = Math.min(1, (v.clock || (v.when ? -0.3 : 0)) + dt / (v.when ? 2.8 : 1.8)); const t = Math.max(0, v.clock);
-          v.open = v.opens * (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2); v.dirty = true;
+          v.open = v.opens * (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2); v.stale = true;
           if (v.slider) v.slider.value = String(Math.round(v.open * 100));
           if (t === 1) v.opens = 0;
         }
       }
-      if (v.dirty) v.draw();
+      if (v.stale) v.draw();
     }
-    requestAnimationFrame(frame);
+    if (!again || raf) return;
+    if (busy) raf = requestAnimationFrame(frame);
+    else { raf = -1; setTimeout(() => { if (raf === -1) raf = requestAnimationFrame(frame); }, PACE - 14); }      // only the slow turn: the page is left alone until its next step
   }
 
-  const io = new IntersectionObserver((entries) => {
+  // A model is loaded, and drawn when it has changed, from 300 pixels before it comes into view; it moves only while it is in view.
+  const watch = (name, margin) => new IntersectionObserver((entries) => {
     for (const e of entries) {
       const v = viewers.find((x) => x.host === e.target);
-      v.visible = e.isIntersecting;
-      if (e.isIntersecting && !v.started) { v.started = true; v.start().catch((err) => { v.host.classList.remove('is-waiting'); console.warn('CAD viewer:', err.message); }); }
-      if (e.isIntersecting) v.dirty = true;
+      v[name] = e.isIntersecting;
+      if (!e.isIntersecting) continue;
+      if (!v.started) { v.started = true; v.start().catch((err) => { v.host.classList.remove('is-waiting'); console.warn('CAD viewer:', err.message); }); }
+      v.dirty = true;
     }
-  }, { rootMargin: '300px 0px' });
-  for (const host of hosts) { const v = new Viewer(host); viewers.push(v); io.observe(host); }
-  requestAnimationFrame(frame);
+  }, { rootMargin: margin });
+  const ahead = watch('near', '300px 0px'), sight = watch('visible', '0px');
+  for (const host of hosts) { const v = new Viewer(host); viewers.push(v); ahead.observe(host); sight.observe(host); }
   window.__cad = viewers;   // for the automated checks
 })();

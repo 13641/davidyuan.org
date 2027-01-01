@@ -3,7 +3,7 @@
 /* - The film with the readings: a silent clip that plays while it is in view, as on IBM5100 pico (the same rules stand at the top of ibm5100-pico.css; assets/js/fig-clips.js runs both) - */
 .clip { position: relative; aspect-ratio: var(--ratio, 3 / 4); overflow: hidden; border-radius: 2px; background: var(--panel); cursor: pointer; }
 .clip video, .clip img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); }
-.clip > img, .clip > video { position: absolute; inset: 0; }   /* the still lies under the film, so it loads only when it is needed */
+.clip img, .clip > video { position: absolute; inset: 0; }   /* the still lies under the film, so it loads only when it is needed */
 .clip-b {
   position: absolute; right: 0.6rem; bottom: 0.6rem;
   display: grid; place-items: center; width: 1.9rem; height: 1.9rem; padding: 0;

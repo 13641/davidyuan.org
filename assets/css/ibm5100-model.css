@@ -13,8 +13,8 @@
 .apartfig .is-waiting:not(.is-live) .cad-first { display: block; }
 
 /* names on the closed model: how deep IBM's machine is, and the replica */
-.cad-note { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; padding: 0.1em 0.4em; background: var(--fig-bg); font: 500 var(--t-note)/1.25 var(--sans); color: var(--soft); white-space: nowrap; pointer-events: none; opacity: clamp(0, 1 - var(--open, 0) * 6, 1); }
-.cad-note.is-below { translate: -100% 40%; }
+.cad-note { position: absolute; left: 0; top: 0; translate: calc(-50% + var(--x, 0px)) calc(-50% + var(--y, 0px)); will-change: translate; padding: 0.1em 0.4em; background: var(--fig-bg); font: 500 var(--t-note)/1.25 var(--sans); color: var(--soft); white-space: nowrap; pointer-events: none; opacity: clamp(0, 1 - var(--open, 0) * 6, 1); }
+.cad-note.is-below { translate: calc(-100% + var(--x, 0px)) calc(40% + var(--y, 0px)); }
 .cad:not(.is-live) .cad-note { display: none; }
 
 /* the slider: closed at the left, in parts at the right */
@@ -37,7 +37,7 @@
   .apartfig .cad { aspect-ratio: 5 / 6; }
   .sheet .apartfig .cad-still { height: calc(100% - 1.6rem); }      /* as the canvas in sheet.css */
   .apartfig .apartfig-names { grid-template-columns: 1fr 1fr; margin-top: 0.6rem; }
-  .cad-note:not(.is-below) { translate: calc(-50% - 2.3rem) calc(-100% - 3.2rem); }      /* above the outline, which is too small to hold it */
+  .cad-note:not(.is-below) { translate: calc(-50% - 2.3rem + var(--x, 0px)) calc(-100% - 3.2rem + var(--y, 0px)); }      /* above the outline, which is too small to hold it */
 }
 @media (min-width: 600px) and (max-width: 899.98px) { .apartfig-names b { display: inline; } }
 

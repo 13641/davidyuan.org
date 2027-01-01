@@ -4,6 +4,7 @@
 //   - highlights the current section in the top bar
 //   - links numbered dots on a drawing with their legend
 //   - fades figures in as they scroll into view
+//   - lets endless movement rest while it is out of view
 (() => {
   const doc = document.documentElement;
   doc.classList.add('js');
@@ -154,6 +155,12 @@
     sync();
   });
 
+  // Films begin once the page itself is up, so that they do not share the line with what a visitor sees first.
+  const up = new Promise((go) => {
+    if (document.readyState === 'complete') go();
+    else { window.addEventListener('load', () => setTimeout(go), { once: true }); setTimeout(go, 8000); }
+  });
+
   // ---- local hero video: plays muted while on screen; buttons for sound and pause
   $$('[data-film]').forEach((wrap) => {
     const video = wrap.querySelector('video');
@@ -193,6 +200,9 @@
         hero.classList.remove('is-open', 'is-live', 'is-rolling');
         if (inside) start.focus({ preventScroll: true });
       };
+      // the film is fetched when somebody reaches for its button, not before
+      const fetchIt = () => { if (video.preload === 'none' && !video.readyState) { video.preload = 'auto'; video.load(); } };
+      ['pointerenter', 'pointerdown', 'focus'].forEach((type) => start.addEventListener(type, fetchIt, { once: true }));
       start.addEventListener('click', () => {
         wanted = true;
         hero.classList.add('is-open');             // its own controls take the button's place
@@ -221,9 +231,11 @@
       setRate(Number((rates.find((b) => b.getAttribute('aria-pressed') === 'true') || rates[0]).dataset.rate));
     }
     if ('IntersectionObserver' in window) {
+      let inView = false;
       new IntersectionObserver(([e]) => {
-        if (e.isIntersecting && wanted) video.play().catch(() => {});
-        else if (!e.isIntersecting) video.pause();
+        inView = e.isIntersecting;
+        if (inView) up.then(() => { if (inView && wanted) video.play().catch(() => {}); });
+        else video.pause();
       }, { threshold: 0.25 }).observe(video);
     }
     sync();
@@ -233,12 +245,14 @@
   const links = $$('.bar-nav a');
   if (links.length) {
     const pairs = links.map((a) => [a, document.getElementById(a.getAttribute('href').slice(1))]).filter((pair) => pair[1]);
-    let queued = false;
+    let queued = false; let at;
     const mark = () => {
       queued = false;
       const line = window.innerHeight * 0.34;
       let cur = null;
       pairs.forEach((pair) => { if (pair[1].getBoundingClientRect().top <= line) cur = pair[0]; });
+      if (cur === at) return;
+      at = cur;
       links.forEach((a) => { if (a === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     };
     const ask = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
@@ -268,5 +282,13 @@
     rises.forEach((el) => io.observe(el));
   } else {
     rises.forEach((el) => el.classList.add('is-in'));
+  }
+
+  // ---- movement without an end (the running strip, two title pictures in turn, the current on the boards) rests while it is out
+  // of view: otherwise the browser draws it sixty times a second for as long as the page is open
+  const endless = $$('.ticker, .hero--swap, [data-pcb]');
+  if (endless.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('is-away', !e.isIntersecting)), { rootMargin: '40px 0px' });
+    endless.forEach((el) => io.observe(el));
   }
 })();

@@ -67,7 +67,7 @@
     if (!visible) { last = 0; return; }
     if (last) angle = (angle + (t - last) / 1000 * (rpm / 550) * 100) % 360;   // 100 degrees per second at 550 RPM
     last = t;
-    blade.setAttribute('transform', `rotate(${angle.toFixed(1)})`);
+    blade.style.transform = `rotate(${angle.toFixed(1)}deg)`;
     hit.classList.toggle('is-lit', angle >= a0 && angle <= a0 + 10);
     requestAnimationFrame(tick);
   }
@@ -78,7 +78,7 @@
       if (visible && !was) requestAnimationFrame(tick);
     }, { threshold: 0.2 }).observe(fig);
   } else {
-    blade.setAttribute('transform', 'rotate(42)');
+    blade.style.transform = 'rotate(42deg)';
   }
   render();
 })();

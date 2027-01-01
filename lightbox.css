@@ -67,6 +67,8 @@
     pointer-events: auto;
   }
 
+  .lightbox-pic { display: contents; }
+
   img {
     width: auto;
     height: auto;

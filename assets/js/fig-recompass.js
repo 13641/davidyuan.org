@@ -23,6 +23,12 @@
   const onScreen = (el, cb, threshold = 0.15) => {
     if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => cb(e.isIntersecting), { threshold }).observe(el); else cb(true);
   };
+  // once, a little before the element comes into view: time to fetch what it needs
+  const ahead = (el, cb) => {
+    if (!('IntersectionObserver' in window)) { cb(); return; }
+    const io = new IntersectionObserver((es) => { if (es[es.length - 1].isIntersecting) { io.disconnect(); cb(); } }, { rootMargin: '500px 0px' });
+    io.observe(el);
+  };
 
   // ---- the measurements
   const srcEl = $('[data-src$="data.json"]');
@@ -74,9 +80,7 @@
     // a bar grows from its middle: to the right for a positive value, to the left for a negative one
     const heroBar = (name, v) => {
       const el = $(`[data-hero-bar="${name}"]`); if (!el) return;
-      const fill = $('i', el);
-      fill.style.left = `${(v >= 0 ? 50 : 50 + v * 50).toFixed(2)}%`;
-      fill.style.width = `${(Math.abs(v) * 50).toFixed(2)}%`;
+      $('i', el).style.setProperty('--v', v.toFixed(4));
       el.dataset.v = signed(v, 2);
     };
     getData().then((d) => {
@@ -208,11 +212,7 @@
       const bx = x - ux * size; const by = y - uy * size; const px = -uy * size * 0.48; const py = ux * size * 0.48;
       node.setAttribute('d', `M${x.toFixed(4)},${y.toFixed(4)}L${(bx + px).toFixed(4)},${(by + py).toFixed(4)}L${(bx - px).toFixed(4)},${(by - py).toFixed(4)}Z`);
     };
-    const bar = (name, v) => {
-      const fill = $(`[data-bar="${name}"] .coilbar-t i`, fig);
-      fill.style.left = `${(v >= 0 ? 50 : 50 + v * 50).toFixed(2)}%`;
-      fill.style.width = `${(Math.abs(v) * 50).toFixed(2)}%`;
-    };
+    const bar = (name, v) => $(`[data-bar="${name}"] .coilbar-t i`, fig).style.setProperty('--v', v.toFixed(4));
     let chart = null; let shown = -1;
     function show(i) {
       if (i === shown) return;
@@ -348,8 +348,9 @@
     const load = () => {
       if (loaded || loading) return; loading = true;
       const im = new Image();
-      im.onload = () => { loaded = true; el.style.backgroundImage = `url("${el.dataset.sheet}")`; el.style.backgroundSize = `${cols * 100}% ${rows * 100}%`; el.classList.add('is-live'); show(frame, true); };
+      const ready = () => { loaded = true; el.style.backgroundImage = `url("${el.dataset.sheet}")`; el.style.backgroundSize = `${cols * 100}% ${rows * 100}%`; el.classList.add('is-live'); show(frame, true); };
       im.src = el.dataset.sheet;
+      if (im.decode) im.decode().then(ready, () => { if (im.naturalWidth) ready(); }); else im.onload = ready;      // unpacked first (it is large), then shown
     };
     const spin = () => { clearInterval(timer); if (leads && inView && !used && !reduced.matches && !document.hidden) timer = setInterval(() => show(frame + 1), 150); };
     const stop = (fromPeer) => { used = true; spin(); el.classList.add('is-used'); if (!fromPeer) peers().forEach((t) => t.stop(true)); };
@@ -362,6 +363,7 @@
       if (e.key === 'ArrowRight') show(frame + 1); else if (e.key === 'ArrowLeft') show(frame - 1); else if (e.key === 'Home') show(0); else return;
       e.preventDefault(); stop();
     });
+    ahead(el, load);
     onScreen(el, (on) => { inView = on; if (on) { load(); peers().forEach((t) => t.load()); } spin(); }, 0.25);
     document.addEventListener('visibilitychange', spin);
     const api = { el, show, stop, load, get frame() { return frame; }, get loaded() { return loaded; } };
@@ -532,44 +534,58 @@
     let t = 0;                       // the figure's clock, seconds
     let win = 0;                     // which plot it is in
     let held = reduced.matches;      // paused by the visitor, or waiting to be asked
-    let inView = false; let raf = 0; let last = 0;
+    let inView = false; let raf = 0; let last = 0; let frames = 0;
 
     const panels = Sim.primitives(w0, zeta).map((p) => {
       const el = $(`[data-prim="${p.id}"]`, fig); if (!el) return null;
       const plan = Sim.settled(p, w0, zeta, HZ);
       return { p, el, plan, wrap: Sim.wraps(p), s: { th: plan.th[0], om: plan.om[0] }, grab: null, tx: [], tv: [], trail: [],
-        dial: $('.dial', el), needle: $('.dial-needle', el), field: $('.dial-field', el), ghosts: $$('.dial-ghost', el), out: $('[data-prim-v]', el),
+        dial: $('.dial', el), needle: $('.dial-needle', el), cast: $('.dial-cast', el), field: $('.dial-field', el), ghosts: $$('.dial-ghost', el), out: $('[data-prim-v]', el), run: $('.prim-run', el),
+        own: false,                  // the needle has left the planned motion (somebody moved it): its line is then drawn point by point
         chart: $('.chart', el), plot: $('.chart-plot', el), head: $('.chart-head', el), live: $('[data-prim-live]', el), planPath: $('[data-prim-plan]', el), fieldPath: $('[data-prim-field]', el) };
     }).filter(Boolean);
     if (!panels.length) return;
 
     // the settled motion at sample i of the plot the clock is in (the motions repeat every two plots)
     const at = (o, i) => (win % 2) * NW + i;
+    const slides = window.CSS && CSS.supports('width: 1cqw');       // the drawn line can be uncovered instead of drawn (sheet.css)
+    // how far the needle is from that motion now, in degrees
+    const astray = (o) => { const x = clamp((t - win * WIN) * HZ, 0, NW), i = Math.min(NW - 1, Math.floor(x)), a = o.plan.th[at(o, i)], b = o.plan.th[at(o, i + 1)]; return Math.abs(wrap(o.s.th - a - (b - a) * (x - i))); };
+    // writes a style only when it is another one than before
+    const put = (node, key, value) => { const was = node.__put || (node.__put = {}); if (was[key] === value) return; was[key] = value; if (key[0] === '-') node.style.setProperty(key, value); else node.style[key] = value; };
     const shown = (o, v) => (o.wrap ? Sim.mod(v) : v);
     const q = (v) => clamp(1 - (v - Sim.Y0) / (Sim.Y1 - Sim.Y0), 0, 1);
 
     function paintPlan(o) {           // the whole of this plot's motion: the field, and the needle once it has settled into it
       const a = (win % 2) * NW;
-      o.planPath.setAttribute('d', Sim.pathOf(xs, o.plan.th.slice(a, a + NW + 1), o.wrap));
+      const d = Sim.pathOf(xs, o.plan.th.slice(a, a + NW + 1), o.wrap);
+      o.planPath.setAttribute('d', d);
+      o.own = !slides || astray(o) > 0.6;
+      if (!o.own) o.live.setAttribute('d', d);
       o.fieldPath.setAttribute('d', Sim.pathOf(xs, o.plan.phi.slice(a, a + NW + 1), o.wrap));
       o.dial.dataset.dir = win % 2 ? 'back' : 'there';
     }
     function paint(o) {               // one instrument and its plot, as they are now
-      const th = Sim.mod(o.s.th); const x = clamp((t - win * WIN) / WIN, 0, 1);
-      o.needle.setAttribute('transform', `rotate(${th.toFixed(2)})`);
-      o.field.setAttribute('transform', `rotate(${Sim.mod(o.p.field(t)).toFixed(2)})`);
+      const turn = `rotate(${Sim.mod(o.s.th).toFixed(1)}deg)`; const x = clamp((t - win * WIN) / WIN, 0, 1);
+      put(o.needle, 'transform', turn);
+      put(o.cast, 'transform', `${Sim.CAST} ${turn}`);
+      put(o.field, 'transform', `rotate(${Sim.mod(o.p.field(t)).toFixed(1)}deg)`);
       // where the needle was a moment ago, fainter the further back: only seen while it moves
       o.trail.push(o.s.th); if (o.trail.length > 10) o.trail.shift();
       o.ghosts.forEach((g, k) => {
         const past = o.trail[Math.max(0, o.trail.length - 1 - (k + 1) * 3)];
         const away = Math.abs(o.s.th - past);
-        g.setAttribute('transform', `rotate(${Sim.mod(past).toFixed(2)})`);
-        g.style.opacity = (clamp((away - 1.5) / 22, 0, 1) * [0.2, 0.13, 0.07][k]).toFixed(3);
+        const seen = (clamp((away - 1.5) / 22, 0, 1) * [0.2, 0.13, 0.07][k]).toFixed(2);
+        put(g, 'opacity', seen);
+        if (seen !== '0.00') put(g, 'transform', `rotate(${Sim.mod(past).toFixed(1)}deg)`);
       });
-      o.out.textContent = deg(o.s.th);
-      o.live.setAttribute('d', Sim.pathOf(o.tx, o.tv, o.wrap));
-      o.head.style.setProperty('--p', x.toFixed(5));
-      o.head.style.setProperty('--q', q(shown(o, o.s.th)).toFixed(5));
+      const says = deg(o.s.th);
+      if (says !== o.says && (!running() || o.beat !== (o.beat = frames >> 1))) { o.says = says; o.out.textContent = says; }      // the number changes with every second picture
+      if (!o.own && (o.grab || astray(o) > 0.6)) o.own = true;
+      if (o.own) o.live.setAttribute('d', Sim.pathOf(o.tx, o.tv, o.wrap));
+      put(o.run, '--p', o.own ? '1' : x.toFixed(4));
+      put(o.head, '--p', x.toFixed(5));
+      put(o.head, '--q', q(shown(o, o.s.th)).toFixed(4));
     }
     function note(o) { o.tx.push(clamp((t - win * WIN) / WIN, 0, 1)); o.tv.push(o.s.th); }
     function turnOver() {             // the clock has run into the next plot
@@ -592,6 +608,7 @@
         o.s.th = o.p.field(t) - (o.plan.phi[k] - o.plan.th[k]); o.s.om = o.plan.om[k]; o.grab = null; o.trail = [];
         const a = (win % 2) * NW; const base = o.s.th - o.plan.th[k];
         o.tx = xs.slice(0, i + 1); o.tv = o.plan.th.slice(a, a + i + 1).map((v) => v + base);
+        o.own = !slides; if (!o.own) o.live.setAttribute('d', o.planPath.getAttribute('d'));
         paint(o);
       });
     }
@@ -599,13 +616,23 @@
     const running = () => inView && !held && !document.hidden;
     const tick = (now) => {
       raf = 0; if (!running()) return;
+      if (last && now - last < 14) { raf = requestAnimationFrame(tick); return; }      // sixty pictures a second, also on a display that shows more
+      frames += 1;
       advance(Math.min(0.05, last ? (now - last) / 1000 : 1 / 60)); last = now;
       panels.forEach(paint);
       raf = requestAnimationFrame(tick);
     };
     const kick = () => { if (running()) { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } } else if (raf) { cancelAnimationFrame(raf); raf = 0; } paintBtn(); };
     function paintBtn() { if (!btn) return; btn.setAttribute('aria-pressed', String(!held)); btn.firstElementChild.textContent = held ? 'Play' : 'Pause'; }
-    const start = () => { held = false; fig.classList.add('is-live'); panels.forEach((o) => o.chart.classList.add('is-live')); kick(); };
+    const start = () => {
+      held = false; fig.classList.add('is-live');
+      panels.forEach((o) => {
+        o.chart.classList.add('is-live');
+        if (o.live.getAttribute('d')) return;      // the first plot: its line lies ready, and nothing of it is uncovered yet
+        o.own = !slides; if (slides) { put(o.run, '--p', '0'); o.live.setAttribute('d', o.planPath.getAttribute('d')); }
+      });
+      kick();
+    };
 
     // dragging a needle: it goes where the pointer is, and on letting go it is the model's again
     const angleTo = (o, e) => { const r = o.dial.getBoundingClientRect(); const cx = r.left + r.width * (52 / 104); const cy = r.top + r.height * (59.5 / 111.5); return Math.atan2(e.clientX - cx, cy - e.clientY) / rad; };

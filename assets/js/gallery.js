@@ -13,7 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const images = figures.map((fig) => {
     const img = fig.querySelector('img');
-    return { src: img.dataset.full || img.src, srcset: img.dataset.srcset || '', alt: img.alt };
+    const light = img.parentNode.querySelector(':scope > source:not([media])');      // lighter copies, offered first here as on the page
+    return { src: img.dataset.full || img.src, srcset: img.dataset.srcset || '', alt: img.alt, light: light && light.srcset, type: light && light.type };
   });
 
   const svg = (d) => `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -33,7 +34,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const img = document.createElement('img');
     img.alt = data.alt;
     img.decoding = 'async';
-    slide.appendChild(img);
+    if (data.light) {
+      const pic = make('picture', 'lightbox-pic');
+      pic.append(make('source', '', { type: data.type, sizes: '100vw' }), img);
+      slide.append(pic);
+    } else slide.append(img);
     slide.addEventListener('click', (e) => { if (e.target === slide) close(); });
     track.appendChild(slide);
     return slide;
@@ -65,9 +70,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Load the full-size image only when it (or a neighbor) is shown.
   function load(i) {
-    const img = slides[i].firstChild;
+    const img = slides[i].querySelector('img');
     if (img.getAttribute('src')) return;
     const data = images[i];
+    if (data.light) img.previousSibling.srcset = data.light;
     if (data.srcset) { img.sizes = '100vw'; img.srcset = data.srcset; }
     img.src = data.src;
   }

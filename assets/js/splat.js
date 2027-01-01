@@ -6,12 +6,15 @@
 // Rendering" (2023), without its view-dependent colour: colours are fixed when the files are made.
 //
 //   const view = new SplatView(canvas);          // throws if WebGL2 is missing
-//   view.setSplats({ pos, cov, col });           // Float32Array 3n, Float32Array 6n (xx xy xz yy yz zz), Uint8Array 4n (rgb + opacity)
+//   const scan = await view.read(arrayBuffer);   // a scan file, read in the worker; view.forget(scan) lets go of it again
+//   view.setScan(scan);
+//   view.setSplats({ pos, cov, col });           // or the arrays themselves: Float32Array 3n, Float32Array 6n (xx xy xz yy yz zz), Uint8Array 4n (rgb + opacity)
 //   view.setCamera({ position, right, up, forward, fovX });   // fovX in degrees, across the width
 //   view.draw();   or   await view.settle();     // settle = sorted for this camera, then drawn
 //
-// Scan files for the page are read with SplatView.decode(arrayBuffer); they are written by
-// _src/tools/atlas/pack.mjs, which documents the format.
+// The order of the splats depends on where the camera looks, hardly on where it stands. So while it moves they are only sorted
+// again after a turn of half a degree or a way of a metre, and exactly once it has come to rest (view.rest()).
+// Scan files are written by _src/tools/atlas/pack.mjs, which documents the format; SplatView.decode(arrayBuffer) reads one at once.
 (() => {
   'use strict';
   const TEX_W = 2048;                    // splat data sits in textures this wide
@@ -69,196 +72,9 @@
       color = vec4(vCol.rgb * alpha, alpha);
     }`;
 
-  // Runs in a worker: order the splats far to near along the camera's line of sight.
-  function sorter() {
-    let pos = null; let n = 0; let depth = null; let keys = null;
-    const counts = new Uint32Array(65536);
-    self.onmessage = (e) => {
-      const m = e.data;
-      if (m.pos) { pos = m.pos; n = pos.length / 3; depth = new Float32Array(n); keys = new Uint16Array(n); return; }
-      if (!pos) return;
-      const [a, b, c, d] = m.row; const near = m.near;
-      let min = Infinity; let max = -Infinity; let seen = 0;
-      for (let i = 0, j = 0; i < n; i++, j += 3) {
-        const z = a * pos[j] + b * pos[j + 1] + c * pos[j + 2] + d;
-        depth[i] = z;
-        if (z > near) { seen++; if (z < min) min = z; if (z > max) max = z; }
-      }
-      const order = new Uint32Array(seen);
-      if (seen) {
-        const k = 65535 / Math.max(max - min, 1e-9);
-        counts.fill(0);
-        for (let i = 0; i < n; i++) { const z = depth[i]; if (z > near) { const q = ((max - z) * k) | 0; keys[i] = q; counts[q]++; } }
-        let sum = 0;
-        for (let q = 0; q < 65536; q++) { const cnt = counts[q]; counts[q] = sum; sum += cnt; }
-        for (let i = 0; i < n; i++) if (depth[i] > near) order[counts[keys[i]]++] = i;
-      }
-      self.postMessage({ id: m.id, order }, [order.buffer]);
-    };
-  }
-
-  const RAD = Math.PI / 180;
-
-  class SplatView {
-    constructor(canvas, { maxPixels = 1600 * 1000, near = 0.05 } = {}) {
-      this.canvas = canvas; this.near = near; this.maxPixels = maxPixels;
-      const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true, depth: false, stencil: false, powerPreference: 'high-performance' });
-      if (!gl) throw new Error('WebGL2 is not available');
-      this.gl = gl;
-      this.n = 0; this.count = 0;
-      this.grow = 1;
-      this.cam = null; this.sortedFor = null; this.asked = 0; this.got = 0; this.busy = false; this.waiters = [];
-      this.onframe = null;
-      this.lost = false;
-      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.lost = true; });
-      canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.build(); if (this.data) this.upload(); this.need(); });
-      this.worker = new Worker(URL.createObjectURL(new Blob([`(${sorter.toString()})()`], { type: 'text/javascript' })));
-      this.worker.onmessage = (e) => this.sorted(e.data);
-      this.build();
-    }
-
-    build() {
-      const gl = this.gl;
-      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
-      const prog = gl.createProgram();
-      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-      this.prog = prog; this.u = {};
-      for (const k of ['uPos', 'uCovA', 'uCovB', 'uCol', 'uView', 'uFocal', 'uViewport', 'uNear', 'uGrow']) this.u[k] = gl.getUniformLocation(prog, k);
-      this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao);
-      const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      this.indexBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.indexBuf);
-      gl.enableVertexAttribArray(1); gl.vertexAttribIPointer(1, 1, gl.UNSIGNED_INT, 0, 0); gl.vertexAttribDivisor(1, 1);
-      gl.bindVertexArray(null);
-      this.tex = {};
-      for (const k of ['pos', 'covA', 'covB', 'col']) {
-        const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
-        for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
-        this.tex[k] = t;
-      }
-      this.indexCap = 0;
-    }
-
-    // pos: 3 floats per splat; cov: 6 (xx xy xz yy yz zz); col: 4 bytes (r g b opacity)
-    setSplats({ pos, cov, col }) {
-      const n = pos.length / 3;
-      if (cov.length !== n * 6 || col.length !== n * 4) throw new Error('splat arrays do not match');
-      this.data = { pos, cov, col }; this.n = n;
-      this.count = 0; this.sortedFor = null; this.epoch = (this.epoch || 0) + 1;
-      this.upload();
-      this.worker.postMessage({ pos: pos.slice() });
-      this.need();
-    }
-
-    upload() {
-      const gl = this.gl; const { pos, cov, col } = this.data; const n = this.n;
-      const rows = Math.max(1, Math.ceil(n / TEX_W)); const cells = rows * TEX_W;
-      const P = new Float32Array(cells * 3); P.set(pos);
-      const A = new Float32Array(cells * 3); const B = new Float32Array(cells * 3);
-      for (let i = 0; i < n; i++) { A[i * 3] = cov[i * 6]; A[i * 3 + 1] = cov[i * 6 + 1]; A[i * 3 + 2] = cov[i * 6 + 2]; B[i * 3] = cov[i * 6 + 3]; B[i * 3 + 1] = cov[i * 6 + 4]; B[i * 3 + 2] = cov[i * 6 + 5]; }
-      const C = new Uint8Array(cells * 4); C.set(col);
-      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-      const put = (t, internal, format, type, data) => { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, internal, TEX_W, rows, 0, format, type, data); };
-      put(this.tex.pos, gl.RGB32F, gl.RGB, gl.FLOAT, P);
-      put(this.tex.covA, gl.RGB32F, gl.RGB, gl.FLOAT, A);
-      put(this.tex.covB, gl.RGB32F, gl.RGB, gl.FLOAT, B);
-      put(this.tex.col, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, C);
-    }
-
-    // position, and the camera's own axes in world space (unit vectors, right-handed or not: they are used as given)
-    setCamera({ position, right, up, forward, fovX }) {
-      this.cam = { position: [...position], right: [...right], up: [...up], forward: [...forward], fovX };
-      this.need();
-    }
-
-    viewMatrix() {
-      const { position: p, right: r, up: u, forward: f } = this.cam;
-      const d = (a) => -(a[0] * p[0] + a[1] * p[1] + a[2] * p[2]);
-      return new Float32Array([r[0], u[0], f[0], 0, r[1], u[1], f[1], 0, r[2], u[2], f[2], 0, d(r), d(u), d(f), 1]);   // column-major
-    }
-
-    resize() {
-      const c = this.canvas; const box = c.getBoundingClientRect();
-      if (!box.width || !box.height) return false;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (this.fixed) { if (c.width !== this.fixed[0] || c.height !== this.fixed[1]) { c.width = this.fixed[0]; c.height = this.fixed[1]; } return true; }
-      const px = box.width * box.height * dpr * dpr;
-      if (px > this.maxPixels) dpr *= Math.sqrt(this.maxPixels / px);
-      const w = Math.max(2, Math.round(box.width * dpr)), h = Math.max(2, Math.round(box.height * dpr));
-      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-      return true;
-    }
-
-    need() { if (this.raf || this.lost) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.draw(); }); }
-
-    askSort() {
-      if (!this.cam || !this.n) return;
-      const { position: p, forward: f } = this.cam;
-      const row = [f[0], f[1], f[2], -(f[0] * p[0] + f[1] * p[1] + f[2] * p[2])];
-      const key = row.map((v) => v.toFixed(4)).join(',') + ':' + this.epoch;
-      if (key === this.sortedFor || key === this.askedFor) return;
-      if (this.busy) { this.pending = true; return; }
-      this.busy = true; this.pending = false; this.askedFor = key; this.askedEpoch = this.epoch;
-      this.worker.postMessage({ id: ++this.asked, row, near: this.near });
-    }
-
-    sorted({ order }) {
-      this.busy = false;
-      if (this.askedEpoch === this.epoch) {
-        const gl = this.gl;
-        gl.bindBuffer(gl.ARRAY_BUFFER, this.indexBuf);
-        if (order.length > this.indexCap) { this.indexCap = Math.max(order.length, this.n); gl.bufferData(gl.ARRAY_BUFFER, this.indexCap * 4, gl.DYNAMIC_DRAW); }
-        gl.bufferSubData(gl.ARRAY_BUFFER, 0, order);
-        this.count = order.length; this.sortedFor = this.askedFor;
-      }
-      this.askedFor = null;
-      this.draw();
-      if (this.pending) this.askSort();
-      else if (this.sortedFor) { const w = this.waiters; this.waiters = []; w.forEach((fn) => fn()); }
-    }
-
-    // resolves once the splats are sorted for the present camera and drawn
-    settle() {
-      return new Promise((res) => {
-        this.askSort();
-        if (!this.busy && !this.pending) { this.draw(); res(); return; }
-        this.waiters.push(() => { if (this.busy || this.pending) this.settle().then(res); else { this.draw(); res(); } });
-      });
-    }
-
-    draw() {
-      if (this.lost) return;
-      const gl = this.gl;
-      if (!this.resize()) return;
-      const w = this.canvas.width, h = this.canvas.height;
-      gl.viewport(0, 0, w, h);
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-      if (!this.cam || !this.n) return;
-      this.askSort();
-      if (this.count) {
-        const focal = (w / 2) / Math.tan(this.cam.fovX * RAD / 2);
-        gl.useProgram(this.prog);
-        gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-        const bind = (unit, tex, loc) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc, unit); };
-        bind(0, this.tex.pos, this.u.uPos); bind(1, this.tex.covA, this.u.uCovA); bind(2, this.tex.covB, this.u.uCovB); bind(3, this.tex.col, this.u.uCol);
-        gl.uniformMatrix4fv(this.u.uView, false, this.viewMatrix());
-        gl.uniform2f(this.u.uFocal, focal, focal); gl.uniform2f(this.u.uViewport, w, h);
-        gl.uniform1f(this.u.uNear, this.near); gl.uniform1f(this.u.uGrow, this.grow);
-        gl.bindVertexArray(this.vao);
-        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.count);
-        gl.bindVertexArray(null);
-      }
-      if (this.onframe) this.onframe();
-    }
-
-    destroy() { this.worker.terminate(); const ext = this.gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); }
-  }
-
   // Reads a scan file written by _src/tools/atlas/pack.mjs ("GSP1"; the layout is described there)
   // into the arrays setSplats() takes, plus the file's own notes (meta).
-  SplatView.decode = (ab) => {
+  function decode(ab) {
     const dv = new DataView(ab);
     if (ab.byteLength < 8 || String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3)) !== 'GSP1') throw new Error('not a scan file');
     const L = dv.getUint32(4, true);
@@ -292,7 +108,248 @@
       cov[t + 3] = b0 * b0 + b1 * b1 + b2 * b2; cov[t + 4] = b0 * c0 + b1 * c1 + b2 * c2; cov[t + 5] = c0 * c0 + c1 * c1 + c2 * c2;
     }
     return { n, pos, cov, col, meta };
-  };
+  }
+
+  // The same arrays laid out as the four textures the shader reads: centres, the two halves of the covariance, colours.
+  function sheets({ pos, cov, col }, wide) {
+    const n = pos.length / 3, rows = Math.max(1, Math.ceil(n / wide)), cells = rows * wide;
+    const P = new Float32Array(cells * 3), A = new Float32Array(cells * 3), B = new Float32Array(cells * 3), C = new Uint8Array(cells * 4);
+    P.set(pos); C.set(col);
+    for (let i = 0, j = 0, k = 0; i < n; i++, j += 3, k += 6) { A[j] = cov[k]; A[j + 1] = cov[k + 1]; A[j + 2] = cov[k + 2]; B[j] = cov[k + 3]; B[j + 1] = cov[k + 4]; B[j + 2] = cov[k + 5]; }
+    return { n, rows, P, A, B, C };
+  }
+
+  // Runs in a worker, so that the page goes on scrolling meanwhile: reads scan files, keeps the centres of each, and orders the
+  // splats of the one in use far to near along the camera's line of sight.
+  function helper() {
+    const kept = new Map(); let pos = null; let n = 0; let depth = null; let keys = null;
+    const counts = new Uint32Array(65536);
+    self.onmessage = (e) => {
+      const m = e.data;
+      if (m.read) {
+        try {
+          const s = decode(m.read), t = sheets(s, m.wide); kept.set(m.key, s.pos);
+          self.postMessage({ key: m.key, scan: { key: m.key, meta: s.meta, ...t } }, [t.P.buffer, t.A.buffer, t.B.buffer, t.C.buffer]);
+        } catch (err) { self.postMessage({ key: m.key, error: String(err.message || err) }); }
+        return;
+      }
+      if (m.drop) { kept.delete(m.drop); return; }
+      if (m.use) {
+        if (m.pos) kept.set(m.use, m.pos);
+        pos = kept.get(m.use) || null; n = pos ? pos.length / 3 : 0;
+        if (!depth || depth.length < n) { depth = new Float32Array(n); keys = new Uint16Array(n); }
+        return;
+      }
+      if (!pos) { self.postMessage({ id: m.id, order: new Uint32Array(0) }); return; }
+      const [a, b, c, d] = m.row; const near = m.near;
+      let min = Infinity; let max = -Infinity; let seen = 0;
+      for (let i = 0, j = 0; i < n; i++, j += 3) {
+        const z = a * pos[j] + b * pos[j + 1] + c * pos[j + 2] + d;
+        depth[i] = z;
+        if (z > near) { seen++; if (z < min) min = z; if (z > max) max = z; }
+      }
+      const order = new Uint32Array(seen);
+      if (seen) {
+        const k = 65535 / Math.max(max - min, 1e-9);
+        counts.fill(0);
+        for (let i = 0; i < n; i++) { const z = depth[i]; if (z > near) { const q = ((max - z) * k) | 0; keys[i] = q; counts[q]++; } }
+        let sum = 0;
+        for (let q = 0; q < 65536; q++) { const cnt = counts[q]; counts[q] = sum; sum += cnt; }
+        for (let i = 0; i < n; i++) if (depth[i] > near) order[counts[keys[i]]++] = i;
+      }
+      self.postMessage({ id: m.id, order }, [order.buffer]);
+    };
+  }
+
+  const RAD = Math.PI / 180;
+  const REACH = 100;                     // centimetres the camera may go back before splats behind it could be missing
+
+  class SplatView {
+    constructor(canvas, { maxPixels = 1600 * 1000, near = 0.05 } = {}) {
+      this.canvas = canvas; this.near = near; this.maxPixels = maxPixels;
+      const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true, depth: false, stencil: false, powerPreference: 'high-performance' });
+      if (!gl) throw new Error('WebGL2 is not available');
+      this.gl = gl;
+      this.n = 0; this.count = 0;
+      this.grow = 1;
+      this.cam = null; this.sortedFor = null; this.askedFor = null; this.asked = 0; this.busy = false; this.waiters = []; this.reading = new Map();
+      this.onframe = null;
+      this.lost = false;
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.lost = true; });
+      canvas.addEventListener('webglcontextrestored', () => { this.lost = false; this.build(); if (this.data) this.upload(); this.need(); });
+      this.worker = new Worker(URL.createObjectURL(new Blob([`${decode}\n${sheets}\n(${helper})()`], { type: 'text/javascript' })));
+      this.worker.onmessage = ({ data: m }) => {
+        if (!m.key) { this.sorted(m); return; }
+        const [give, fail] = this.reading.get(m.key); this.reading.delete(m.key);
+        if (m.scan) give(m.scan); else fail(new Error(m.error));
+      };
+      this.box = null;                      // how large it is shown; measured when that changes, not with every picture
+      if (window.ResizeObserver) new ResizeObserver(() => { this.box = null; this.need(); }).observe(canvas);
+      window.addEventListener('resize', () => { this.box = null; });
+      this.build();
+    }
+
+    build() {
+      const gl = this.gl;
+      // handed over now and asked about at the first drawing (linked()): the browser compiles meanwhile, and the page does not wait for it
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+      this.prog = prog; this.u = null;
+      this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao);
+      const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      this.indexBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.indexBuf);
+      gl.enableVertexAttribArray(1); gl.vertexAttribIPointer(1, 1, gl.UNSIGNED_INT, 0, 0); gl.vertexAttribDivisor(1, 1);
+      gl.bindVertexArray(null);
+      this.tex = {};
+      for (const k of ['pos', 'covA', 'covB', 'col']) {
+        const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+        for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
+        this.tex[k] = t;
+      }
+      this.indexCap = 0;
+    }
+
+    linked() {
+      if (this.u) return;
+      const gl = this.gl, prog = this.prog;
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { this.lost = true; throw new Error(gl.getAttachedShaders(prog).map((s) => gl.getShaderInfoLog(s)).join('') || gl.getProgramInfoLog(prog)); }
+      this.u = {};
+      for (const k of ['uPos', 'uCovA', 'uCovB', 'uCol', 'uView', 'uFocal', 'uViewport', 'uNear', 'uGrow']) this.u[k] = gl.getUniformLocation(prog, k);
+    }
+
+    // a scan file (the buffer goes to the worker and is gone here)
+    read(buffer) {
+      const key = ++SplatView.keys;
+      return new Promise((give, fail) => { this.reading.set(key, [give, fail]); this.worker.postMessage({ read: buffer, key, wide: TEX_W }, [buffer]); });
+    }
+
+    forget(scan) { if (scan && scan !== this.data) this.worker.postMessage({ drop: scan.key }); }
+
+    setScan(scan, pos) {
+      this.data = scan; this.n = scan.n;
+      this.count = 0; this.sortedFor = this.askedFor = null; this.epoch = (this.epoch || 0) + 1;
+      this.upload();
+      this.worker.postMessage({ use: scan.key, pos });
+      this.need();
+    }
+
+    // pos: 3 floats per splat; cov: 6 (xx xy xz yy yz zz); col: 4 bytes (r g b opacity)
+    setSplats({ pos, cov, col }) {
+      const n = pos.length / 3;
+      if (cov.length !== n * 6 || col.length !== n * 4) throw new Error('splat arrays do not match');
+      this.setScan({ key: ++SplatView.keys, ...sheets({ pos, cov, col }, TEX_W) }, pos.slice());
+    }
+
+    upload() {
+      const gl = this.gl; const { rows, P, A, B, C } = this.data;
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      const put = (t, internal, format, type, data) => { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, internal, TEX_W, rows, 0, format, type, data); };
+      put(this.tex.pos, gl.RGB32F, gl.RGB, gl.FLOAT, P);
+      put(this.tex.covA, gl.RGB32F, gl.RGB, gl.FLOAT, A);
+      put(this.tex.covB, gl.RGB32F, gl.RGB, gl.FLOAT, B);
+      put(this.tex.col, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, C);
+    }
+
+    // position, and the camera's own axes in world space (unit vectors, right-handed or not: they are used as given)
+    setCamera({ position, right, up, forward, fovX }) {
+      this.cam = { position: [...position], right: [...right], up: [...up], forward: [...forward], fovX };
+      this.need();
+    }
+
+    viewMatrix() {
+      const { position: p, right: r, up: u, forward: f } = this.cam;
+      const d = (a) => -(a[0] * p[0] + a[1] * p[1] + a[2] * p[2]);
+      return new Float32Array([r[0], u[0], f[0], 0, r[1], u[1], f[1], 0, r[2], u[2], f[2], 0, d(r), d(u), d(f), 1]);   // column-major
+    }
+
+    resize() {
+      const c = this.canvas; const box = this.box || (this.box = c.getBoundingClientRect());
+      if (!box.width || !box.height) return false;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (this.fixed) { if (c.width !== this.fixed[0] || c.height !== this.fixed[1]) { c.width = this.fixed[0]; c.height = this.fixed[1]; } return true; }
+      const px = box.width * box.height * dpr * dpr;
+      if (px > this.maxPixels) dpr *= Math.sqrt(this.maxPixels / px);
+      const w = Math.max(2, Math.round(box.width * dpr)), h = Math.max(2, Math.round(box.height * dpr));
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+      return true;
+    }
+
+    need() { if (this.raf || this.lost) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.draw(); }); }
+
+    // is this order good enough for where the camera is now?
+    serves(s, row, exact) { return !!s && Math.abs(row[3] - s[3]) < REACH && row[0] * s[0] + row[1] * s[1] + row[2] * s[2] > (exact ? 1 - 5e-9 : 0.99996); }
+
+    askSort(exact = this.waiters.length > 0) {
+      if (!this.cam || !this.n) return;
+      const { position: p, forward: f } = this.cam;
+      const row = [f[0], f[1], f[2], -(f[0] * p[0] + f[1] * p[1] + f[2] * p[2])];
+      if (this.serves(this.askedFor || this.sortedFor, row, exact)) return;
+      if (this.busy) { this.pending = true; this.precise = this.precise || exact; return; }
+      this.busy = true; this.pending = false; this.askedFor = row; this.askedEpoch = this.epoch;
+      this.worker.postMessage({ id: ++this.asked, row, near: this.near - REACH });      // the shader leaves out what is nearer than `near`
+    }
+
+    // the camera has stopped: once more in exact order
+    rest() { this.askSort(true); }
+
+    sorted({ order }) {
+      this.busy = false;
+      if (this.askedEpoch === this.epoch) {
+        const gl = this.gl;
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.indexBuf);
+        if (order.length > this.indexCap) { this.indexCap = Math.max(order.length, this.n); gl.bufferData(gl.ARRAY_BUFFER, this.indexCap * 4, gl.DYNAMIC_DRAW); }
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, order);
+        this.count = order.length; this.sortedFor = this.askedFor;
+      }
+      this.askedFor = null;
+      if (this.waiters.length) this.draw(); else this.need();
+      if (this.pending) { const exact = this.precise || this.waiters.length > 0; this.pending = this.precise = false; this.askSort(exact); }
+      if (!this.busy && this.sortedFor) { const w = this.waiters; this.waiters = []; w.forEach((fn) => fn()); }
+    }
+
+    // resolves once the splats are sorted for the present camera and drawn
+    settle() {
+      return new Promise((res) => {
+        this.askSort(true);
+        if (!this.busy && !this.pending) { this.draw(); res(); return; }
+        this.waiters.push(() => { if (this.busy || this.pending) this.settle().then(res); else { this.draw(); res(); } });
+      });
+    }
+
+    draw() {
+      if (this.lost) return;
+      const gl = this.gl;
+      if (!this.resize()) return;
+      this.linked();
+      const w = this.canvas.width, h = this.canvas.height;
+      gl.viewport(0, 0, w, h);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      if (!this.cam || !this.n) return;
+      this.askSort();
+      if (this.count) {
+        const focal = (w / 2) / Math.tan(this.cam.fovX * RAD / 2);
+        gl.useProgram(this.prog);
+        gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        const bind = (unit, tex, loc) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc, unit); };
+        bind(0, this.tex.pos, this.u.uPos); bind(1, this.tex.covA, this.u.uCovA); bind(2, this.tex.covB, this.u.uCovB); bind(3, this.tex.col, this.u.uCol);
+        gl.uniformMatrix4fv(this.u.uView, false, this.viewMatrix());
+        gl.uniform2f(this.u.uFocal, focal, focal); gl.uniform2f(this.u.uViewport, w, h);
+        gl.uniform1f(this.u.uNear, this.near); gl.uniform1f(this.u.uGrow, this.grow);
+        gl.bindVertexArray(this.vao);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.count);
+        gl.bindVertexArray(null);
+      }
+      if (this.onframe) this.onframe();
+    }
+
+    destroy() { this.worker.terminate(); const ext = this.gl.getExtension('WEBGL_lose_context'); if (ext) ext.loseContext(); }
+  }
+
+  SplatView.decode = decode;
+  SplatView.keys = 0;                    // every scan gets a number, by which the worker knows it
 
   window.SplatView = SplatView;
 })();

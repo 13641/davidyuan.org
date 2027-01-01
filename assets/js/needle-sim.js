@@ -118,5 +118,8 @@
   // which of the five are drawn going round (only the one that keeps turning)
   function wraps(prim) { return prim.id === 'spin'; }
 
-  return { WINDOW: WINDOW, PERIOD: PERIOD, DT: DT, Y0: Y0, Y1: Y1, step: step, ease: ease, mod: mod, yOf: yOf, pathOf: pathOf, wraps: wraps, primitives: primitives, settled: settled, fieldSwingFor: fieldSwingFor };
+  // how far the needle's shadow lies from the needle, down and a little to the right, in parts of the shadow's own box (22 by 64)
+  var CAST = 'translate(2.2727%, 1.875%)';
+
+  return { CAST: CAST, WINDOW: WINDOW, PERIOD: PERIOD, DT: DT, Y0: Y0, Y1: Y1, step: step, ease: ease, mod: mod, yOf: yOf, pathOf: pathOf, wraps: wraps, primitives: primitives, settled: settled, fieldSwingFor: fieldSwingFor };
 }));

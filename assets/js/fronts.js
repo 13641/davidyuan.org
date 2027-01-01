@@ -36,14 +36,28 @@
       frame.className = 'front-disc';
     }
 
-    const still = frame.appendChild(new Image());
+    // the lighter copy (AVIF) where the browser knows it, as on the works' pages: what is fetched here is there when the page opens
+    const picture = frame.appendChild(document.createElement('picture'));
+    const lighter = picture.appendChild(document.createElement('source'));
+    const still = picture.appendChild(new Image());
+    picture.style.display = 'contents';
     still.alt = '';
     still.decoding = 'async';
-    still.fetchPriority = 'low';
-    still.sizes = front.disc ? '50vw' : '100vw';
-    still.srcset = `${front.still}-1000.jpg 1000w, ${front.still}-2000.jpg 2000w`;
-    still.src = `${front.still}-2000.jpg`;
     if (front.at) still.style.objectPosition = front.at;
+    // fetched when its name is pointed at, or before that in a quiet moment (below), one after the other
+    let coming = null;
+    const fetchStill = (now) => {
+      if (now) still.fetchPriority = 'high';
+      return coming || (coming = new Promise((done) => {
+        const files = (type) => `${front.still}-1000.${type} 1000w, ${front.still}-2000.${type} 2000w`;
+        still.onload = still.onerror = done;
+        if (!now) still.fetchPriority = 'low';
+        still.sizes = lighter.sizes = front.disc ? '50vw' : '100vw';
+        lighter.type = 'image/avif'; lighter.srcset = files('avif');
+        still.srcset = files('jpg');
+        still.src = `${front.still}-2000.jpg`;
+      }));
+    };
 
     let film = null;
     let start = 0;
@@ -59,12 +73,13 @@
 
     const show = (on) => {
       if (on === layer.classList.contains('is-on')) return;
+      if (on) fetchStill(true);
       layer.classList.toggle('is-on', on);
       clearTimeout(start);
       // a pointer only passing over a name does not start a download
       if (on && film) start = setTimeout(() => film.play().catch(() => {}), 150);
     };
-    return { layer, show };
+    return { layer, show, fetchStill };
   };
 
   const stage = document.createElement('div');
@@ -81,15 +96,24 @@
     sync();
   };
 
+  const stills = [];
   for (const link of document.querySelectorAll('body > header nav a[href^="projects/"]')) {
     const front = FRONTS[link.getAttribute('href').split('/')[1]];
     if (!front) continue;
-    const { layer, show } = build(front);
+    const { layer, show, fetchStill } = build(front);
     stage.append(layer);
+    stills.push(fetchStill);
     // the same test styles.css uses to step the other names back
     follow(() => show(link.matches(':hover, :focus-visible')), link);
   }
   document.body.prepend(stage);
+
+  // once the page is up and the computer has nothing else to do, the stills come one by one, in the order of the list
+  const quiet = window.requestIdleCallback ? (fn) => requestIdleCallback(fn, { timeout: 2000 }) : (fn) => setTimeout(fn, 200);
+  const nextStill = () => { const fetchStill = stills.shift(); if (fetchStill) quiet(() => fetchStill(false).then(nextStill)); };
+  if (!(navigator.connection && navigator.connection.saveData)) {
+    if (document.readyState === 'complete') nextStill(); else addEventListener('load', nextStill, { once: true });
+  }
 
   // About has no picture: its page opens with a panel of text on the right. A copy of that
   // panel, read from the page itself, shows faded in the same place. It stays while the pointer

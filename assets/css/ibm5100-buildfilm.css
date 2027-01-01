@@ -17,7 +17,7 @@
 }
 .bf-s:last-child { padding-right: 0; }
 .bf-s::before, .bf-s::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: color-mix(in srgb, var(--fg) 20%, transparent); }
-.bf-s::after { background: var(--fg); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+.bf-s::after { background: var(--fg); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; will-change: transform; }
 .bf-s:hover, .bf-s[aria-current] { color: var(--fg); }
 .bf-s:hover::before { background: color-mix(in srgb, var(--fg) 45%, transparent); }
 .bf-w { position: absolute; left: 0; top: 100%; color: var(--soft); visibility: hidden; }

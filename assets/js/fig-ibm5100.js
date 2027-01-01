@@ -394,8 +394,8 @@
   function buttons() { hold.innerHTML = icon(held ? 'play' : 'pause'); hold.setAttribute('aria-label', held ? 'Play the animations' : 'Pause the animations'); }
 
   // ---- on a phone, and everywhere when it shows the IBM's characters: a click on the screen comes closer to it, another one steps back
-  const photo = $('.m51-photo'), sizes = photo.sizes;
-  function closer(on) { fig.classList.toggle('is-near', on); photo.sizes = on ? '400vw' : sizes; zoom.innerHTML = icon(on ? 'out' : 'in'); zoom.setAttribute('aria-label', on ? 'Show the whole machine' : 'Come closer to the screen'); }     // a sharper copy of the photo for the close view
+  const photo = $('.m51-photo'), sizes = photo.sizes, choice = [photo, ...photo.parentNode.querySelectorAll('source')];      // the <picture> offers a lighter copy first
+  function closer(on) { fig.classList.toggle('is-near', on); choice.forEach((c) => { c.sizes = on ? '400vw' : sizes; }); zoom.innerHTML = icon(on ? 'out' : 'in'); zoom.setAttribute('aria-label', on ? 'Show the whole machine' : 'Come closer to the screen'); }     // a sharper copy of the photo for the close view
   small.addEventListener('change', () => { if (!small.matches && playing()) closer(false); });
 
   // ---- the keys in the photograph

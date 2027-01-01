@@ -39,7 +39,7 @@
   }
   // The screen covers its key and stays inside the wall: over the first key it grows to the right, over the last one to the left.
   function place(k, grow) {
-    const w = wall.getBoundingClientRect(), b = k.firstElementChild.getBoundingClientRect(), p = parseFloat(getComputedStyle(k).paddingLeft);
+    const w = wall.getBoundingClientRect(), b = k.querySelector('img').getBoundingClientRect(), p = parseFloat(getComputedStyle(k).paddingLeft);
     const wide = w.width - 2 * p, high = w.height - 2 * p;      // from the first picture to the last
     const width = 5 * Math.floor(Math.min(320, wide * 0.86, (high * 5) / 3) / 5), height = (width * 3) / 5;      // whole pixels, so the film covers the picture exactly
     const whole = (v, edge) => Math.round(v + edge) - edge;
@@ -62,7 +62,8 @@
     const fresh = on !== k; on = k; stop();
     keys.forEach((o) => { o.tabIndex = o === k ? 0 : -1; });
     const film = films[k.dataset.k][k.at];
-    picture.src = wall.dataset.stills + film.s;
+    const lighter = /\.avif/.test(k.querySelector('img').currentSrc);      // the browser took the lighter copy of the key's picture, so it can show this one's too
+    picture.src = wall.dataset.stills + (lighter ? film.s.replace(/\.jpg$/, '.avif') : film.s);
     now.classList.add('is-on'); place(k, fresh); name(k);
     if (!reduced.matches || asked) wait = setTimeout(play, fresh && !asked ? 90 : 0, film);
   }

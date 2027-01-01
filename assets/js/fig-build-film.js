@@ -10,6 +10,7 @@
   const video = root.querySelector('video');
   const marks = [...root.querySelectorAll('.bf-s')];
   const now = root.querySelector('.bf-now');
+  const filled = [];              // how far each part of the line is filled, as last written
   const total = Number(root.dataset.length);
   const at = marks.map((m) => Number(m.dataset.at)).concat(total);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,7 +44,7 @@
     const t = goal === null ? video.currentTime : goal;
     let k = 0;
     while (k + 1 < marks.length && t >= at[k + 1] - 0.02) k += 1;
-    marks.forEach((m, i) => m.style.setProperty('--p', Math.min(1, Math.max(0, (t - at[i]) / (at[i + 1] - at[i]))).toFixed(4)));
+    marks.forEach((m, i) => { const p = Math.min(1, Math.max(0, (t - at[i]) / (at[i + 1] - at[i]))).toFixed(4); if (p !== filled[i]) m.style.setProperty('--p', filled[i] = p); });
     if (k === stage) return;
     stage = k;
     marks.forEach((m, i) => { if (i === k) m.setAttribute('aria-current', 'true'); else m.removeAttribute('aria-current'); });
@@ -51,7 +52,10 @@
     name.textContent = marks[k].querySelector('.bf-n').textContent;
     now.replaceChildren(name, marks[k].querySelector('.bf-w').textContent);
   }
-  function tick() { paint(); if (!video.paused) requestAnimationFrame(tick); }
+  // with every picture of the film, where the browser can say when there is one
+  const picture = (fn) => (video.requestVideoFrameCallback ? video.requestVideoFrameCallback(fn) : requestAnimationFrame(fn));
+  let ticking = false;
+  function tick() { ticking = false; paint(); if (!video.paused) { ticking = true; picture(tick); } }
 
   function sync() {
     if (seen && !held && !document.hidden) { load(); video.play().catch(() => {}); } else video.pause();
@@ -75,7 +79,7 @@
   video.muted = true;
   video.addEventListener('loadedmetadata', () => { if (goal !== null) video.currentTime = goal; });
   video.addEventListener('seeked', () => { goal = null; paint(); });
-  video.addEventListener('playing', tick);
+  video.addEventListener('playing', () => { if (!ticking) tick(); });
   button.addEventListener('click', (e) => { e.stopPropagation(); flip(); });
   box.addEventListener('click', flip);
   marks.forEach((m, k) => m.addEventListener('click', () => go(k)));
